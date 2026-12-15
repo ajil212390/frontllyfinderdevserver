@@ -1,0 +1,7001 @@
+[
+{
+  "model": "products.productcategory",
+  "pk": 1,
+  "fields": {
+    "productcategoryname": "FMCG"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 2,
+  "fields": {
+    "productcategoryname": "Mobile & Electronics"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 3,
+  "fields": {
+    "productcategoryname": "Grains & Pulses"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 4,
+  "fields": {
+    "productcategoryname": "Oils & Fats"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 5,
+  "fields": {
+    "productcategoryname": "Beverages"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 6,
+  "fields": {
+    "productcategoryname": "Stationary"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 7,
+  "fields": {
+    "productcategoryname": "Home Care"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 8,
+  "fields": {
+    "productcategoryname": "Packets"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 9,
+  "fields": {
+    "productcategoryname": "Personal Care"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 10,
+  "fields": {
+    "productcategoryname": "Groceries"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 11,
+  "fields": {
+    "productcategoryname": "Dairy"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 12,
+  "fields": {
+    "productcategoryname": "Household"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 13,
+  "fields": {
+    "productcategoryname": "Bakery"
+  }
+},
+{
+  "model": "products.productcategory",
+  "pk": 14,
+  "fields": {
+    "productcategoryname": "Chocolates"
+  }
+},
+{
+  "model": "products.productunit",
+  "pk": 1,
+  "fields": {
+    "productunitname": "Pcs"
+  }
+},
+{
+  "model": "products.productunit",
+  "pk": 2,
+  "fields": {
+    "productunitname": "Kg"
+  }
+},
+{
+  "model": "products.productunit",
+  "pk": 3,
+  "fields": {
+    "productunitname": "Litre"
+  }
+},
+{
+  "model": "products.productunit",
+  "pk": 4,
+  "fields": {
+    "productunitname": "Packet"
+  }
+},
+{
+  "model": "products.productunit",
+  "pk": 5,
+  "fields": {
+    "productunitname": "Box"
+  }
+},
+{
+  "model": "products.companycategory",
+  "pk": 1,
+  "fields": {
+    "categoryname": "Mobile & Electronics"
+  }
+},
+{
+  "model": "products.companycategory",
+  "pk": 2,
+  "fields": {
+    "categoryname": "Bakery"
+  }
+},
+{
+  "model": "products.companycategory",
+  "pk": 3,
+  "fields": {
+    "categoryname": "Stationary"
+  }
+},
+{
+  "model": "products.companycategory",
+  "pk": 4,
+  "fields": {
+    "categoryname": "Fashion"
+  }
+},
+{
+  "model": "products.companycategory",
+  "pk": 5,
+  "fields": {
+    "categoryname": "Books"
+  }
+},
+{
+  "model": "products.company",
+  "pk": 1,
+  "fields": {
+    "companyname": "AN Gallery",
+    "companyphonenumber": 8078923591,
+    "companylocation": "10.513205, 76.197028",
+    "companyaddress": "Aranattukara,Thrissur",
+    "categoryid": 1
+  }
+},
+{
+  "model": "products.company",
+  "pk": 2,
+  "fields": {
+    "companyname": "Navas Bakers",
+    "companyphonenumber": 8078923592,
+    "companylocation": "10.687301, 76.040861",
+    "companyaddress": "Chirakkal,Kunnamkulam",
+    "categoryid": 2
+  }
+},
+{
+  "model": "products.company",
+  "pk": 3,
+  "fields": {
+    "companyname": "AI Supermart",
+    "companyphonenumber": 8078923593,
+    "companylocation": "9.252365, 76.793166",
+    "companyaddress": "Pathanamthitta",
+    "categoryid": 3
+  }
+},
+{
+  "model": "products.company",
+  "pk": 4,
+  "fields": {
+    "companyname": "Western Mart",
+    "companyphonenumber": 8078923594,
+    "companylocation": "10.653429, 76.068902",
+    "companyaddress": "Kunnamkulam",
+    "categoryid": 2
+  }
+},
+{
+  "model": "products.company",
+  "pk": 6,
+  "fields": {
+    "companyname": "Calvino Mart",
+    "companyphonenumber": 8078923595,
+    "companylocation": "10.514960, 76.197275",
+    "companyaddress": "Thopinmoola,Thrissur",
+    "categoryid": 3
+  }
+},
+{
+  "model": "products.users",
+  "pk": 1,
+  "fields": {
+    "username": "angallery",
+    "useremail": "angallery.com",
+    "userpassword": "1234",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.users",
+  "pk": 2,
+  "fields": {
+    "username": "navas",
+    "useremail": "navas.com",
+    "userpassword": "1234",
+    "companyid": 2
+  }
+},
+{
+  "model": "products.users",
+  "pk": 3,
+  "fields": {
+    "username": "alsuper",
+    "useremail": "alsuper.com",
+    "userpassword": "1234",
+    "companyid": 3
+  }
+},
+{
+  "model": "products.users",
+  "pk": 4,
+  "fields": {
+    "username": "western",
+    "useremail": "western.com",
+    "userpassword": "1234",
+    "companyid": 4
+  }
+},
+{
+  "model": "products.users",
+  "pk": 5,
+  "fields": {
+    "username": "calvino",
+    "useremail": "calvino.com",
+    "userpassword": "1234",
+    "companyid": 6
+  }
+},
+{
+  "model": "products.products",
+  "pk": 2,
+  "fields": {
+    "productname": "Wireless Earbuds Pro",
+    "productcategoryid": 2,
+    "productunitid": 1,
+    "productprice": "1999.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 1,
+    "companyid": 1,
+    "createdat": "2026-08-24T11:45:09.362",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 3,
+  "fields": {
+    "productname": "Fast Charging Cable Type-C",
+    "productcategoryid": 2,
+    "productunitid": 1,
+    "productprice": "299.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 1,
+    "companyid": 1,
+    "createdat": "2026-08-24T11:45:09.370",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 4,
+  "fields": {
+    "productname": "Bluetooth Mini Speaker",
+    "productcategoryid": 2,
+    "productunitid": 1,
+    "productprice": "899.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 1,
+    "companyid": 1,
+    "createdat": "2026-08-24T11:45:09.375",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 5,
+  "fields": {
+    "productname": "Executive Leather Notebook",
+    "productcategoryid": 6,
+    "productunitid": 1,
+    "productprice": "350.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 1,
+    "companyid": 1,
+    "createdat": "2026-08-24T11:45:09.380",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 6,
+  "fields": {
+    "productname": "Ergonomic Gel Pen Set (Pack of 5)",
+    "productcategoryid": 6,
+    "productunitid": 5,
+    "productprice": "150.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 1,
+    "companyid": 1,
+    "createdat": "2026-08-24T11:45:09.386",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 7,
+  "fields": {
+    "productname": "Fresh Milk Bread 400g",
+    "productcategoryid": 13,
+    "productunitid": 4,
+    "productprice": "45.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 2,
+    "companyid": 2,
+    "createdat": "2026-08-24T11:45:09.391",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 12,
+  "fields": {
+    "productname": "Premium Basmati Rice 5kg",
+    "productcategoryid": 3,
+    "productunitid": 2,
+    "productprice": "480.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 3,
+    "companyid": 3,
+    "createdat": "2026-08-24T11:45:09.417",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 13,
+  "fields": {
+    "productname": "Refined Sunflower Oil 1L",
+    "productcategoryid": 4,
+    "productunitid": 3,
+    "productprice": "145.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 3,
+    "companyid": 3,
+    "createdat": "2026-08-24T11:45:09.421",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 14,
+  "fields": {
+    "productname": "Natural Green Tea 250g",
+    "productcategoryid": 5,
+    "productunitid": 5,
+    "productprice": "210.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 3,
+    "companyid": 3,
+    "createdat": "2026-08-24T11:45:09.426",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 15,
+  "fields": {
+    "productname": "Organic Wheat Flour (Atta) 5kg",
+    "productcategoryid": 10,
+    "productunitid": 2,
+    "productprice": "260.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 3,
+    "companyid": 3,
+    "createdat": "2026-08-24T11:45:09.432",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 16,
+  "fields": {
+    "productname": "Instant Filter Coffee Powder 200g",
+    "productcategoryid": 5,
+    "productunitid": 4,
+    "productprice": "175.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 3,
+    "companyid": 3,
+    "createdat": "2026-08-24T11:45:09.436",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 17,
+  "fields": {
+    "productname": "Dark Chocolate Bar 100g",
+    "productcategoryid": 14,
+    "productunitid": 1,
+    "productprice": "99.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 4,
+    "companyid": 4,
+    "createdat": "2026-08-24T11:45:09.440",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 18,
+  "fields": {
+    "productname": "Almond & Raisin Chocolate 150g",
+    "productcategoryid": 14,
+    "productunitid": 1,
+    "productprice": "149.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 4,
+    "companyid": 4,
+    "createdat": "2026-08-24T11:45:09.445",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 19,
+  "fields": {
+    "productname": "Moisturizing Body Wash 250ml",
+    "productcategoryid": 9,
+    "productunitid": 1,
+    "productprice": "225.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 4,
+    "companyid": 4,
+    "createdat": "2026-08-24T11:45:09.450",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 20,
+  "fields": {
+    "productname": "Herbal Shampoo 300ml",
+    "productcategoryid": 9,
+    "productunitid": 1,
+    "productprice": "195.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 4,
+    "companyid": 4,
+    "createdat": "2026-08-24T11:45:09.454",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 21,
+  "fields": {
+    "productname": "Potato Chips Cream & Onion 100g",
+    "productcategoryid": 8,
+    "productunitid": 4,
+    "productprice": "40.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 4,
+    "companyid": 4,
+    "createdat": "2026-08-24T11:45:09.459",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 22,
+  "fields": {
+    "productname": "Fresh Farm Cow Milk 1L",
+    "productcategoryid": 11,
+    "productunitid": 3,
+    "productprice": "56.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 5,
+    "companyid": 6,
+    "createdat": "2026-08-24T11:45:09.463",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 23,
+  "fields": {
+    "productname": "Pure Cow Ghee 500ml",
+    "productcategoryid": 11,
+    "productunitid": 3,
+    "productprice": "340.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 5,
+    "companyid": 6,
+    "createdat": "2026-08-24T11:45:09.468",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 24,
+  "fields": {
+    "productname": "Antibacterial Dishwash Gel 500ml",
+    "productcategoryid": 12,
+    "productunitid": 1,
+    "productprice": "115.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 5,
+    "companyid": 6,
+    "createdat": "2026-08-24T11:45:09.473",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 25,
+  "fields": {
+    "productname": "Multi-Surface Liquid Cleaner 1L",
+    "productcategoryid": 7,
+    "productunitid": 3,
+    "productprice": "185.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 5,
+    "companyid": 6,
+    "createdat": "2026-08-24T11:45:09.477",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 26,
+  "fields": {
+    "productname": "Fabric Softener & Conditioner 1L",
+    "productcategoryid": 7,
+    "productunitid": 3,
+    "productprice": "210.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-24",
+    "userid": 5,
+    "companyid": 6,
+    "createdat": "2026-08-24T11:45:09.482",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 27,
+  "fields": {
+    "productname": "Butter Cream Cake 500g",
+    "productcategoryid": 13,
+    "productunitid": 1,
+    "productprice": "280.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-27",
+    "userid": 2,
+    "companyid": 2,
+    "createdat": "2026-08-27T05:50:44.487",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 28,
+  "fields": {
+    "productname": "Butter Cookies 250g",
+    "productcategoryid": 13,
+    "productunitid": 4,
+    "productprice": "120.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-27",
+    "userid": 2,
+    "companyid": 2,
+    "createdat": "2026-08-27T05:50:44.579",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 29,
+  "fields": {
+    "productname": "Fresh Paneer 200g",
+    "productcategoryid": 11,
+    "productunitid": 4,
+    "productprice": "95.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-27",
+    "userid": 2,
+    "companyid": 2,
+    "createdat": "2026-08-27T05:50:44.586",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 30,
+  "fields": {
+    "productname": "Chocolate Muffin (Pack of 4)",
+    "productcategoryid": 13,
+    "productunitid": 5,
+    "productprice": "160.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-27",
+    "userid": 2,
+    "companyid": 2,
+    "createdat": "2026-08-27T05:50:44.599",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 31,
+  "fields": {
+    "productname": "Whole Wheat Bread 400g",
+    "productcategoryid": 13,
+    "productunitid": 4,
+    "productprice": "50.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-27",
+    "userid": 2,
+    "companyid": 2,
+    "createdat": "2026-08-27T05:50:44.608",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 32,
+  "fields": {
+    "productname": "test",
+    "productcategoryid": 2,
+    "productunitid": 1,
+    "productprice": "500.00",
+    "productphotopath": "",
+    "dateadded": "2026-08-28",
+    "userid": 4,
+    "companyid": 4,
+    "createdat": "2026-08-28T05:07:41.822",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.products",
+  "pk": 36,
+  "fields": {
+    "productname": "Audit Test Product 4803",
+    "productcategoryid": 1,
+    "productunitid": 1,
+    "productprice": "250.00",
+    "productphotopath": "",
+    "dateadded": null,
+    "userid": 1,
+    "companyid": 1,
+    "createdat": "2026-09-07T08:52:38.634",
+    "addtype": "Single"
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 1,
+  "fields": {
+    "customername": "ajil",
+    "customerphonenumber": "8078956230",
+    "customeraddress": "KKM",
+    "customeremail": "ajil..cm",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "680544",
+    "customergst": "ABCD9999999ABCD",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCD1234R",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 2,
+  "fields": {
+    "customername": "ajil",
+    "customerphonenumber": "8078956230",
+    "customeraddress": "KKM",
+    "customeremail": "ajil..cm",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "680544",
+    "customergst": "ABCD9999999ABCD",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCD1234R",
+    "companyid": 2
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 3,
+  "fields": {
+    "customername": "ajil",
+    "customerphonenumber": "8078956230",
+    "customeraddress": "KKM",
+    "customeremail": "ajil..cm",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "680544",
+    "customergst": "ABCD9999999ABCD",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCD1234R",
+    "companyid": 4
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 4,
+  "fields": {
+    "customername": "Vijay",
+    "customerphonenumber": "8078956239",
+    "customeraddress": "KKM",
+    "customeremail": "vj.cm",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "680544",
+    "customergst": "ABCD9999991ABCD",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCD1239R",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 5,
+  "fields": {
+    "customername": "Rahul Nair",
+    "customerphonenumber": "9847112233",
+    "customeraddress": "Door No 45/12, Panampilly Nagar, Ernakulam",
+    "customeremail": "rahul.nair@gmail.com",
+    "customercurrentbal": "1250.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682036",
+    "customergst": "32ABCDE1111A1Z1",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE1111A",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 6,
+  "fields": {
+    "customername": "Priya Suresh",
+    "customerphonenumber": "9847223344",
+    "customeraddress": "Flat 3B, Sky Towers, Kakkanad, Kochi",
+    "customeremail": "priya.suresh@outlook.com",
+    "customercurrentbal": "450.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682030",
+    "customergst": "32ABCDE2222B1Z2",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE2222B",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 7,
+  "fields": {
+    "customername": "Apex Retailers & Mart",
+    "customerphonenumber": "9847334455",
+    "customeraddress": "Building 12, MG Road, Ernakulam",
+    "customeremail": "contact@apexretailers.in",
+    "customercurrentbal": "12400.00",
+    "customeropeningbal": "5000.00",
+    "customerpincode": "682016",
+    "customergst": "32ABCDE3333C1Z3",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE3333C",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 8,
+  "fields": {
+    "customername": "Ananya Krishna",
+    "customerphonenumber": "9847445566",
+    "customeraddress": "Hill View Apartments, Palarivattom, Kochi",
+    "customeremail": "ananya.k@yahoo.com",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682025",
+    "customergst": "32ABCDE4444D1Z4",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE4444D",
+    "companyid": 1
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 9,
+  "fields": {
+    "customername": "Malabar Cafe & Treats",
+    "customerphonenumber": "9847556677",
+    "customeraddress": "SM Street, Kozhikode",
+    "customeremail": "malabarcafe@gmail.com",
+    "customercurrentbal": "3200.00",
+    "customeropeningbal": "1000.00",
+    "customerpincode": "673001",
+    "customergst": "32ABCDE5555E1Z5",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE5555E",
+    "companyid": 2
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 10,
+  "fields": {
+    "customername": "Fasalu Rahman",
+    "customerphonenumber": "9847667788",
+    "customeraddress": "Beach Road, Calicut",
+    "customeremail": "fasalu.r@gmail.com",
+    "customercurrentbal": "150.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "673032",
+    "customergst": "32ABCDE6666F1Z6",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE6666F",
+    "companyid": 2
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 11,
+  "fields": {
+    "customername": "Royal Sweet Palace",
+    "customerphonenumber": "9847778899",
+    "customeraddress": "Mavoor Road, Kozhikode",
+    "customeremail": "orders@royalsweets.com",
+    "customercurrentbal": "6800.00",
+    "customeropeningbal": "2000.00",
+    "customerpincode": "673004",
+    "customergst": "32ABCDE7777G1Z7",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE7777G",
+    "companyid": 2
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 12,
+  "fields": {
+    "customername": "Siddharth Varma",
+    "customerphonenumber": "9847889900",
+    "customeraddress": "Vyttila, Ernakulam",
+    "customeremail": "sid.varma@gmail.com",
+    "customercurrentbal": "890.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682019",
+    "customergst": "32ABCDE8888H1Z8",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE8888H",
+    "companyid": 3
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 13,
+  "fields": {
+    "customername": "Grand Hypermarket",
+    "customerphonenumber": "9847990011",
+    "customeraddress": "NH Bypass, Edappally, Kochi",
+    "customeremail": "billing@grandhyper.in",
+    "customercurrentbal": "25000.00",
+    "customeropeningbal": "10000.00",
+    "customerpincode": "682024",
+    "customergst": "32ABCDE9999I1Z9",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE9999I",
+    "companyid": 3
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 14,
+  "fields": {
+    "customername": "Deepak Joseph",
+    "customerphonenumber": "9847001122",
+    "customeraddress": "Kaloor Kadavanthra Road, Kochi",
+    "customeremail": "deepak.j@gmail.com",
+    "customercurrentbal": "520.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682017",
+    "customergst": "32ABCDE1010J1Z0",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE1010J",
+    "companyid": 4
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 15,
+  "fields": {
+    "customername": "City Corner Store",
+    "customerphonenumber": "9847113355",
+    "customeraddress": "Thevara, Kochi",
+    "customeremail": "citycorner@gmail.com",
+    "customercurrentbal": "4200.00",
+    "customeropeningbal": "1500.00",
+    "customerpincode": "682013",
+    "customergst": "32ABCDE2020K1Z1",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE2020K",
+    "companyid": 4
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 16,
+  "fields": {
+    "customername": "Gautam Nambiar",
+    "customerphonenumber": "9847224466",
+    "customeraddress": "Fort Kochi, Kochi",
+    "customeremail": "gautam.n@gmail.com",
+    "customercurrentbal": "750.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682001",
+    "customergst": "32ABCDE3030L1Z2",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE3030L",
+    "companyid": 6
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 17,
+  "fields": {
+    "customername": "Metro Provisions",
+    "customerphonenumber": "9847335577",
+    "customeraddress": "Mattancherry, Kochi",
+    "customeremail": "metro.prov@gmail.com",
+    "customercurrentbal": "5600.00",
+    "customeropeningbal": "2500.00",
+    "customerpincode": "682002",
+    "customergst": "32ABCDE4040M1Z3",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE4040M",
+    "companyid": 6
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 18,
+  "fields": {
+    "customername": "Kiran Raj",
+    "customerphonenumber": "9847551122",
+    "customeraddress": "MG Road, Ernakulam",
+    "customeremail": "kiran.raj@gmail.com",
+    "customercurrentbal": "600.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682011",
+    "customergst": "32ABCDE5050N1Z4",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE5050N",
+    "companyid": 3
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 19,
+  "fields": {
+    "customername": "Archana Mohan",
+    "customerphonenumber": "9847662233",
+    "customeraddress": "Kakkanad, Kochi",
+    "customeremail": "archana.m@gmail.com",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682030",
+    "customergst": "32ABCDE6060O1Z5",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE6060O",
+    "companyid": 3
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 20,
+  "fields": {
+    "customername": "Arun Kumar",
+    "customerphonenumber": "9847773344",
+    "customeraddress": "Palarivattom, Kochi",
+    "customeremail": "arun.k@gmail.com",
+    "customercurrentbal": "1800.00",
+    "customeropeningbal": "500.00",
+    "customerpincode": "682025",
+    "customergst": "32ABCDE7070P1Z6",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE7070P",
+    "companyid": 4
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 21,
+  "fields": {
+    "customername": "Suresh Babu",
+    "customerphonenumber": "9847884455",
+    "customeraddress": "Mattancherry, Kochi",
+    "customeremail": "suresh.b@gmail.com",
+    "customercurrentbal": "950.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682002",
+    "customergst": "32ABCDE8080Q1Z7",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE8080Q",
+    "companyid": 6
+  }
+},
+{
+  "model": "products.customer",
+  "pk": 22,
+  "fields": {
+    "customername": "Nikhil Das",
+    "customerphonenumber": "9847995566",
+    "customeraddress": "Fort Kochi, Kochi",
+    "customeremail": "nikhil.das@gmail.com",
+    "customercurrentbal": "0.00",
+    "customeropeningbal": "0.00",
+    "customerpincode": "682001",
+    "customergst": "32ABCDE9090R1Z8",
+    "customerstate": "Kerala",
+    "customerpanno": "ABCDE9090R",
+    "companyid": 6
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 1,
+  "fields": {
+    "suppliername": "ABC Traders",
+    "supplierphonenumber": "9876543210",
+    "supplieraddress": "MG Road, Ernakulam",
+    "supplieremail": "abc@traders.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "682001",
+    "suppliergst": "32ABCDE1234F1Z1",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234F",
+    "companyid": 1,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 2,
+  "fields": {
+    "suppliername": "Global Electronics Supplies",
+    "supplierphonenumber": "9876543211",
+    "supplieraddress": "Marine Drive, Kochi",
+    "supplieremail": "global@electronics.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "682002",
+    "suppliergst": "32ABCDE1234F1Z2",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234G",
+    "companyid": 1,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 3,
+  "fields": {
+    "suppliername": "Malabar Flour & Bakery Goods",
+    "supplierphonenumber": "9876543212",
+    "supplieraddress": "Moyinkutty Vaidyar Street, Kozhikode",
+    "supplieremail": "malabar@bakerysupplier.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "673001",
+    "suppliergst": "32ABCDE1234F1Z3",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234H",
+    "companyid": 2,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 4,
+  "fields": {
+    "suppliername": "Royal Dairy & Agro Industries",
+    "supplierphonenumber": "9876543213",
+    "supplieraddress": "Palayam Market, Kozhikode",
+    "supplieremail": "royaldairy@agro.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "673002",
+    "suppliergst": "32ABCDE1234F1Z4",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234I",
+    "companyid": 2,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 5,
+  "fields": {
+    "suppliername": "Kerala Grains & Pulses Wholesale",
+    "supplierphonenumber": "9876543214",
+    "supplieraddress": "Swaraj Round, Thrissur",
+    "supplieremail": "keralagrains@wholesale.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "680001",
+    "suppliergst": "32ABCDE1234F1Z5",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234J",
+    "companyid": 3,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 6,
+  "fields": {
+    "suppliername": "Coastal Spice & Beverages",
+    "supplierphonenumber": "9876543215",
+    "supplieraddress": "Rice Bazaar, Thrissur",
+    "supplieremail": "coastal@spices.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "680002",
+    "suppliergst": "32ABCDE1234F1Z6",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234K",
+    "companyid": 3,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 7,
+  "fields": {
+    "suppliername": "Metro Confectionery & Sweets",
+    "supplierphonenumber": "9876543216",
+    "supplieraddress": "Statue Junction, Thiruvananthapuram",
+    "supplieremail": "metro@sweets.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "695001",
+    "suppliergst": "32ABCDE1234F1Z7",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234L",
+    "companyid": 4,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 8,
+  "fields": {
+    "suppliername": "Supreme Personal Care Distributors",
+    "supplierphonenumber": "9876543217",
+    "supplieraddress": "East Fort, Thiruvananthapuram",
+    "supplieremail": "supreme@personalcare.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "695002",
+    "suppliergst": "32ABCDE1234F1Z8",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234M",
+    "companyid": 4,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 9,
+  "fields": {
+    "suppliername": "GreenCare Household Hygiene",
+    "supplierphonenumber": "9876543218",
+    "supplieraddress": "KK Road, Kottayam",
+    "supplieremail": "greencare@hygiene.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "686001",
+    "suppliergst": "32ABCDE1234F1Z9",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234N",
+    "companyid": 6,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 10,
+  "fields": {
+    "suppliername": "Apex FMCG Merchants",
+    "supplierphonenumber": "9876543219",
+    "supplieraddress": "Baker Junction, Kottayam",
+    "supplieremail": "apexfmcg@merchants.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "686002",
+    "suppliergst": "32ABCDE1234F1ZA",
+    "isconnected": 1,
+    "supplierstate": "Kerala",
+    "supplierpanno": "ABCDE1234O",
+    "companyid": 6,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 21,
+  "fields": {
+    "suppliername": "Malabar Flour & Bakery Goods",
+    "supplierphonenumber": "9876543212",
+    "supplieraddress": "Moyinkutty Vaidyar Street, Kozhikode",
+    "supplieremail": "malabar@bakerysupplier.com",
+    "suppliercurrentbal": null,
+    "supplieropeningbal": null,
+    "supplierpincode": null,
+    "suppliergst": "32ABCDE1234F1Z3",
+    "isconnected": 1,
+    "supplierstate": null,
+    "supplierpanno": null,
+    "companyid": 1,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 22,
+  "fields": {
+    "suppliername": "Kerala Grains & Pulses Wholesale",
+    "supplierphonenumber": "9876543214",
+    "supplieraddress": "Swaraj Round, Thrissur",
+    "supplieremail": "keralagrains@wholesale.com",
+    "suppliercurrentbal": null,
+    "supplieropeningbal": null,
+    "supplierpincode": null,
+    "suppliergst": "32ABCDE1234F1Z5",
+    "isconnected": 1,
+    "supplierstate": null,
+    "supplierpanno": null,
+    "companyid": 1,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 23,
+  "fields": {
+    "suppliername": "Metro Confectionery & Sweets",
+    "supplierphonenumber": "9876543216",
+    "supplieraddress": "Statue Junction, Thiruvananthapuram",
+    "supplieremail": "metro@sweets.com",
+    "suppliercurrentbal": null,
+    "supplieropeningbal": null,
+    "supplierpincode": null,
+    "suppliergst": "32ABCDE1234F1Z7",
+    "isconnected": 1,
+    "supplierstate": null,
+    "supplierpanno": null,
+    "companyid": 6,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 24,
+  "fields": {
+    "suppliername": "Metro Confectionery & Sweets",
+    "supplierphonenumber": "9876543216",
+    "supplieraddress": "Statue Junction, Thiruvananthapuram",
+    "supplieremail": "metro@sweets.com",
+    "suppliercurrentbal": null,
+    "supplieropeningbal": null,
+    "supplierpincode": null,
+    "suppliergst": "32ABCDE1234F1Z7",
+    "isconnected": 1,
+    "supplierstate": null,
+    "supplierpanno": null,
+    "companyid": 1,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplier",
+  "pk": 25,
+  "fields": {
+    "suppliername": "XYZ Traders",
+    "supplierphonenumber": "8078456320",
+    "supplieraddress": "Kunnamkulam",
+    "supplieremail": "abc234.com",
+    "suppliercurrentbal": "0.00",
+    "supplieropeningbal": "0.00",
+    "supplierpincode": "680544",
+    "suppliergst": "12345LKJHG12345",
+    "isconnected": 0,
+    "supplierstate": "Kerala",
+    "supplierpanno": "XYZAB1235Y",
+    "companyid": 4,
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 2,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJR-002",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "Receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 2,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJR-001",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 2,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJ-001",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "1450.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 3,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJRTN-001",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "Return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 4,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJ-002",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "3000.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "SALES"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 4,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJR-004",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "RECEIPT"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 4,
+  "fields": {
+    "customerid": 1,
+    "customerbillno": "AJR-003",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "1200.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "RECEIPT"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 5,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJR-001",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "tetst",
+    "customerbilltype": "receipts"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 5,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJ-001",
+    "customerbilldate": "2026-09-26",
+    "customerbillamount": "1450.00",
+    "customerbillduedate": "2026-10-06",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "Test",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 5,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJR-002",
+    "customerbilldate": "2026-09-06",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 6,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJRTN-001",
+    "customerbilldate": "2026-06-09",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "TEST",
+    "customerbilltype": "RETURN"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 7,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJR-003",
+    "customerbilldate": "2026-06-09",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 7,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJR-004",
+    "customerbilldate": "2026-06-09",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "customerbilltype": "receipts"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 7,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJR-005",
+    "customerbilldate": "2026-06-09",
+    "customerbillamount": "500.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test\n",
+    "customerbilltype": "receipts"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 7,
+  "fields": {
+    "customerid": 4,
+    "customerbillno": "VJ-002",
+    "customerbilldate": "2026-06-09",
+    "customerbillamount": "3000.00",
+    "customerbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "Test",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 8,
+  "fields": {
+    "customerid": 5,
+    "customerbillno": "RN5-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 9,
+  "fields": {
+    "customerid": 6,
+    "customerbillno": "PS6R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 9,
+  "fields": {
+    "customerid": 6,
+    "customerbillno": "PS6-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 9,
+  "fields": {
+    "customerid": 6,
+    "customerbillno": "PS6R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 10,
+  "fields": {
+    "customerid": 6,
+    "customerbillno": "PS6RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 11,
+  "fields": {
+    "customerid": 6,
+    "customerbillno": "PS6R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 11,
+  "fields": {
+    "customerid": 6,
+    "customerbillno": "PS6-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 12,
+  "fields": {
+    "customerid": 7,
+    "customerbillno": "AR7-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 12,
+  "fields": {
+    "customerid": 7,
+    "customerbillno": "AR7R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 12,
+  "fields": {
+    "customerid": 7,
+    "customerbillno": "AR7R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 13,
+  "fields": {
+    "customerid": 7,
+    "customerbillno": "AR7RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 14,
+  "fields": {
+    "customerid": 7,
+    "customerbillno": "AR7-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 14,
+  "fields": {
+    "customerid": 7,
+    "customerbillno": "AR7R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 15,
+  "fields": {
+    "customerid": 8,
+    "customerbillno": "AK8R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 15,
+  "fields": {
+    "customerid": 8,
+    "customerbillno": "AK8R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 15,
+  "fields": {
+    "customerid": 8,
+    "customerbillno": "AK8-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 16,
+  "fields": {
+    "customerid": 8,
+    "customerbillno": "AK8RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 17,
+  "fields": {
+    "customerid": 8,
+    "customerbillno": "AK8-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 17,
+  "fields": {
+    "customerid": 8,
+    "customerbillno": "AK8R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 18,
+  "fields": {
+    "customerid": 2,
+    "customerbillno": "AJ2-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 18,
+  "fields": {
+    "customerid": 2,
+    "customerbillno": "AJ2R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 18,
+  "fields": {
+    "customerid": 2,
+    "customerbillno": "AJ2R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 19,
+  "fields": {
+    "customerid": 2,
+    "customerbillno": "AJ2RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 20,
+  "fields": {
+    "customerid": 2,
+    "customerbillno": "AJ2-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 20,
+  "fields": {
+    "customerid": 2,
+    "customerbillno": "AJ2R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 21,
+  "fields": {
+    "customerid": 9,
+    "customerbillno": "MC9R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 21,
+  "fields": {
+    "customerid": 9,
+    "customerbillno": "MC9R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 21,
+  "fields": {
+    "customerid": 9,
+    "customerbillno": "MC9-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 22,
+  "fields": {
+    "customerid": 9,
+    "customerbillno": "MC9RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 23,
+  "fields": {
+    "customerid": 9,
+    "customerbillno": "MC9-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 23,
+  "fields": {
+    "customerid": 9,
+    "customerbillno": "MC9R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 24,
+  "fields": {
+    "customerid": 10,
+    "customerbillno": "FR10R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 24,
+  "fields": {
+    "customerid": 10,
+    "customerbillno": "FR10-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 24,
+  "fields": {
+    "customerid": 10,
+    "customerbillno": "FR10R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 25,
+  "fields": {
+    "customerid": 10,
+    "customerbillno": "FR10RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 26,
+  "fields": {
+    "customerid": 10,
+    "customerbillno": "FR10-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 26,
+  "fields": {
+    "customerid": 10,
+    "customerbillno": "FR10R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 27,
+  "fields": {
+    "customerid": 11,
+    "customerbillno": "RS11-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 27,
+  "fields": {
+    "customerid": 11,
+    "customerbillno": "RS11R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 27,
+  "fields": {
+    "customerid": 11,
+    "customerbillno": "RS11R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 28,
+  "fields": {
+    "customerid": 11,
+    "customerbillno": "RS11RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 29,
+  "fields": {
+    "customerid": 11,
+    "customerbillno": "RS11-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 29,
+  "fields": {
+    "customerid": 11,
+    "customerbillno": "RS11R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 30,
+  "fields": {
+    "customerid": 12,
+    "customerbillno": "SV12-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 30,
+  "fields": {
+    "customerid": 12,
+    "customerbillno": "SV12R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 30,
+  "fields": {
+    "customerid": 12,
+    "customerbillno": "SV12R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 31,
+  "fields": {
+    "customerid": 12,
+    "customerbillno": "SV12RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 32,
+  "fields": {
+    "customerid": 12,
+    "customerbillno": "SV12-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 32,
+  "fields": {
+    "customerid": 12,
+    "customerbillno": "SV12R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 33,
+  "fields": {
+    "customerid": 13,
+    "customerbillno": "GH13R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 33,
+  "fields": {
+    "customerid": 13,
+    "customerbillno": "GH13-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 33,
+  "fields": {
+    "customerid": 13,
+    "customerbillno": "GH13R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 34,
+  "fields": {
+    "customerid": 13,
+    "customerbillno": "GH13RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 35,
+  "fields": {
+    "customerid": 13,
+    "customerbillno": "GH13-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 35,
+  "fields": {
+    "customerid": 13,
+    "customerbillno": "GH13R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 36,
+  "fields": {
+    "customerid": 18,
+    "customerbillno": "KR18-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 36,
+  "fields": {
+    "customerid": 18,
+    "customerbillno": "KR18R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 36,
+  "fields": {
+    "customerid": 18,
+    "customerbillno": "KR18R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 37,
+  "fields": {
+    "customerid": 18,
+    "customerbillno": "KR18RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 38,
+  "fields": {
+    "customerid": 18,
+    "customerbillno": "KR18-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 38,
+  "fields": {
+    "customerid": 18,
+    "customerbillno": "KR18R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 39,
+  "fields": {
+    "customerid": 19,
+    "customerbillno": "AM19-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 39,
+  "fields": {
+    "customerid": 19,
+    "customerbillno": "AM19R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 39,
+  "fields": {
+    "customerid": 19,
+    "customerbillno": "AM19R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 40,
+  "fields": {
+    "customerid": 19,
+    "customerbillno": "AM19RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 41,
+  "fields": {
+    "customerid": 19,
+    "customerbillno": "AM19-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 41,
+  "fields": {
+    "customerid": 19,
+    "customerbillno": "AM19R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 42,
+  "fields": {
+    "customerid": 3,
+    "customerbillno": "AJ3-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 42,
+  "fields": {
+    "customerid": 3,
+    "customerbillno": "AJ3R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 42,
+  "fields": {
+    "customerid": 3,
+    "customerbillno": "AJ3R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 43,
+  "fields": {
+    "customerid": 3,
+    "customerbillno": "AJ3RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 44,
+  "fields": {
+    "customerid": 3,
+    "customerbillno": "AJ3-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 44,
+  "fields": {
+    "customerid": 3,
+    "customerbillno": "AJ3R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 45,
+  "fields": {
+    "customerid": 14,
+    "customerbillno": "DJ14-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 45,
+  "fields": {
+    "customerid": 14,
+    "customerbillno": "DJ14R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 45,
+  "fields": {
+    "customerid": 14,
+    "customerbillno": "DJ14R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 46,
+  "fields": {
+    "customerid": 14,
+    "customerbillno": "DJ14RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 47,
+  "fields": {
+    "customerid": 14,
+    "customerbillno": "DJ14-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 47,
+  "fields": {
+    "customerid": 14,
+    "customerbillno": "DJ14R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 48,
+  "fields": {
+    "customerid": 15,
+    "customerbillno": "CC15-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 48,
+  "fields": {
+    "customerid": 15,
+    "customerbillno": "CC15R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 48,
+  "fields": {
+    "customerid": 15,
+    "customerbillno": "CC15R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 49,
+  "fields": {
+    "customerid": 15,
+    "customerbillno": "CC15RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 50,
+  "fields": {
+    "customerid": 15,
+    "customerbillno": "CC15-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 50,
+  "fields": {
+    "customerid": 15,
+    "customerbillno": "CC15R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 51,
+  "fields": {
+    "customerid": 20,
+    "customerbillno": "AK20-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 51,
+  "fields": {
+    "customerid": 20,
+    "customerbillno": "AK20R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 51,
+  "fields": {
+    "customerid": 20,
+    "customerbillno": "AK20R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 52,
+  "fields": {
+    "customerid": 20,
+    "customerbillno": "AK20RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 53,
+  "fields": {
+    "customerid": 20,
+    "customerbillno": "AK20-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 53,
+  "fields": {
+    "customerid": 20,
+    "customerbillno": "AK20R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 54,
+  "fields": {
+    "customerid": 16,
+    "customerbillno": "GN16-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 54,
+  "fields": {
+    "customerid": 16,
+    "customerbillno": "GN16R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 54,
+  "fields": {
+    "customerid": 16,
+    "customerbillno": "GN16R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 55,
+  "fields": {
+    "customerid": 16,
+    "customerbillno": "GN16RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 56,
+  "fields": {
+    "customerid": 16,
+    "customerbillno": "GN16-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 56,
+  "fields": {
+    "customerid": 16,
+    "customerbillno": "GN16R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 57,
+  "fields": {
+    "customerid": 17,
+    "customerbillno": "MP17-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 57,
+  "fields": {
+    "customerid": 17,
+    "customerbillno": "MP17R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 57,
+  "fields": {
+    "customerid": 17,
+    "customerbillno": "MP17R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 58,
+  "fields": {
+    "customerid": 17,
+    "customerbillno": "MP17RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 59,
+  "fields": {
+    "customerid": 17,
+    "customerbillno": "MP17-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 59,
+  "fields": {
+    "customerid": 17,
+    "customerbillno": "MP17R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 60,
+  "fields": {
+    "customerid": 21,
+    "customerbillno": "SB21-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 60,
+  "fields": {
+    "customerid": 21,
+    "customerbillno": "SB21R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 60,
+  "fields": {
+    "customerid": 21,
+    "customerbillno": "SB21R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 61,
+  "fields": {
+    "customerid": 21,
+    "customerbillno": "SB21RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 62,
+  "fields": {
+    "customerid": 21,
+    "customerbillno": "SB21-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 62,
+  "fields": {
+    "customerid": 21,
+    "customerbillno": "SB21R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 63,
+  "fields": {
+    "customerid": 22,
+    "customerbillno": "ND22-001",
+    "customerbilldate": "2026-08-05",
+    "customerbillamount": "1800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 63,
+  "fields": {
+    "customerid": 22,
+    "customerbillno": "ND22R-001",
+    "customerbilldate": "2026-08-10",
+    "customerbillamount": "800.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "part receipt",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 63,
+  "fields": {
+    "customerid": 22,
+    "customerbillno": "ND22R-002",
+    "customerbilldate": "2026-08-15",
+    "customerbillamount": "1000.00",
+    "customerbillduedate": "2026-09-05",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 64,
+  "fields": {
+    "customerid": 22,
+    "customerbillno": "ND22RTN-001",
+    "customerbilldate": "2026-08-18",
+    "customerbillamount": "300.00",
+    "customerbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "goods return / damage credit note",
+    "customerbilltype": "return"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 65,
+  "fields": {
+    "customerid": 22,
+    "customerbillno": "ND22-002",
+    "customerbilldate": "2026-08-22",
+    "customerbillamount": "3500.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "sales invoice bulk order",
+    "customerbilltype": "sales"
+  }
+},
+{
+  "model": "products.customerbill",
+  "pk": 65,
+  "fields": {
+    "customerid": 22,
+    "customerbillno": "ND22R-003",
+    "customerbilldate": "2026-08-26",
+    "customerbillamount": "2000.00",
+    "customerbillduedate": "2026-09-22",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "partial advance payment",
+    "customerbilltype": "receipt"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 1,
+  "fields": {
+    "supplierid": 1,
+    "supplierbillno": "ABCR-002",
+    "supplierbilldate": "2026-06-09",
+    "supplierbillamount": "500.00",
+    "supplierbillduedate": "2026-06-09",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 1,
+  "fields": {
+    "supplierid": 1,
+    "supplierbillno": "ABCR-001",
+    "supplierbilldate": "2026-06-09",
+    "supplierbillamount": "500.00",
+    "supplierbillduedate": "2026-02-26",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 1,
+  "fields": {
+    "supplierid": 1,
+    "supplierbillno": "ABC-001",
+    "supplierbilldate": "2026-06-02",
+    "supplierbillamount": "1450.00",
+    "supplierbillduedate": "2026-03-01",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "test",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 2,
+  "fields": {
+    "supplierid": 2,
+    "supplierbillno": "GE2-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 2,
+  "fields": {
+    "supplierid": 2,
+    "supplierbillno": "GE2R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 2,
+  "fields": {
+    "supplierid": 2,
+    "supplierbillno": "GE2R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 3,
+  "fields": {
+    "supplierid": 2,
+    "supplierbillno": "GE2RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 4,
+  "fields": {
+    "supplierid": 2,
+    "supplierbillno": "GE2-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-10-11",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 4,
+  "fields": {
+    "supplierid": 2,
+    "supplierbillno": "GE2R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 5,
+  "fields": {
+    "supplierid": 21,
+    "supplierbillno": "MF21R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 5,
+  "fields": {
+    "supplierid": 21,
+    "supplierbillno": "MF21-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 5,
+  "fields": {
+    "supplierid": 21,
+    "supplierbillno": "MF21R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 6,
+  "fields": {
+    "supplierid": 21,
+    "supplierbillno": "MF21RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 7,
+  "fields": {
+    "supplierid": 21,
+    "supplierbillno": "MF21R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 7,
+  "fields": {
+    "supplierid": 21,
+    "supplierbillno": "MF21-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-26",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 8,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KG22-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-19",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 8,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KG22R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 8,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KG22R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 9,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KG22RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 10,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KG22R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 10,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KG22-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-12-30",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 10,
+  "fields": {
+    "supplierid": 22,
+    "supplierbillno": "KGR22-003",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "2300.00",
+    "supplierbillduedate": "2026-12-30",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "completed",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 11,
+  "fields": {
+    "supplierid": 3,
+    "supplierbillno": "MF3R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 11,
+  "fields": {
+    "supplierid": 3,
+    "supplierbillno": "MF3R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 11,
+  "fields": {
+    "supplierid": 3,
+    "supplierbillno": "MF3-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 12,
+  "fields": {
+    "supplierid": 3,
+    "supplierbillno": "MF3RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 13,
+  "fields": {
+    "supplierid": 3,
+    "supplierbillno": "MF3-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-10-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 13,
+  "fields": {
+    "supplierid": 3,
+    "supplierbillno": "MF3R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 14,
+  "fields": {
+    "supplierid": 4,
+    "supplierbillno": "RD4-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 14,
+  "fields": {
+    "supplierid": 4,
+    "supplierbillno": "RD4R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 14,
+  "fields": {
+    "supplierid": 4,
+    "supplierbillno": "RD4R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 15,
+  "fields": {
+    "supplierid": 4,
+    "supplierbillno": "RD4RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 16,
+  "fields": {
+    "supplierid": 4,
+    "supplierbillno": "RD4R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 16,
+  "fields": {
+    "supplierid": 4,
+    "supplierbillno": "RD4-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 17,
+  "fields": {
+    "supplierid": 5,
+    "supplierbillno": "KG5-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-19",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 17,
+  "fields": {
+    "supplierid": 5,
+    "supplierbillno": "KG5R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 17,
+  "fields": {
+    "supplierid": 5,
+    "supplierbillno": "KG5R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 18,
+  "fields": {
+    "supplierid": 5,
+    "supplierbillno": "KG5RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 19,
+  "fields": {
+    "supplierid": 5,
+    "supplierbillno": "KG5-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2027-02-23",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 19,
+  "fields": {
+    "supplierid": 5,
+    "supplierbillno": "KG5R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 20,
+  "fields": {
+    "supplierid": 6,
+    "supplierbillno": "CS6-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 20,
+  "fields": {
+    "supplierid": 6,
+    "supplierbillno": "CS6R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 20,
+  "fields": {
+    "supplierid": 6,
+    "supplierbillno": "CS6R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 21,
+  "fields": {
+    "supplierid": 6,
+    "supplierbillno": "CS6RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 22,
+  "fields": {
+    "supplierid": 6,
+    "supplierbillno": "CS6-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 22,
+  "fields": {
+    "supplierid": 6,
+    "supplierbillno": "CS6R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 23,
+  "fields": {
+    "supplierid": 7,
+    "supplierbillno": "MC7R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 23,
+  "fields": {
+    "supplierid": 7,
+    "supplierbillno": "MC7-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 23,
+  "fields": {
+    "supplierid": 7,
+    "supplierbillno": "MC7R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 24,
+  "fields": {
+    "supplierid": 7,
+    "supplierbillno": "MC7RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 25,
+  "fields": {
+    "supplierid": 7,
+    "supplierbillno": "MC7-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 25,
+  "fields": {
+    "supplierid": 7,
+    "supplierbillno": "MC7R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 26,
+  "fields": {
+    "supplierid": 8,
+    "supplierbillno": "SP8-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 26,
+  "fields": {
+    "supplierid": 8,
+    "supplierbillno": "SP8R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 26,
+  "fields": {
+    "supplierid": 8,
+    "supplierbillno": "SP8R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 27,
+  "fields": {
+    "supplierid": 8,
+    "supplierbillno": "SP8RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 28,
+  "fields": {
+    "supplierid": 8,
+    "supplierbillno": "SP8-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 28,
+  "fields": {
+    "supplierid": 8,
+    "supplierbillno": "SP8R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 29,
+  "fields": {
+    "supplierid": 25,
+    "supplierbillno": "XT25-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 29,
+  "fields": {
+    "supplierid": 25,
+    "supplierbillno": "XT25R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 29,
+  "fields": {
+    "supplierid": 25,
+    "supplierbillno": "XT25R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 30,
+  "fields": {
+    "supplierid": 25,
+    "supplierbillno": "XT25RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 31,
+  "fields": {
+    "supplierid": 25,
+    "supplierbillno": "XT25R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 31,
+  "fields": {
+    "supplierid": 25,
+    "supplierbillno": "XT25-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 32,
+  "fields": {
+    "supplierid": 9,
+    "supplierbillno": "GH9R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 32,
+  "fields": {
+    "supplierid": 9,
+    "supplierbillno": "GH9R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 32,
+  "fields": {
+    "supplierid": 9,
+    "supplierbillno": "GH9-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 33,
+  "fields": {
+    "supplierid": 9,
+    "supplierbillno": "GH9RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 34,
+  "fields": {
+    "supplierid": 9,
+    "supplierbillno": "GH9-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 34,
+  "fields": {
+    "supplierid": 9,
+    "supplierbillno": "GH9R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 35,
+  "fields": {
+    "supplierid": 10,
+    "supplierbillno": "AF10R-001",
+    "supplierbilldate": "2026-08-09",
+    "supplierbillamount": "1000.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bank transfer installment 1",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 35,
+  "fields": {
+    "supplierid": 10,
+    "supplierbillno": "AF10-001",
+    "supplierbilldate": "2026-08-04",
+    "supplierbillamount": "2400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "purchase invoice",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 35,
+  "fields": {
+    "supplierid": 10,
+    "supplierbillno": "AF10R-002",
+    "supplierbilldate": "2026-08-14",
+    "supplierbillamount": "1400.00",
+    "supplierbillduedate": "2026-09-04",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "full payment settlement",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 36,
+  "fields": {
+    "supplierid": 10,
+    "supplierbillno": "AF10RTN-001",
+    "supplierbilldate": "2026-08-17",
+    "supplierbillamount": "400.00",
+    "supplierbillduedate": null,
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "damaged stock return / debit note",
+    "supplierbilltype": "debit note"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 37,
+  "fields": {
+    "supplierid": 10,
+    "supplierbillno": "AF10R-003",
+    "supplierbilldate": "2026-08-27",
+    "supplierbillamount": "2500.00",
+    "supplierbillduedate": "2026-09-21",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "advance payment against invoice",
+    "supplierbilltype": "payment"
+  }
+},
+{
+  "model": "products.supplierbill",
+  "pk": 37,
+  "fields": {
+    "supplierid": 10,
+    "supplierbillno": "AF10-002",
+    "supplierbilldate": "2026-08-21",
+    "supplierbillamount": "4800.00",
+    "supplierbillduedate": "2026-09-26",
+    "paidamount": "0.00",
+    "balance": "0.00",
+    "narration": "bulk stock purchase order",
+    "supplierbilltype": "purchase"
+  }
+},
+{
+  "model": "products.enduser",
+  "pk": 1,
+  "fields": {
+    "endusername": "ajil321",
+    "enduserpassword": "1234",
+    "enduseremail": "ajil321@gmail.com",
+    "enduserphone": "8045326980"
+  }
+},
+{
+  "model": "products.enduser",
+  "pk": 2,
+  "fields": {
+    "endusername": "Goutham",
+    "enduserpassword": "1234",
+    "enduseremail": "gouthamtktkt@gmail.com",
+    "enduserphone": "7306616715"
+  }
+},
+{
+  "model": "products.enduser",
+  "pk": 3,
+  "fields": {
+    "endusername": "rahul",
+    "enduserpassword": "1234",
+    "enduseremail": "raa.com",
+    "enduserphone": "8045235690"
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 1,
+  "fields": {
+    "supplierid": 1,
+    "suppliername": "ABC Traders",
+    "supplierusername": "abctraders",
+    "supplieruserphone": "9876543210",
+    "supplieruseremail": "abc@traders.com",
+    "supplierusergstnumber": "32ABCDE1234F1Z1",
+    "supplieruseraddress": "MG Road, Ernakulam",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 2,
+  "fields": {
+    "supplierid": 21,
+    "suppliername": "Malabar Flour & Bakery Goods",
+    "supplierusername": "malabarbakers",
+    "supplieruserphone": "9876543212",
+    "supplieruseremail": "malabar@bakerysupplier.com",
+    "supplierusergstnumber": "32ABCDE1234F1Z3",
+    "supplieruseraddress": "Moyinkutty Vaidyar Street, Kozhikode",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 3,
+  "fields": {
+    "supplierid": 22,
+    "suppliername": "Kerala Grains & Pulses Wholesale",
+    "supplierusername": "keralagrains",
+    "supplieruserphone": "9876543214",
+    "supplieruseremail": "keralagrains@wholesale.com",
+    "supplierusergstnumber": "32ABCDE1234F1Z5",
+    "supplieruseraddress": "Swaraj Round, Thrissur",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 4,
+  "fields": {
+    "supplierid": 24,
+    "suppliername": "Metro Confectionery & Sweets",
+    "supplierusername": "metrosweets",
+    "supplieruserphone": "9876543216",
+    "supplieruseremail": "metro@sweets.com",
+    "supplierusergstnumber": "32ABCDE1234F1Z7",
+    "supplieruseraddress": "Statue Junction, Thiruvananthapuram",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 5,
+  "fields": {
+    "supplierid": 9,
+    "suppliername": "GreenCare Household Hygiene",
+    "supplierusername": "greencare",
+    "supplieruserphone": "9876543218",
+    "supplieruseremail": "greencare@hygiene.com",
+    "supplierusergstnumber": "32ABCDE1234F1Z9",
+    "supplieruseraddress": "KK Road, Kottayam",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 6,
+  "fields": {
+    "supplierid": 2,
+    "suppliername": "Global",
+    "supplierusername": "global",
+    "supplieruserphone": "9876543211",
+    "supplieruseremail": "globa.com",
+    "supplierusergstnumber": "32ABCDE1234F1Z2",
+    "supplieruseraddress": "Marine Drive, Kochi",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 7,
+  "fields": {
+    "supplierid": null,
+    "suppliername": null,
+    "supplierusername": "auditsupp_1950",
+    "supplieruserphone": "9998579088",
+    "supplieruseremail": "audit_2376@test.com",
+    "supplierusergstnumber": null,
+    "supplieruseraddress": "Test Industrial Estate, Kochi",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.supplieruser",
+  "pk": 8,
+  "fields": {
+    "supplierid": null,
+    "suppliername": null,
+    "supplierusername": "auditsupp_8726",
+    "supplieruserphone": "9994589512",
+    "supplieruseremail": "audit_2553@test.com",
+    "supplierusergstnumber": null,
+    "supplieruseraddress": "Test Industrial Estate, Kochi",
+    "supplieruserpassword": "1234",
+    "location_coordinates": null
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 1,
+  "fields": {
+    "company": 6,
+    "enduser": 2,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-08-27T05:36:45.952Z",
+    "updated_at": "2026-08-27T05:36:46.073Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 7,
+  "fields": {
+    "company": 6,
+    "enduser": 1,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-08-31T04:38:31.579Z",
+    "updated_at": "2026-09-08T07:59:47.823Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 9,
+  "fields": {
+    "company": 1,
+    "enduser": 1,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-09-01T07:24:33.650Z",
+    "updated_at": "2026-09-08T06:03:08.849Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 19,
+  "fields": {
+    "company": 1,
+    "enduser": 3,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-09-02T06:34:09.139Z",
+    "updated_at": "2026-09-05T10:36:30.582Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 22,
+  "fields": {
+    "company": 1,
+    "enduser": null,
+    "executive": 1,
+    "conversation_type": "executive",
+    "created_at": "2026-09-03T05:51:20.854Z",
+    "updated_at": "2026-09-08T07:42:21.742Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 23,
+  "fields": {
+    "company": 1,
+    "enduser": null,
+    "executive": 2,
+    "conversation_type": "executive",
+    "created_at": "2026-09-03T06:06:25.382Z",
+    "updated_at": "2026-09-08T07:42:21.855Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 24,
+  "fields": {
+    "company": 3,
+    "enduser": 1,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-09-03T06:49:47.557Z",
+    "updated_at": "2026-09-07T11:54:17.899Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 25,
+  "fields": {
+    "company": 3,
+    "enduser": null,
+    "executive": 2,
+    "conversation_type": "executive",
+    "created_at": "2026-09-03T06:50:13.167Z",
+    "updated_at": "2026-09-08T07:42:22.555Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 26,
+  "fields": {
+    "company": 3,
+    "enduser": 2,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-09-03T09:58:51.522Z",
+    "updated_at": "2026-09-05T07:26:00.290Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 27,
+  "fields": {
+    "company": 2,
+    "enduser": 1,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-09-05T05:28:21.101Z",
+    "updated_at": "2026-09-07T11:12:44.876Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 29,
+  "fields": {
+    "company": 2,
+    "enduser": null,
+    "executive": 3,
+    "conversation_type": "executive",
+    "created_at": "2026-09-05T05:28:39.448Z",
+    "updated_at": "2026-09-05T09:11:18.447Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 30,
+  "fields": {
+    "company": 4,
+    "enduser": null,
+    "executive": 4,
+    "conversation_type": "executive",
+    "created_at": "2026-09-05T09:05:49.128Z",
+    "updated_at": "2026-09-05T09:05:49.128Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 31,
+  "fields": {
+    "company": 6,
+    "enduser": null,
+    "executive": 5,
+    "conversation_type": "executive",
+    "created_at": "2026-09-05T09:05:49.161Z",
+    "updated_at": "2026-09-05T09:05:49.161Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 32,
+  "fields": {
+    "company": 2,
+    "enduser": null,
+    "executive": 6,
+    "conversation_type": "executive",
+    "created_at": "2026-09-05T09:10:37.854Z",
+    "updated_at": "2026-09-08T07:42:23.465Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 33,
+  "fields": {
+    "company": 1,
+    "enduser": null,
+    "executive": 3,
+    "conversation_type": "executive",
+    "created_at": "2026-09-05T09:38:56.084Z",
+    "updated_at": "2026-09-08T07:42:21.966Z"
+  }
+},
+{
+  "model": "products.conversation",
+  "pk": 43,
+  "fields": {
+    "company": 4,
+    "enduser": 1,
+    "executive": null,
+    "conversation_type": "customer",
+    "created_at": "2026-09-07T11:13:13.574Z",
+    "updated_at": "2026-09-07T11:13:13.586Z"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 29,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "test",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-02T04:38:52.990Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 30,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "test",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-02T04:42:41.724Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 32,
+  "fields": {
+    "conversation": 19,
+    "sender_type": "company",
+    "text_content": "hii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-02T06:34:09.175Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 33,
+  "fields": {
+    "conversation": 19,
+    "sender_type": "company",
+    "text_content": "",
+    "audio_file": "chat_audio/audio_1788330853684.m4a",
+    "image_file": "",
+    "duration": 6,
+    "waveform": "[0.0,0.0,0.0,0.7487141621472759,0.7376504782745728,0.7258478266990276,0.7428056519490367,0.7212650784832594,0.730073647006428,0.7335473356048415,0.7240074195964393,0.7281259292123023,0.7380648834185074,0.7350953332442547,0.7310219123438056,0.7485442502394353,0.746815224785392,0.7276278815883538,0.7374420833536399,0.7357454824549807,0.7437432712883398,0.7466392544198432,0.7459296128083819,0.7333225451791462,0.73148990498554,0.7140562529339969,0.7307863943594868,0.7253283317276329,0.7171770437297742,0.7143765300295719,0.717479477995201,0.7223786931274867,0.7209830684452314,0.7253283317276329,0.7186726427334797,0.7097109896515954,0.7209830684452314,0.7480313001845882,0.7346575340147459,0.7250667080394024,0.7652566310463514,0.7240074195964393,0.7140562529339969,0.71955061567435,0.7086568437094876,0.7258478266990276,0.7124258958632499,0.7740166868695297,0.759869483654216,0.7291085227383077,0.751524152466205,0.738680619436171,0.729593229621208,0.73148990498554,0.7271252223467384,0.7168729151458993,0.7134099737507356,0.717479477995201,0.7551082274531986,0.7412709402664873,0.7298339697507128,0.7186726427334797,0.7162594983340563,0.7446649710219392]",
+    "is_read": true,
+    "timestamp": "2026-09-02T06:34:22.338Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 34,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "settt",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-02T10:26:25.090Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 35,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "hiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-02T10:28:42.692Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 36,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Ergonomic Gel Pen Set (Pack of 5) (x1)\n• Bluetooth Mini Speaker (x1)\n• Executive Leather Notebook (x2)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-02T11:41:56.173Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 38,
+  "fields": {
+    "conversation": 22,
+    "sender_type": "company",
+    "text_content": "hiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-03T05:51:20.909Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 39,
+  "fields": {
+    "conversation": 22,
+    "sender_type": "company",
+    "text_content": "",
+    "audio_file": "chat_audio/audio_1788414686010.m4a",
+    "image_file": "",
+    "duration": 5,
+    "waveform": "[0.0,0.0,0.0,0.8527777762355555,0.8688361486595625,0.8617486484412181,0.8676161689984181,0.8516178652871298,0.8908042330418267,0.8893230212464639,0.955260065923864,0.9590175547391736,0.8848832953347987,0.9229247696158218,0.9614472471926503,0.9210706554533861,0.9219498417717015,0.9516122444515022,0.8966895976869649,0.878702862944038,0.9301634830176241,0.8784235932271851,0.9579245545271773,0.8956803116606391,0.9121595232029588,0.9203569085135122,0.9610616570128659,0.9737420234374496,0.8933797278260764,0.9308369735195671,0.9354399699160985,0.921099011061363,0.9936837462711503,0.9572077670780661,0.9011151403855908,0.9198153717002068,0.9005696431532382,0.910737301816606,0.8961312013808793,0.9680793383554219,0.9680793383554219,0.9622700944507075,0.9480304949959439,0.9197572876393088,0.9098552730724627,0.8837811996638496,0.9117906229956783,0.9169853539383809,0.9520467987660804,0.9452095938952576,0.9263246144421432]",
+    "is_read": true,
+    "timestamp": "2026-09-03T05:51:32.665Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 40,
+  "fields": {
+    "conversation": 23,
+    "sender_type": "company",
+    "text_content": "hiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-03T06:12:40.461Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 45,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "enduser",
+    "text_content": "",
+    "audio_file": "chat_audio/audio_1788418316312.m4a",
+    "image_file": "",
+    "duration": 13,
+    "waveform": "[0.0,0.0,0.7786070377476222,0.7786070377476222,0.8195096404941739,0.8164310637120014,0.8146477599636276,0.8374589874889242,0.8372601344818257,0.8237591879535344,0.8323278908229158,0.8247715587414162,0.8223356143373579,0.8280159481292688,0.8374920589552154,0.8229008805844197,0.8301011886569556,0.8449843341750141,0.8407014336912433,0.827182886100348,0.8314111718047942,0.8341513268572524,0.8321457812585201,0.8313741790876981,0.8358473868324291,0.8195556657705533,0.8246041359094465,0.8340809615716548,0.8239716610632712,0.8310401053550323,0.8367597916751166,0.8322186984088219,0.8263774290362631,0.8285643044102831,0.8408570279801539,0.8237591879535344,0.8216759851981632,0.8238867715850853,0.8238867715850853,0.8260518699781734,0.8296064579051696,0.8255598411395365,0.8332651365901359,0.8376571147535069,0.8484429069508188,0.822466583786257,0.8218526714737022,0.8468525735316025,0.8227275785689651,0.8292228039392102,0.8280553006574423,0.8308162419027969,0.8143447630268815,0.8174927062791626,0.826092671791622,0.8148989719354527,0.8247715587414162,0.8334791453176382,0.826092671791622,0.8190472287525177,0.8197393776556503,0.8206937957211485,0.8126995822696351,0.8280553006574423,0.8296828644065061,0.8248550769274858,0.8206487257225132,0.8213653936916312,0.8122277480177272,0.8109490986764898,0.8043660216543029,0.824141042823892,0.8264585146528886,0.826133442961573,0.8285253192666054,0.8080708363052558,0.8148488224536065,0.8247715587414162,0.8008461995371647,0.817060904363051,0.8211871117243771,0.8255598411395365,0.8118579094372642,0.8187678791983437,0.8143447630268815,0.8150991078680745,0.8197393776556503,0.8334435357327354,0.8218526714737022,0.8079570274370784,0.8215430920834803,0.8231167329969831,0.8252707513185481,0.8016198963893768,0.8106246745422026,0.8198310009858181,0.816137884906339,0.819140026741333,0.8315219989482289,0.81035283216025,0.820013785031354,0.8186744423246093,0.8318897971724386,0.8336213505338277,0.8157938297287567,0.8390883658070054,0.8365583561555441,0.8190936475755578,0.823245833676704,0.8658607843254844,0.8349540394158614,0.8460960483200118,0.8387017518745438,0.834884707592596,0.8280553006574423,0.9259629593604377,0.8538645366636175,0.837160434159518,0.8389919701434921,0.8206487257225132,0.8257653953807254,0.8134769723115015,0.8503544248837411,0.8141418214438548,0.8182048303110117,0.9090826190298248,0.9233819675021131,0.9412357872056198,0.8942233990986385,0.8310401053550323,0.9074488648696433,0.8993033295373376,0.8570000795328003,0.9943331199859277,0.8902441211234391]",
+    "is_read": true,
+    "timestamp": "2026-09-03T06:52:12.030Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 61,
+  "fields": {
+    "conversation": 26,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Organic Wheat Flour (Atta) 5kg (x1)\n• Natural Green Tea 250g (x1)\n• Instant Filter Coffee Powder 200g (x1)\n• Refined Sunflower Oil 1L (x1)\n• Premium Basmati Rice 5kg (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-03T09:58:51.550Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 79,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Instant Filter Coffee Powder 200g (x1)\n• Organic Wheat Flour (Atta) 5kg (x1)\n• Natural Green Tea 250g (x1)\n• Refined Sunflower Oil 1L (x1)\n• Premium Basmati Rice 5kg (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-03T10:50:19.063Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 80,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 200\n🛍️ Items:\n• ✅ Instant Filter Coffee Powder 200g (x1)\n• ❌ Organic Wheat Flour (Atta) 5kg (x1) (Unavailable)\n• ❌ Natural Green Tea 250g (x1) (Unavailable)\n• ✅ Refined Sunflower Oil 1L (x1)\n• ✅ Premium Basmati Rice 5kg (x1)\n📝 Note: Order packed for delivery..\n[ref:#79]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-03T10:52:07.730Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 82,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "enduser",
+    "text_content": "ok",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-03T10:55:07.478Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 88,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "hii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T05:24:34.299Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 89,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "",
+    "audio_file": "chat_audio/audio_1788585878714.m4a",
+    "image_file": "",
+    "duration": 3,
+    "waveform": "[0.086,0.08179999999999998,0.08053999999999999,0.08543885410225777,0.0869085103329351,0.09548580854482361,0.12393041165984359,0.1324637925943496,0.14581081723529787,0.11874228778579879,0.11062172895094907,0.13518410540312067,0.14255281833877215,0.15851568277255085,0.14428060187392786,0.14001007760434098,0.12236606771192707,0.11828104422946598,0.11705553718472764,0.11385180831778802,0.11289068965770613,0.14291581105744136,0.11359767465927559,0.11999032193707927,0.12190811612042038,0.12248345437542271,0.09274503631262682,0.14936265072036273,0.1663479350426835,0.18585802438510657,0.15671698248389032,0.14797466991352545,0.10039240097405763,0.08611772029221729,0.09169273897858712,0.08595989335301481,0.08424003966534312,0.10441597583018683,0.11992664623322344,0.12457984735413441,0.11487517645646747,0.09620451537736069,0.09060331705362866,0.08318099511608859,0.08095429853482657,0.10980849202908008,0.08894254760872403,0.0826827642826172,0.08134036045828034,0.0804021081374841,0.08012063244124522,0.08003618973237356,0.08001085691971206,0.08000325707591362,0.08000097712277408,0.08000029313683221]",
+    "is_read": true,
+    "timestamp": "2026-09-05T05:24:41.354Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 90,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "hii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T05:24:46.704Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 92,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "hhh",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T05:26:14.737Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 93,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "",
+    "audio_file": "chat_audio/audio_1788585980303.m4a",
+    "image_file": "",
+    "duration": 2,
+    "waveform": "[0.086,0.08179999999999998,0.08053999999999999,0.08016199999999998,0.08004859999999998,0.08001457999999999,0.08000437399999999,0.582068015298486,0.7326871076880317,0.8351216433106603,0.8658520039974489,0.876353787389931,0.9166102207084852,0.9286871507040514,0.8564949382388704,0.8582493760328103,0.8587757073709923,0.64072082074056,0.5753043547514304,0.7143114275896018,0.6839212529688394,0.6748042005826108,0.7441347684102084,0.8100990950685895,0.8298883930661037,0.8423615994575677,0.846103561375007,0.7978597565300776,0.6339116195634431,0.5847271784734528,0.8131333135123556,0.8866674315459767,0.908727666956063,0.8717879765292906,0.8510645021737111,0.8448474598670372,0.8627493177440804,0.8681198751071932,0.7832809592152006,0.8048084144425307,0.8112666510107298,0.8010807439598892,0.7980249718446369,0.763288899526795,0.7813096432628829,0.7867158663837093,0.759607381802149,0.6691965766414755,0.6420733350932734,0.7362577251921738,0.7424000699448066]",
+    "is_read": true,
+    "timestamp": "2026-09-05T05:26:22.190Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 94,
+  "fields": {
+    "conversation": 27,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Whole Wheat Bread 400g (x1)\n• Chocolate Muffin (Pack of 4) (x1)\n• Fresh Paneer 200g (x1)\n• Butter Cookies 250g (x1)\n• Butter Cream Cake 500g (x1)\n• Fresh Milk Bread 400g (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T05:28:21.164Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 95,
+  "fields": {
+    "conversation": 27,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 500\n🛍️ Items:\n• ✅ Whole Wheat Bread 400g (x1)\n• ✅ Chocolate Muffin (Pack of 4) (x1)\n• ✅ Fresh Paneer 200g (x1)\n• ✅ Butter Cookies 250g (x1)\n• ✅ Butter Cream Cake 500g (x1)\n• ✅ Fresh Milk Bread 400g (x1)\n📝 Note: Order packed for delivery..\n[ref:#94]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T05:28:56.382Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 102,
+  "fields": {
+    "conversation": 25,
+    "sender_type": "executive",
+    "text_content": "hiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T07:10:43.057Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 103,
+  "fields": {
+    "conversation": 25,
+    "sender_type": "company",
+    "text_content": "",
+    "audio_file": "",
+    "image_file": "chat_images/upload.jpg",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T07:12:28.266Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 105,
+  "fields": {
+    "conversation": 26,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 250\n🛍️ Items:\n• ✅ Organic Wheat Flour (Atta) 5kg (x1)\n• ❌ Natural Green Tea 250g (x1) (Unavailable)\n• ❌ Instant Filter Coffee Powder 200g (x1) (Unavailable)\n• ✅ Refined Sunflower Oil 1L (x1)\n• ✅ Premium Basmati Rice 5kg (x1)\n📝 Note: Order packed for delivery..\n[ref:#61]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-05T07:26:00.283Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 106,
+  "fields": {
+    "conversation": 32,
+    "sender_type": "company",
+    "text_content": "hiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T09:11:07.453Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 107,
+  "fields": {
+    "conversation": 29,
+    "sender_type": "company",
+    "text_content": "hiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-05T09:11:18.433Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 108,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "hiiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T09:29:04.022Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 109,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "hello",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T09:29:10.728Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 110,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Fabric Softener & Conditioner 1L (x1)\n• Multi-Surface Liquid Cleaner 1L (x3)\n• Antibacterial Dishwash Gel 500ml (x1)\n• Pure Cow Ghee 500ml (x1)\n• Fresh Farm Cow Milk 1L (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T09:31:03.402Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 111,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "hiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T09:42:42.336Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 112,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 200\n🛍️ Items:\n• ✅ Fabric Softener & Conditioner 1L (x1)\n• ✅ Multi-Surface Liquid Cleaner 1L (x3)\n• ✅ Antibacterial Dishwash Gel 500ml (x1)\n• ✅ Pure Cow Ghee 500ml (x1)\n• ✅ Fresh Farm Cow Milk 1L (x1)\n📝 Note: Order packed for delivery..\n[ref:#110]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T10:07:32.033Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 113,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "hoiiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T10:31:16.374Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 114,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "hiiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T10:33:24.449Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 115,
+  "fields": {
+    "conversation": 19,
+    "sender_type": "enduser",
+    "text_content": "hiiiiiiiiiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T10:36:30.567Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 130,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Fabric Softener & Conditioner 1L (x5)\n• Multi-Surface Liquid Cleaner 1L (x5)\n• Antibacterial Dishwash Gel 500ml (x5)\n• Pure Cow Ghee 500ml (x5)\n• Fresh Farm Cow Milk 1L (x5)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-05T11:31:10.865Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 146,
+  "fields": {
+    "conversation": 25,
+    "sender_type": "company",
+    "text_content": "haloo",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T10:32:03.659Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 147,
+  "fields": {
+    "conversation": 25,
+    "sender_type": "executive",
+    "text_content": "hiii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-07T10:32:34.248Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 148,
+  "fields": {
+    "conversation": 23,
+    "sender_type": "executive",
+    "text_content": "hii",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T10:32:55.292Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 149,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 100\n📝 Note: Order packed for delivery..\n[ref:#135]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:08:28.456Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 150,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 500\n🛍️ Items:\n• ✅ Ergonomic Gel Pen Set (Pack of 5) (x1)\n• ✅ Bluetooth Mini Speaker (x1)\n• ✅ Executive Leather Notebook (x2)\n📝 Note: Order packed for delivery..\n[ref:#36]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:08:42.678Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 152,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "",
+    "audio_file": "",
+    "image_file": "chat_images/scaled_67320e42-2cd2-49cf-b59c-fd45954f066d3477307370544172570.jpg",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:10:38.823Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 153,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Audit Test Product 4803 (x1)\n• Ergonomic Gel Pen Set (Pack of 5) (x1)\n• Executive Leather Notebook (x1)\n• Bluetooth Mini Speaker (x1)\n• Fast Charging Cable Type-C (x1)\n• Wireless Earbuds Pro (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:12:34.078Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 154,
+  "fields": {
+    "conversation": 27,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Whole Wheat Bread 400g (x1)\n• Chocolate Muffin (Pack of 4) (x1)\n• Fresh Paneer 200g (x1)\n• Butter Cookies 250g (x1)\n• Butter Cream Cake 500g (x1)\n• Fresh Milk Bread 400g (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-07T11:12:44.867Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 155,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Instant Filter Coffee Powder 200g (x1)\n• Organic Wheat Flour (Atta) 5kg (x1)\n• Natural Green Tea 250g (x1)\n• Refined Sunflower Oil 1L (x1)\n• Premium Basmati Rice 5kg (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:13:01.620Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 156,
+  "fields": {
+    "conversation": 43,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Potato Chips Cream & Onion 100g (x1)\n• test (x1)\n• Herbal Shampoo 300ml (x1)\n• Moisturizing Body Wash 250ml (x1)\n• Almond & Raisin Chocolate 150g (x1)\n• Dark Chocolate Bar 100g (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:13:13.584Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 157,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Fabric Softener & Conditioner 1L (x1)\n• Multi-Surface Liquid Cleaner 1L (x1)\n• Pure Cow Ghee 500ml (x1)\n• Antibacterial Dishwash Gel 500ml (x1)\n• Fresh Farm Cow Milk 1L (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:13:33.986Z",
+    "order_status": "accepted"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 158,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 1000\n🛍️ Items:\n• ✅ Fabric Softener & Conditioner 1L (x1)\n• ✅ Multi-Surface Liquid Cleaner 1L (x1)\n• ✅ Pure Cow Ghee 500ml (x1)\n• ✅ Antibacterial Dishwash Gel 500ml (x1)\n• ✅ Fresh Farm Cow Milk 1L (x1)\n📝 Note: Order packed for delivery..\n[ref:#157]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:14:55.126Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 159,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 200\n🛍️ Items:\n• ✅ Fabric Softener & Conditioner 1L (x5)\n• ✅ Multi-Surface Liquid Cleaner 1L (x5)\n• ✅ Antibacterial Dishwash Gel 500ml (x5)\n• ✅ Pure Cow Ghee 500ml (x5)\n• ✅ Fresh Farm Cow Milk 1L (x5)\n📝 Note: Order packed for delivery..\n[ref:#130]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:14:57.763Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 160,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 1000\n🛍️ Items:\n• ✅ Instant Filter Coffee Powder 200g (x1)\n• ✅ Organic Wheat Flour (Atta) 5kg (x1)\n• ✅ Natural Green Tea 250g (x1)\n• ✅ Refined Sunflower Oil 1L (x1)\n• ✅ Premium Basmati Rice 5kg (x1)\n📝 Note: Order packed for delivery..\n[ref:#155]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:15:45.940Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 161,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "company",
+    "text_content": "🧾 Order Bill & Price\n💰 Total Amount: < 100\n🛍️ Items:\n• ✅ Audit Test Product 4803 (x1)\n• ✅ Ergonomic Gel Pen Set (Pack of 5) (x1)\n• ✅ Executive Leather Notebook (x1)\n• ✅ Bluetooth Mini Speaker (x1)\n• ✅ Fast Charging Cable Type-C (x1)\n• ✅ Wireless Earbuds Pro (x1)\n📝 Note: Order packed for delivery..\n[ref:#153]",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-07T11:16:04.676Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 162,
+  "fields": {
+    "conversation": 24,
+    "sender_type": "enduser",
+    "text_content": "",
+    "audio_file": "chat_audio/audio_1788782050955.m4a",
+    "image_file": "",
+    "duration": 6,
+    "waveform": "[0.09,0.08,0.08,0.08,0.08,0.08,0.08,0.08,0.08,0.08,0.16,0.39,0.17,0.09,0.37,0.15,0.09,0.08,0.08,0.08,0.08,0.08,0.08,0.08,0.08,0.08,0.32,0.34,0.29,0.29,0.38,0.92,0.97,0.98,0.98,0.97,0.44,0.1,0.08,0.08]",
+    "is_read": false,
+    "timestamp": "2026-09-07T11:54:17.870Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 163,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Audit Test Product 4803 (x6)\n• Ergonomic Gel Pen Set (Pack of 5) (x8)\n• Executive Leather Notebook (x7)\n• Bluetooth Mini Speaker (x44)\n• Fast Charging Cable Type-C (x67)\n• Wireless Earbuds Pro (x7)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T05:14:02.181Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 164,
+  "fields": {
+    "conversation": 9,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Audit Test Product 4803 (x2)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T06:03:08.804Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 165,
+  "fields": {
+    "conversation": 22,
+    "sender_type": "company",
+    "text_content": "[711e82] Company 1 -> Exec 1 (ABC Traders): Stock delivery confirm",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:07.829Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 166,
+  "fields": {
+    "conversation": 23,
+    "sender_type": "company",
+    "text_content": "[711e82] Company 1 -> Exec 2 (Kerala Grains): Need 50kg rice batch",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:07.978Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 167,
+  "fields": {
+    "conversation": 33,
+    "sender_type": "company",
+    "text_content": "[711e82] Company 1 -> Exec 3 (Malabar Flour): Wheat flour pricing enquiry",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:08.091Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 168,
+  "fields": {
+    "conversation": 22,
+    "sender_type": "company",
+    "text_content": "[dc6547] Company 1 -> Exec 1 (ABC Traders): Stock delivery confirm",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:20.594Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 169,
+  "fields": {
+    "conversation": 23,
+    "sender_type": "company",
+    "text_content": "[dc6547] Company 1 -> Exec 2 (Kerala Grains): Need 50kg rice batch",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:20.689Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 170,
+  "fields": {
+    "conversation": 33,
+    "sender_type": "company",
+    "text_content": "[dc6547] Company 1 -> Exec 3 (Malabar Flour): Wheat flour pricing enquiry",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:20.784Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 171,
+  "fields": {
+    "conversation": 22,
+    "sender_type": "executive",
+    "text_content": "[dc6547] Exec 1 (ABC) -> Company 1: Delivery scheduled tomorrow 10am",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": true,
+    "timestamp": "2026-09-08T07:42:21.736Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 172,
+  "fields": {
+    "conversation": 23,
+    "sender_type": "executive",
+    "text_content": "[dc6547] Exec 2 (Kerala Grains) -> Company 1: Rice batch dispatched today",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:21.851Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 173,
+  "fields": {
+    "conversation": 33,
+    "sender_type": "executive",
+    "text_content": "[dc6547] Exec 3 (Malabar) -> Company 1: Flour quotation sent",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:21.960Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 174,
+  "fields": {
+    "conversation": 25,
+    "sender_type": "company",
+    "text_content": "[dc6547] Company 3 (AI Supermart) -> Exec 2 (Kerala Grains): Need 20 bags lentils",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:22.349Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 175,
+  "fields": {
+    "conversation": 25,
+    "sender_type": "executive",
+    "text_content": "[dc6547] Exec 2 (Kerala Grains) -> Company 3: Lentils available, invoice ready",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:22.550Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 176,
+  "fields": {
+    "conversation": 32,
+    "sender_type": "company",
+    "text_content": "[dc6547] Company 2 (Navas Bakers) -> Exec 6 (malabar2): 10 sacks sugar order",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:23.362Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 177,
+  "fields": {
+    "conversation": 32,
+    "sender_type": "executive",
+    "text_content": "[dc6547] Exec 6 (malabar2) -> Company 2: Order confirmed for Navas Bakers",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:42:23.460Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.chatmessage",
+  "pk": 178,
+  "fields": {
+    "conversation": 7,
+    "sender_type": "enduser",
+    "text_content": "🛍️ New Order\n\n• Multi-Surface Liquid Cleaner 1L (x1)\n• Antibacterial Dishwash Gel 500ml (x1)\n• Pure Cow Ghee 500ml (x1)\n",
+    "audio_file": "",
+    "image_file": "",
+    "duration": null,
+    "waveform": null,
+    "is_read": false,
+    "timestamp": "2026-09-08T07:59:47.757Z",
+    "order_status": "pending"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 1,
+  "fields": {
+    "supplier_user": 1,
+    "manager_name": "abcmanager",
+    "manager_username": "abcmanager",
+    "manager_password": "1234",
+    "manager_phone": "8045253690",
+    "manager_area": "Kunnamkulam",
+    "created_at": "2026-08-24T14:48:44.163Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 2,
+  "fields": {
+    "supplier_user": 3,
+    "manager_name": "keralamanager",
+    "manager_username": "keralamanager",
+    "manager_password": "1234",
+    "manager_phone": "5252523690",
+    "manager_area": "Kunnamkulam",
+    "created_at": "2026-08-24T15:04:21.944Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 3,
+  "fields": {
+    "supplier_user": 2,
+    "manager_name": "malabarmanager",
+    "manager_username": "malabarmanager",
+    "manager_password": "1234",
+    "manager_phone": "804523569",
+    "manager_area": "Thrissur",
+    "created_at": "2026-08-24T15:05:57.437Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 4,
+  "fields": {
+    "supplier_user": 4,
+    "manager_name": "metromanager",
+    "manager_username": "metromanager",
+    "manager_password": "1234",
+    "manager_phone": "45273690",
+    "manager_area": "Kannipayor",
+    "created_at": "2026-08-24T15:07:21.492Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 5,
+  "fields": {
+    "supplier_user": 5,
+    "manager_name": "greenmanager",
+    "manager_username": "greenmanager",
+    "manager_password": "1234",
+    "manager_phone": "5427369058",
+    "manager_area": "Pengamuck",
+    "created_at": "2026-08-24T15:08:31.388Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 6,
+  "fields": {
+    "supplier_user": 1,
+    "manager_name": "Test Manager Auto",
+    "manager_username": "mgr_test_5564",
+    "manager_password": "1234",
+    "manager_phone": "9885406664",
+    "manager_area": "North Zone Test",
+    "created_at": "2026-09-07T08:25:31.541Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 7,
+  "fields": {
+    "supplier_user": 1,
+    "manager_name": "Test Manager Auto",
+    "manager_username": "mgr_test_9141",
+    "manager_password": "1234",
+    "manager_phone": "9889438350",
+    "manager_area": "North Zone Test",
+    "created_at": "2026-09-07T08:52:37.385Z"
+  }
+},
+{
+  "model": "products.suppliermanager",
+  "pk": 15,
+  "fields": {
+    "supplier_user": 3,
+    "manager_name": "keralamanager2",
+    "manager_username": "keralamanager2",
+    "manager_password": "1234",
+    "manager_phone": "6532986800",
+    "manager_area": "Kecheri",
+    "created_at": "2026-09-09T04:25:56.935Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 1,
+  "fields": {
+    "manager": 1,
+    "supplier_user": 1,
+    "executive_name": "abcexe",
+    "executive_username": "abcexe",
+    "executive_password": "1234",
+    "executive_phone": "8078923519",
+    "created_at": "2026-08-24T14:49:07.192Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 2,
+  "fields": {
+    "manager": 2,
+    "supplier_user": 3,
+    "executive_name": "keralaexe",
+    "executive_username": "keralaexe",
+    "executive_password": "1234",
+    "executive_phone": "8045623590",
+    "created_at": "2026-08-24T15:04:41.949Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 3,
+  "fields": {
+    "manager": 3,
+    "supplier_user": 2,
+    "executive_name": "malabarexe",
+    "executive_username": "malabarexe",
+    "executive_password": "1234",
+    "executive_phone": "8452369080",
+    "created_at": "2026-08-24T15:06:20.284Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 4,
+  "fields": {
+    "manager": 4,
+    "supplier_user": 4,
+    "executive_name": "metroexe",
+    "executive_username": "metroexe",
+    "executive_password": "1234",
+    "executive_phone": "5427809369",
+    "created_at": "2026-08-24T15:07:40.035Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 5,
+  "fields": {
+    "manager": 5,
+    "supplier_user": 5,
+    "executive_name": "greenexe",
+    "executive_username": "greenexe",
+    "executive_password": "1234",
+    "executive_phone": "5236984758",
+    "created_at": "2026-08-24T15:08:52.681Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 6,
+  "fields": {
+    "manager": 3,
+    "supplier_user": 2,
+    "executive_name": "malabar2",
+    "executive_username": "malabarexe2",
+    "executive_password": "1234",
+    "executive_phone": "5087963250",
+    "created_at": "2026-09-05T09:10:07.516Z"
+  }
+},
+{
+  "model": "products.supplierexecutive",
+  "pk": 16,
+  "fields": {
+    "manager": 15,
+    "supplier_user": 3,
+    "executive_name": "Keralaexe2",
+    "executive_username": "keralaexe2",
+    "executive_password": "1234",
+    "executive_phone": "8045321290",
+    "created_at": "2026-09-09T04:26:33.201Z"
+  }
+},
+{
+  "model": "products.executiveallocation",
+  "pk": 20,
+  "fields": {
+    "executive": 1,
+    "company": 1,
+    "allocated_at": "2026-08-27T05:23:17.545Z"
+  }
+},
+{
+  "model": "products.executiveallocation",
+  "pk": 22,
+  "fields": {
+    "executive": 4,
+    "company": 4,
+    "allocated_at": "2026-08-27T05:23:17.546Z"
+  }
+},
+{
+  "model": "products.executiveallocation",
+  "pk": 26,
+  "fields": {
+    "executive": 5,
+    "company": 6,
+    "allocated_at": "2026-08-31T04:26:38.204Z"
+  }
+},
+{
+  "model": "products.executiveallocation",
+  "pk": 30,
+  "fields": {
+    "executive": 3,
+    "company": 1,
+    "allocated_at": "2026-09-05T09:09:34.962Z"
+  }
+},
+{
+  "model": "products.executiveallocation",
+  "pk": 31,
+  "fields": {
+    "executive": 6,
+    "company": 2,
+    "allocated_at": "2026-09-05T09:10:17.044Z"
+  }
+},
+{
+  "model": "products.executiveallocation",
+  "pk": 43,
+  "fields": {
+    "executive": 2,
+    "company": 1,
+    "allocated_at": "2026-09-09T04:27:55.636Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 4,
+  "fields": {
+    "company": 1,
+    "supplier": 22,
+    "executive": 2,
+    "total_amount": "2479.40",
+    "status": "Pending",
+    "gps_latitude": "10.6814172",
+    "gps_longitude": "76.0360329",
+    "created_at": "2026-08-30T18:45:56.762Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 5,
+  "fields": {
+    "company": 1,
+    "supplier": 22,
+    "executive": 2,
+    "total_amount": "1102.16",
+    "status": "Pending",
+    "gps_latitude": "10.5158010",
+    "gps_longitude": "76.1988516",
+    "created_at": "2026-08-31T04:45:45.715Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 6,
+  "fields": {
+    "company": 1,
+    "supplier": 22,
+    "executive": 2,
+    "total_amount": "1102.16",
+    "status": "Pending",
+    "gps_latitude": "10.5158131",
+    "gps_longitude": "76.1988495",
+    "created_at": "2026-08-31T05:32:30.411Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 7,
+  "fields": {
+    "company": 1,
+    "supplier": 22,
+    "executive": 2,
+    "total_amount": "2204.32",
+    "status": "Pending",
+    "gps_latitude": "10.4459640",
+    "gps_longitude": "76.2362760",
+    "created_at": "2026-08-31T08:09:08.846Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 8,
+  "fields": {
+    "company": 2,
+    "supplier": 3,
+    "executive": 6,
+    "total_amount": "3215.00",
+    "status": "Pending",
+    "gps_latitude": "10.5152384",
+    "gps_longitude": "76.1989678",
+    "created_at": "2026-09-05T09:12:27.056Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 9,
+  "fields": {
+    "company": 1,
+    "supplier": 1,
+    "executive": 1,
+    "total_amount": "750.00",
+    "status": "Pending",
+    "gps_latitude": null,
+    "gps_longitude": null,
+    "created_at": "2026-09-07T08:25:32.259Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 10,
+  "fields": {
+    "company": 1,
+    "supplier": 1,
+    "executive": 1,
+    "total_amount": "750.00",
+    "status": "Pending",
+    "gps_latitude": null,
+    "gps_longitude": null,
+    "created_at": "2026-09-07T08:52:38.159Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 16,
+  "fields": {
+    "company": 1,
+    "supplier": 22,
+    "executive": 2,
+    "total_amount": "6616.64",
+    "status": "Pending",
+    "gps_latitude": null,
+    "gps_longitude": null,
+    "created_at": "2026-09-07T10:40:00.351Z"
+  }
+},
+{
+  "model": "products.supplierorder",
+  "pk": 17,
+  "fields": {
+    "company": 1,
+    "supplier": 1,
+    "executive": 1,
+    "total_amount": "5517.24",
+    "status": "Pending",
+    "gps_latitude": "10.1234000",
+    "gps_longitude": "76.1234000",
+    "created_at": "2026-09-08T10:18:36.852Z"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 7,
+  "fields": {
+    "order": 4,
+    "product": 4,
+    "supplier_product": null,
+    "quantity": 2,
+    "price_at_order": "827.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 8,
+  "fields": {
+    "order": 4,
+    "product": 3,
+    "supplier_product": null,
+    "quantity": 3,
+    "price_at_order": "275.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 9,
+  "fields": {
+    "order": 5,
+    "product": 4,
+    "supplier_product": null,
+    "quantity": 1,
+    "price_at_order": "827.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 10,
+  "fields": {
+    "order": 5,
+    "product": 3,
+    "supplier_product": null,
+    "quantity": 1,
+    "price_at_order": "275.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 11,
+  "fields": {
+    "order": 6,
+    "product": 4,
+    "supplier_product": null,
+    "quantity": 1,
+    "price_at_order": "827.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 12,
+  "fields": {
+    "order": 6,
+    "product": 3,
+    "supplier_product": null,
+    "quantity": 1,
+    "price_at_order": "275.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 13,
+  "fields": {
+    "order": 7,
+    "product": 3,
+    "supplier_product": null,
+    "quantity": 2,
+    "price_at_order": "275.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 14,
+  "fields": {
+    "order": 7,
+    "product": 4,
+    "supplier_product": null,
+    "quantity": 2,
+    "price_at_order": "827.08"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 15,
+  "fields": {
+    "order": 8,
+    "product": 7,
+    "supplier_product": 237,
+    "quantity": 1,
+    "price_at_order": "40.00"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 16,
+  "fields": {
+    "order": 8,
+    "product": 27,
+    "supplier_product": 260,
+    "quantity": 1,
+    "price_at_order": "240.00"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 17,
+  "fields": {
+    "order": 8,
+    "product": 28,
+    "supplier_product": 262,
+    "quantity": 1,
+    "price_at_order": "100.00"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 18,
+  "fields": {
+    "order": 8,
+    "product": 30,
+    "supplier_product": 265,
+    "quantity": 21,
+    "price_at_order": "135.00"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 19,
+  "fields": {
+    "order": 9,
+    "product": 2,
+    "supplier_product": 240,
+    "quantity": 5,
+    "price_at_order": "150.00"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 20,
+  "fields": {
+    "order": 10,
+    "product": 2,
+    "supplier_product": 240,
+    "quantity": 5,
+    "price_at_order": "150.00"
+  }
+},
+{
+  "model": "products.supplierorderitem",
+  "pk": 26,
+  "fields": {
+    "order": 16,
+    "product": 4,
+    "supplier_product": null,
+    "quantity": 8,
+    "price_at_order": "827.08"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 237,
+  "fields": {
+    "company": 2,
+    "supplier": 3,
+    "product": 7,
+    "supplier_price": "40.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.487Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 238,
+  "fields": {
+    "company": 2,
+    "supplier": 4,
+    "product": 7,
+    "supplier_price": "42.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.509Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 239,
+  "fields": {
+    "company": 2,
+    "supplier": 1,
+    "product": 7,
+    "supplier_price": "38.50",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.510Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 240,
+  "fields": {
+    "company": 1,
+    "supplier": 1,
+    "product": 2,
+    "supplier_price": "1839.08",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.512Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 241,
+  "fields": {
+    "company": 1,
+    "supplier": 2,
+    "product": 3,
+    "supplier_price": "275.08",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.513Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 242,
+  "fields": {
+    "company": 1,
+    "supplier": 2,
+    "product": 4,
+    "supplier_price": "827.08",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.514Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 243,
+  "fields": {
+    "company": 1,
+    "supplier": 1,
+    "product": 5,
+    "supplier_price": "322.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.514Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 244,
+  "fields": {
+    "company": 1,
+    "supplier": 1,
+    "product": 6,
+    "supplier_price": "138.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.515Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 245,
+  "fields": {
+    "company": 3,
+    "supplier": 5,
+    "product": 12,
+    "supplier_price": "446.40",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.518Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 246,
+  "fields": {
+    "company": 3,
+    "supplier": 5,
+    "product": 13,
+    "supplier_price": "134.85",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.519Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 247,
+  "fields": {
+    "company": 3,
+    "supplier": 6,
+    "product": 14,
+    "supplier_price": "195.30",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.520Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 248,
+  "fields": {
+    "company": 3,
+    "supplier": 5,
+    "product": 15,
+    "supplier_price": "241.80",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.520Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 249,
+  "fields": {
+    "company": 3,
+    "supplier": 6,
+    "product": 16,
+    "supplier_price": "162.75",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.521Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 250,
+  "fields": {
+    "company": 4,
+    "supplier": 7,
+    "product": 17,
+    "supplier_price": "90.09",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.524Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 251,
+  "fields": {
+    "company": 4,
+    "supplier": 7,
+    "product": 18,
+    "supplier_price": "135.59",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.525Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 252,
+  "fields": {
+    "company": 4,
+    "supplier": 8,
+    "product": 19,
+    "supplier_price": "204.75",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.526Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 253,
+  "fields": {
+    "company": 4,
+    "supplier": 8,
+    "product": 20,
+    "supplier_price": "177.45",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.527Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 254,
+  "fields": {
+    "company": 4,
+    "supplier": 7,
+    "product": 21,
+    "supplier_price": "36.40",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.527Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 255,
+  "fields": {
+    "company": 6,
+    "supplier": 10,
+    "product": 22,
+    "supplier_price": "52.64",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.529Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 256,
+  "fields": {
+    "company": 6,
+    "supplier": 10,
+    "product": 23,
+    "supplier_price": "319.60",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.531Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 257,
+  "fields": {
+    "company": 6,
+    "supplier": 9,
+    "product": 24,
+    "supplier_price": "108.10",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.532Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 258,
+  "fields": {
+    "company": 6,
+    "supplier": 9,
+    "product": 25,
+    "supplier_price": "173.90",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.532Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 259,
+  "fields": {
+    "company": 6,
+    "supplier": 9,
+    "product": 26,
+    "supplier_price": "197.40",
+    "is_active": true,
+    "created_at": "2026-08-27T05:23:17.533Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 260,
+  "fields": {
+    "company": 2,
+    "supplier": 3,
+    "product": 27,
+    "supplier_price": "240.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.525Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 261,
+  "fields": {
+    "company": 2,
+    "supplier": 1,
+    "product": 27,
+    "supplier_price": "235.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.574Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 262,
+  "fields": {
+    "company": 2,
+    "supplier": 3,
+    "product": 28,
+    "supplier_price": "100.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.582Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 263,
+  "fields": {
+    "company": 2,
+    "supplier": 4,
+    "product": 29,
+    "supplier_price": "80.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.591Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 264,
+  "fields": {
+    "company": 2,
+    "supplier": 1,
+    "product": 29,
+    "supplier_price": "78.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.596Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 265,
+  "fields": {
+    "company": 2,
+    "supplier": 3,
+    "product": 30,
+    "supplier_price": "135.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.604Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 266,
+  "fields": {
+    "company": 2,
+    "supplier": 3,
+    "product": 31,
+    "supplier_price": "42.00",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.612Z"
+  }
+},
+{
+  "model": "products.supplierproduct",
+  "pk": 267,
+  "fields": {
+    "company": 2,
+    "supplier": 4,
+    "product": 31,
+    "supplier_price": "43.50",
+    "is_active": true,
+    "created_at": "2026-08-27T05:50:44.616Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 2,
+  "fields": {
+    "bill_no": "KG22-002",
+    "bill_id": 10,
+    "company_id": 1,
+    "supplier_id": 22,
+    "previous_due_date": "2026-09-21",
+    "new_due_date": "2026-10-21",
+    "bill_due_date": "2026-10-21",
+    "extension_days": 30,
+    "narration": "Bank clearance pending",
+    "created_at": "2026-09-02T06:14:55.333Z",
+    "updated_at": "2026-09-02T06:14:55.333Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 3,
+  "fields": {
+    "bill_no": "KG22-002",
+    "bill_id": 10,
+    "company_id": 1,
+    "supplier_id": 22,
+    "previous_due_date": "2026-10-21",
+    "new_due_date": "2026-11-20",
+    "bill_due_date": "2026-11-20",
+    "extension_days": 30,
+    "narration": "Extended by 30 days",
+    "created_at": "2026-09-02T06:15:04.600Z",
+    "updated_at": "2026-09-02T06:15:04.600Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 4,
+  "fields": {
+    "bill_no": "KG22-002",
+    "bill_id": 10,
+    "company_id": 1,
+    "supplier_id": 22,
+    "previous_due_date": "2026-11-20",
+    "new_due_date": "2026-11-30",
+    "bill_due_date": "2026-11-30",
+    "extension_days": 10,
+    "narration": "Payment scheduled next week",
+    "created_at": "2026-09-02T06:15:14.562Z",
+    "updated_at": "2026-09-02T06:15:14.562Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 8,
+  "fields": {
+    "bill_no": "KG5-002",
+    "bill_id": 19,
+    "company_id": 3,
+    "supplier_id": 5,
+    "previous_due_date": "2027-02-18",
+    "new_due_date": "2027-02-23",
+    "bill_due_date": "2027-02-23",
+    "extension_days": 5,
+    "narration": "Extended by 5 days",
+    "created_at": "2026-09-02T07:42:35.002Z",
+    "updated_at": "2026-09-02T07:42:35.002Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 9,
+  "fields": {
+    "bill_no": "KG5-001",
+    "bill_id": 17,
+    "company_id": 3,
+    "supplier_id": 5,
+    "previous_due_date": "2026-09-04",
+    "new_due_date": "2026-09-19",
+    "bill_due_date": "2026-09-19",
+    "extension_days": 15,
+    "narration": "Extended by 15 days",
+    "created_at": "2026-09-02T07:48:17.207Z",
+    "updated_at": "2026-09-02T07:48:17.207Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 10,
+  "fields": {
+    "bill_no": "KG22-002",
+    "bill_id": 10,
+    "company_id": 1,
+    "supplier_id": 22,
+    "previous_due_date": "2026-11-30",
+    "new_due_date": "2026-12-30",
+    "bill_due_date": "2026-12-30",
+    "extension_days": 30,
+    "narration": "Stock under verification",
+    "created_at": "2026-09-02T08:41:46.042Z",
+    "updated_at": "2026-09-02T08:41:46.043Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 12,
+  "fields": {
+    "bill_no": "GE2-002",
+    "bill_id": 4,
+    "company_id": 1,
+    "supplier_id": 2,
+    "previous_due_date": "2026-09-21",
+    "new_due_date": "2026-09-26",
+    "bill_due_date": "2026-09-26",
+    "extension_days": 5,
+    "narration": "Payment scheduled next week",
+    "created_at": "2026-09-02T10:49:20.408Z",
+    "updated_at": "2026-09-02T10:49:20.409Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 13,
+  "fields": {
+    "bill_no": "MF21-002",
+    "bill_id": 7,
+    "company_id": 1,
+    "supplier_id": 21,
+    "previous_due_date": "2026-09-21",
+    "new_due_date": "2026-09-26",
+    "bill_due_date": "2026-09-26",
+    "extension_days": 5,
+    "narration": "ggggggggg",
+    "created_at": "2026-09-03T05:20:14.440Z",
+    "updated_at": "2026-09-03T05:20:14.440Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 14,
+  "fields": {
+    "bill_no": "GE2-002",
+    "bill_id": 4,
+    "company_id": 1,
+    "supplier_id": 2,
+    "previous_due_date": "2026-09-26",
+    "new_due_date": "2026-10-11",
+    "bill_due_date": "2026-10-11",
+    "extension_days": 15,
+    "narration": "Awaiting client collection",
+    "created_at": "2026-09-03T05:28:22.285Z",
+    "updated_at": "2026-09-03T05:28:22.285Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 15,
+  "fields": {
+    "bill_no": "AF10-002",
+    "bill_id": 37,
+    "company_id": 6,
+    "supplier_id": 10,
+    "previous_due_date": "2026-09-21",
+    "new_due_date": "2026-09-26",
+    "bill_due_date": "2026-09-26",
+    "extension_days": 5,
+    "narration": "Awaiting client collection",
+    "created_at": "2026-09-05T06:00:00.251Z",
+    "updated_at": "2026-09-05T06:00:00.251Z"
+  }
+},
+{
+  "model": "products.commitment",
+  "pk": 16,
+  "fields": {
+    "bill_no": "MF3-002",
+    "bill_id": 13,
+    "company_id": 2,
+    "supplier_id": 3,
+    "previous_due_date": "2026-09-21",
+    "new_due_date": "2026-10-21",
+    "bill_due_date": "2026-10-21",
+    "extension_days": 30,
+    "narration": "Payment scheduled next week",
+    "created_at": "2026-09-05T07:01:57.013Z",
+    "updated_at": "2026-09-05T07:01:57.013Z"
+  }
+}
+]

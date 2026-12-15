@@ -55,6 +55,11 @@ if IS_PRODUCTION:
 else:
     DEBUG = os.environ.get('DEBUG', 'True').strip().lower() in {'1', 'true', 'yes'}
     ALLOWED_HOSTS = ['*']
+    CSRF_TRUSTED_ORIGINS = [
+        'https://*.devtunnels.ms',
+        'http://localhost:8000',
+        'http://127.0.0.1:8000',
+    ]
 USE_X_FORWARDED_HOST = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # Set SECURE_SSL_REDIRECT=True in .env only AFTER you have SSL (HTTPS) configured.

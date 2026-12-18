@@ -752,7 +752,9 @@ class _CartScreenState extends State<CartScreen> {
     }
     final cartList = widget.cartItems.entries
         .map((e) => {
-              'product_id': e.key.id,
+              'product_id': e.key.globalProductId ?? e.key.id,
+              if (e.key.globalProductId != null)
+                'global_product_id': e.key.globalProductId,
               if (e.key.customerProductId != null)
                 'customer_product_id': e.key.customerProductId,
               if (e.key.supplierProductId != null)

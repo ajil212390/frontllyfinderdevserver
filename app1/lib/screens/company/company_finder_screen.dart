@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/product.dart';
 import '../../services/api_service.dart';
 import '../../widgets/custom_snackbar.dart';
+import '../../widgets/glass_skeleton.dart';
 import '../home_screen.dart';
 import '../order_history_screen.dart';
 import '../profile_screen.dart';
@@ -349,10 +350,14 @@ class _CompanyFinderScreenState extends State<CompanyFinderScreen> {
     final direct =
         (company['categoryname'] ?? company['category_name'] ?? '').toString();
     if (direct.trim().isNotEmpty) return direct.trim();
-    final categoryId = company['categoryid'] ?? company['category_id'];
+    final rawCompCatId = company['categoryid'] ?? company['category_id'];
+    final categoryId = rawCompCatId is int ? rawCompCatId : int.tryParse(rawCompCatId?.toString() ?? '');
+    if (categoryId == null) return '';
     for (final cat in _categories) {
-      if ((cat['categoryid'] ?? cat['id']) == categoryId) {
-        return (cat['categoryname'] ?? cat['name'] ?? '').toString().trim();
+      final rawCatId = cat['company_category_id'] ?? cat['categoryid'] ?? cat['id'];
+      final catIdInt = rawCatId is int ? rawCatId : int.tryParse(rawCatId?.toString() ?? '');
+      if (catIdInt == categoryId) {
+        return (cat['company_category_name'] ?? cat['categoryname'] ?? cat['name'] ?? '').toString().trim();
       }
     }
     return '';
@@ -881,6 +886,9 @@ class _CompanyFinderScreenState extends State<CompanyFinderScreen> {
   }
 
   Widget _buildCategoryChips() {
+    if (_isLoading && _categories.isEmpty) {
+      return const StoreCategoryChipsSkeleton();
+    }
     return Container(
       decoration: const BoxDecoration(
         border: Border(
@@ -1062,16 +1070,7 @@ class _CompanyFinderScreenState extends State<CompanyFinderScreen> {
           ),
           const SizedBox(height: 12),
           if (_isLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
-              child: Center(
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    CompanyGlassTokens.blue,
-                  ),
-                ),
-              ),
-            )
+            const StoreFinderSkeletonList()
           else
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),

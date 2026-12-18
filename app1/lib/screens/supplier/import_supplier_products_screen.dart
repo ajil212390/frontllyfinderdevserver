@@ -36,10 +36,15 @@ class _ImportSupplierProductsScreenState
 
   Map<String, dynamic> _supplier = {};
   List<Map<String, dynamic>> _products = [];
-  Set<int> _selectedProductIds = {};
+  final Set<int> _selectedProductIds = {};
+  final Set<int> _initialSelectedProductIds = {};
   String _searchQuery = '';
   String _sortBy = 'name_asc'; // 'name_asc', 'name_desc', 'category'
   String _selectedCategory = 'All';
+  String _catalogFilter = 'all'; // 'all', 'available', 'in_catalog'
+  int _catalogPage = 1;
+  bool _hasMoreProducts = false;
+  bool _isLoadingMore = false;
 
   @override
   void initState() {
@@ -53,16 +58,22 @@ class _ImportSupplierProductsScreenState
     super.dispose();
   }
 
-  Future<void> _loadCatalog() async {
-    if (mounted) {
+  Future<void> _loadCatalog({bool loadMore = false}) async {
+    if (mounted && !loadMore) {
       setState(() {
         _isLoading = true;
         _error = null;
       });
+    } else if (mounted) {
+      setState(() => _isLoadingMore = true);
     }
     try {
-      final resp =
-          await ApiService.fetchSupplierCatalogForImport(widget.supplierIdentifier);
+      final nextPage = loadMore ? _catalogPage + 1 : 1;
+      final resp = await ApiService.fetchSupplierCatalogForImport(
+        widget.supplierIdentifier,
+        page: nextPage,
+        pageSize: 100,
+      );
       if (!mounted) return;
       final suppInfo = resp['supplier'] is Map
           ? Map<String, dynamic>.from(resp['supplier'] as Map)
@@ -73,29 +84,52 @@ class _ImportSupplierProductsScreenState
             )
           : <Map<String, dynamic>>[];
 
-      // Pre-check every supplier product by default (Table 2 supplier_product_id)
-      final allChecked = rawProducts
-          .map((p) =>
-              ((p['supplier_product_id'] ?? p['id'] ?? p['productid']) as num?)
-                  ?.toInt())
+      final pagination = resp['pagination'] is Map
+          ? Map<String, dynamic>.from(resp['pagination'] as Map)
+          : <String, dynamic>{};
+      final totalPages = (pagination['total_pages'] as num?)?.toInt() ?? 1;
+      final initialSelectionIds = rawProducts
+          .where((product) => product['already_imported'] == true)
+          .map(
+            (product) =>
+                ((product['supplier_product_id'] ?? product['id']) as num?)
+                    ?.toInt(),
+          )
           .whereType<int>()
           .toSet();
 
       setState(() {
         _supplier = suppInfo;
-        _products = rawProducts;
-        _selectedProductIds = allChecked;
+        if (loadMore) {
+          _products.addAll(rawProducts);
+        } else {
+          _products = rawProducts;
+          _selectedProductIds.clear();
+          _initialSelectedProductIds.clear();
+        }
+        _initialSelectedProductIds.addAll(initialSelectionIds);
+        _selectedProductIds.addAll(initialSelectionIds);
+        _catalogPage = nextPage;
+        _hasMoreProducts = nextPage < totalPages;
         _isLoading = false;
+        _isLoadingMore = false;
       });
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = e.toString().replaceAll('Exception: ', '');
+          if (!loadMore) {
+            _error = e.toString().replaceAll('Exception: ', '');
+          }
           _isLoading = false;
+          _isLoadingMore = false;
         });
       }
     }
   }
+
+  bool get _hasSelectionChanges =>
+      _selectedProductIds.difference(_initialSelectedProductIds).isNotEmpty ||
+      _initialSelectedProductIds.difference(_selectedProductIds).isNotEmpty;
 
   List<String> get _categories {
     final set = <String>{};
@@ -107,9 +141,20 @@ class _ImportSupplierProductsScreenState
     return ['All', ...list];
   }
 
+  bool _isDuplicateGlobal(Map<String, dynamic> item) =>
+      item['duplicate_global_product'] == true;
+
+  bool _isAlreadyInCatalog(Map<String, dynamic> item) =>
+      item['already_in_company_catalog'] == true ||
+      item['already_imported'] == true ||
+      _isDuplicateGlobal(item);
+
   List<Map<String, dynamic>> get _filteredProducts {
     final q = _searchQuery.trim().toLowerCase();
     final list = _products.where((p) {
+      final inCatalog = _isAlreadyInCatalog(p);
+      if (_catalogFilter == 'available' && inCatalog) return false;
+      if (_catalogFilter == 'in_catalog' && !inCatalog) return false;
       final cat = (p['categoryname'] ?? '').toString().trim();
       if (_selectedCategory != 'All' &&
           cat.toLowerCase() != _selectedCategory.toLowerCase()) {
@@ -118,16 +163,17 @@ class _ImportSupplierProductsScreenState
       if (q.isEmpty) return true;
       final name = (p['productname'] ?? '').toString().toLowerCase();
       final unit = (p['unitname'] ?? '').toString().toLowerCase();
-      return name.contains(q) || cat.toLowerCase().contains(q) || unit.contains(q);
+      return name.contains(q) ||
+          cat.toLowerCase().contains(q) ||
+          unit.contains(q);
     }).toList();
 
     switch (_sortBy) {
       case 'name_desc':
         list.sort(
-          (a, b) => (b['productname'] ?? '')
-              .toString()
-              .toLowerCase()
-              .compareTo((a['productname'] ?? '').toString().toLowerCase()),
+          (a, b) => (b['productname'] ?? '').toString().toLowerCase().compareTo(
+            (a['productname'] ?? '').toString().toLowerCase(),
+          ),
         );
         break;
       case 'category':
@@ -140,10 +186,9 @@ class _ImportSupplierProductsScreenState
         break;
       default:
         list.sort(
-          (a, b) => (a['productname'] ?? '')
-              .toString()
-              .toLowerCase()
-              .compareTo((b['productname'] ?? '').toString().toLowerCase()),
+          (a, b) => (a['productname'] ?? '').toString().toLowerCase().compareTo(
+            (b['productname'] ?? '').toString().toLowerCase(),
+          ),
         );
         break;
     }
@@ -159,8 +204,9 @@ class _ImportSupplierProductsScreenState
         trimmed.startsWith('data:')) {
       return trimmed;
     }
-    final baseUrl =
-        ApiService.baseUrl.replaceAll('/api', '').replaceAll(RegExp(r'/+$'), '');
+    final baseUrl = ApiService.baseUrl
+        .replaceAll('/api', '')
+        .replaceAll(RegExp(r'/+$'), '');
     if (trimmed.startsWith('/media/')) return '$baseUrl$trimmed';
     if (trimmed.startsWith('media/')) return '$baseUrl/$trimmed';
     if (trimmed.startsWith('/')) return '$baseUrl$trimmed';
@@ -168,20 +214,51 @@ class _ImportSupplierProductsScreenState
   }
 
   Future<void> _importSelected() async {
-    if (_isSaving) return;
+    if (_isSaving || !_hasSelectionChanges) return;
     setState(() => _isSaving = true);
     try {
-      final resp = await ApiService.importSupplierProducts(
-        supplierIdentifier: widget.supplierIdentifier,
-        productIds: _selectedProductIds.toList(),
+      final addedIds = _selectedProductIds
+          .difference(_initialSelectedProductIds)
+          .toList();
+      final removedIds = _initialSelectedProductIds.difference(
+        _selectedProductIds,
       );
+      var addedCount = 0;
+      var skippedCount = 0;
+      if (addedIds.isNotEmpty) {
+        final resp = await ApiService.importSupplierProducts(
+          supplierIdentifier: widget.supplierIdentifier,
+          productIds: addedIds,
+        );
+        addedCount =
+            (resp['imported_count'] as num?)?.toInt() ?? addedIds.length;
+        skippedCount = (resp['skipped_count'] as num?)?.toInt() ?? 0;
+      }
+      for (final supplierProductId in removedIds) {
+        final product = _products.firstWhere(
+          (item) =>
+              ((item['supplier_product_id'] ?? item['id']) as num?)?.toInt() ==
+              supplierProductId,
+          orElse: () => <String, dynamic>{},
+        );
+        final mappingProductId = (product['mapping_product_id'] as num?)
+            ?.toInt();
+        if (mappingProductId == null) {
+          throw Exception(
+            'Could not identify an existing selection to remove. Refresh and retry.',
+          );
+        }
+        await ApiService.deactivateMappingProduct(mappingProductId);
+      }
       if (!mounted) return;
-      final count = (resp['imported_count'] as num?)?.toInt() ??
-          _selectedProductIds.length;
+      final skipNote = skippedCount > 0
+          ? ' ($skippedCount skipped: already exists in your product catalogue)'
+          : '';
       CustomSnackBar.show(
         context: context,
-        message: '$count product${count == 1 ? '' : 's'} imported from ${widget.supplierName}.',
-        isError: false,
+        message:
+            'Selection saved: $addedCount product${addedCount == 1 ? '' : 's'} added, ${removedIds.length} removed.$skipNote',
+        isError: addedCount == 0 && skippedCount > 0 && removedIds.isEmpty,
       );
       Navigator.pop(context, true);
     } catch (e) {
@@ -339,9 +416,20 @@ class _ImportSupplierProductsScreenState
     final visible = _filteredProducts;
     final suppName = (_supplier['name'] ?? widget.supplierName).toString();
     final suppLogo =
-        (_supplier['supplierlogourl'] ?? widget.supplierLogoUrl ?? '').toString();
+        (_supplier['supplierlogourl'] ?? widget.supplierLogoUrl ?? '')
+            .toString();
+    final selectableIds = _products
+        .where((p) => p['selectable'] != false && !_isDuplicateGlobal(p))
+        .map(
+          (p) =>
+              ((p['supplier_product_id'] ?? p['id'] ?? p['productid']) as num?)
+                  ?.toInt(),
+        )
+        .whereType<int>()
+        .toSet();
     final allSelected =
-        _products.isNotEmpty && _selectedProductIds.length == _products.length;
+        selectableIds.isNotEmpty &&
+        selectableIds.every(_selectedProductIds.contains);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
@@ -370,8 +458,9 @@ class _ImportSupplierProductsScreenState
                                 children: [
                                   GlassAvatarCircle(
                                     name: suppName,
-                                    imageUrl:
-                                        suppLogo.isNotEmpty ? suppLogo : null,
+                                    imageUrl: suppLogo.isNotEmpty
+                                        ? suppLogo
+                                        : null,
                                     size: 40,
                                     fontSize: 15,
                                   ),
@@ -527,6 +616,55 @@ class _ImportSupplierProductsScreenState
                       ),
 
                       if (!_isLoading && _products.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          child: Row(
+                            children: [
+                              for (final entry in const [
+                                ('all', 'All Products'),
+                                ('available', 'Available'),
+                                ('in_catalog', 'In Catalog'),
+                              ]) ...[
+                                GestureDetector(
+                                  onTap: () {
+                                    HapticFeedback.selectionClick();
+                                    setState(() => _catalogFilter = entry.$1);
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 6,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: _catalogFilter == entry.$1
+                                          ? CompanyGlassTokens.ink
+                                          : Colors.white,
+                                      borderRadius: BorderRadius.circular(18),
+                                      border: Border.all(
+                                        color: _catalogFilter == entry.$1
+                                            ? CompanyGlassTokens.ink
+                                            : const Color(0xFFE5EAF4),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      entry.$2,
+                                      style: CompanyGlassTokens.textStyle(
+                                        size: 11.5,
+                                        weight: FontWeight.w700,
+                                        color: _catalogFilter == entry.$1
+                                            ? Colors.white
+                                            : CompanyGlassTokens.ink,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                            ],
+                          ),
+                        ),
                         if (_categories.length > 1) ...[
                           const SizedBox(height: 10),
                           SingleChildScrollView(
@@ -588,19 +726,22 @@ class _ImportSupplierProductsScreenState
                               ),
                             ),
                             GestureDetector(
-                              onTap: () {
-                                HapticFeedback.selectionClick();
-                                setState(() {
-                                  if (allSelected) {
-                                    _selectedProductIds.clear();
-                                  } else {
-                                    _selectedProductIds = _products
-                                        .map((p) => ((p['supplier_product_id'] ?? p['id'] ?? p['productid']) as num?)?.toInt())
-                                        .whereType<int>()
-                                        .toSet();
-                                  }
-                                });
-                              },
+                              onTap: selectableIds.isEmpty
+                                  ? null
+                                  : () {
+                                      HapticFeedback.selectionClick();
+                                      setState(() {
+                                        if (allSelected) {
+                                          _selectedProductIds.removeAll(
+                                            selectableIds,
+                                          );
+                                        } else {
+                                          _selectedProductIds.addAll(
+                                            selectableIds,
+                                          );
+                                        }
+                                      });
+                                    },
                               child: Text(
                                 allSelected ? 'Uncheck all' : 'Check all',
                                 style: CompanyGlassTokens.textStyle(
@@ -626,160 +767,230 @@ class _ImportSupplierProductsScreenState
                           ),
                         )
                       : _error != null
-                          ? Center(
-                              child: Padding(
-                                padding: const EdgeInsets.all(24),
-                                child: Text(
-                                  _error!,
-                                  textAlign: TextAlign.center,
-                                  style: CompanyGlassTokens.textStyle(
-                                    size: 14,
-                                    color: CompanyGlassTokens.muted,
-                                  ),
-                                ),
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              _error!,
+                              textAlign: TextAlign.center,
+                              style: CompanyGlassTokens.textStyle(
+                                size: 14,
+                                color: CompanyGlassTokens.muted,
                               ),
-                            )
-                          : visible.isEmpty
-                              ? Center(
-                                  child: Text(
-                                    _products.isEmpty
-                                        ? 'This supplier has not added any products yet.'
-                                        : 'No matching products found.',
-                                    style: CompanyGlassTokens.textStyle(
-                                      size: 14,
-                                      color: CompanyGlassTokens.muted,
-                                    ),
-                                  ),
-                                )
-                              : ListView.separated(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    16,
-                                    2,
-                                    16,
-                                    16,
-                                  ),
-                                  physics: const BouncingScrollPhysics(),
-                                  itemCount: visible.length,
-                                  separatorBuilder: (_, __) =>
-                                      const SizedBox(height: 10),
-                                  itemBuilder: (context, idx) {
-                                    final item = visible[idx];
-                                    final pid = ((item['supplier_product_id'] ??
-                                            item['id'] ??
-                                            item['productid']) as num?)
-                                        ?.toInt();
-                                    final isChecked = pid != null &&
-                                        _selectedProductIds.contains(pid);
-                                    final name =
-                                        (item['productname'] ?? '').toString();
-                                    final cat =
-                                        (item['categoryname'] ?? '').toString();
-                                    final unit =
-                                        (item['unitname'] ?? '').toString();
-                                    final meta = [
-                                      if (cat.isNotEmpty) cat,
-                                      if (unit.isNotEmpty) unit,
-                                    ].join(' · ');
-
-                                    return GlassCard(
-                                      borderRadius: 22,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 14,
-                                        vertical: 12,
-                                      ),
-                                      onTap: pid == null
-                                          ? null
-                                          : () {
-                                              HapticFeedback.selectionClick();
-                                              setState(() {
-                                                if (isChecked) {
-                                                  _selectedProductIds.remove(pid);
-                                                } else {
-                                                  _selectedProductIds.add(pid);
-                                                }
-                                              });
-                                            },
-                                      child: Row(
-                                        children: [
-                                          _buildThumb(item),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Text(
-                                                  name,
-                                                  maxLines: 2,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: CompanyGlassTokens
-                                                      .textStyle(
-                                                    size: 14.5,
-                                                    weight: FontWeight.w700,
-                                                  ),
-                                                ),
-                                                if (meta.isNotEmpty) ...[
-                                                  const SizedBox(height: 2),
-                                                  Text(
-                                                    meta,
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style: CompanyGlassTokens
-                                                        .textStyle(
-                                                      size: 12,
-                                                      color: CompanyGlassTokens
-                                                          .muted,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ],
-                                            ),
+                            ),
+                          ),
+                        )
+                      : visible.isEmpty
+                      ? Center(
+                          child: Text(
+                            _products.isEmpty
+                                ? 'This supplier has not added any products yet.'
+                                : 'No matching products found.',
+                            style: CompanyGlassTokens.textStyle(
+                              size: 14,
+                              color: CompanyGlassTokens.muted,
+                            ),
+                          ),
+                        )
+                      : ListView.separated(
+                          padding: const EdgeInsets.fromLTRB(16, 2, 16, 16),
+                          physics: const BouncingScrollPhysics(),
+                          itemCount:
+                              visible.length + (_hasMoreProducts ? 1 : 0),
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 10),
+                          itemBuilder: (context, idx) {
+                            if (idx == visible.length) {
+                              return Center(
+                                child: TextButton(
+                                  onPressed: _isLoadingMore
+                                      ? null
+                                      : () => _loadCatalog(loadMore: true),
+                                  child: _isLoadingMore
+                                      ? const SizedBox(
+                                          width: 18,
+                                          height: 18,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
                                           ),
-                                          const SizedBox(width: 10),
-                                          AnimatedContainer(
-                                            duration: const Duration(
-                                              milliseconds: 180,
+                                        )
+                                      : const Text('Load more products'),
+                                ),
+                              );
+                            }
+                            final item = visible[idx];
+                            final pid =
+                                ((item['supplier_product_id'] ??
+                                            item['id'] ??
+                                            item['productid'])
+                                        as num?)
+                                    ?.toInt();
+                            final isChecked =
+                                pid != null &&
+                                _selectedProductIds.contains(pid);
+                            final isDuplicateGlobal = _isDuplicateGlobal(item);
+                            final alreadyImportedHere =
+                                item['already_imported'] == true;
+                            final isSelectable =
+                                item['selectable'] != false &&
+                                !isDuplicateGlobal;
+                            final existingSupplierName =
+                                (item['existing_supplier_name'] ?? '')
+                                    .toString()
+                                    .trim();
+                            final name = (item['productname'] ?? '').toString();
+                            final cat = (item['categoryname'] ?? '').toString();
+                            final unit = (item['unitname'] ?? '').toString();
+                            final meta = [
+                              if (cat.isNotEmpty) cat,
+                              if (unit.isNotEmpty) unit,
+                            ].join(' · ');
+
+                            return GlassCard(
+                              borderRadius: 22,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 12,
+                              ),
+                              onTap: pid == null
+                                  ? null
+                                  : isDuplicateGlobal
+                                  ? () => CustomSnackBar.show(
+                                      context: context,
+                                      message:
+                                          'Already exists in your product catalogue.',
+                                      isError: true,
+                                    )
+                                  : (!isSelectable && !isChecked)
+                                  ? null
+                                  : () {
+                                      HapticFeedback.selectionClick();
+                                      setState(() {
+                                        if (isChecked) {
+                                          _selectedProductIds.remove(pid);
+                                        } else {
+                                          _selectedProductIds.add(pid);
+                                        }
+                                      });
+                                    },
+                              child: Row(
+                                children: [
+                                  _buildThumb(item),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          name,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: CompanyGlassTokens.textStyle(
+                                            size: 14.5,
+                                            weight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        if (meta.isNotEmpty) ...[
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            meta,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: CompanyGlassTokens.textStyle(
+                                              size: 12,
+                                              color: CompanyGlassTokens.muted,
                                             ),
-                                            width: 24,
-                                            height: 24,
-                                            decoration: BoxDecoration(
-                                              color: isChecked
-                                                  ? CompanyGlassTokens.blue
-                                                  : const Color(0xFFF1F4F9),
-                                              shape: BoxShape.circle,
-                                              border: Border.all(
-                                                color: isChecked
-                                                    ? CompanyGlassTokens.blue
-                                                    : const Color(0xFFD0D8E4),
-                                                width: 1.5,
-                                              ),
-                                            ),
-                                            child: isChecked
-                                                ? const Icon(
-                                                    Icons.check_rounded,
-                                                    size: 15,
-                                                    color: Colors.white,
-                                                  )
-                                                : null,
                                           ),
                                         ],
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          isDuplicateGlobal
+                                              ? (existingSupplierName.isNotEmpty
+                                                    ? 'Already exists in your product catalogue · via $existingSupplierName'
+                                                    : 'Already exists in your product catalogue')
+                                              : alreadyImportedHere
+                                              ? 'Already exists in your product catalogue'
+                                              : !isSelectable
+                                              ? 'Discontinued'
+                                              : item['catalog_status_confirmed'] ==
+                                                    true
+                                              ? 'Supplier confirmed'
+                                              : 'Awaiting supplier confirmation',
+                                          style: CompanyGlassTokens.textStyle(
+                                            size: 11,
+                                            weight: FontWeight.w600,
+                                            color: isDuplicateGlobal
+                                                ? CompanyGlassTokens.red
+                                                : alreadyImportedHere
+                                                ? CompanyGlassTokens.green
+                                                : !isSelectable
+                                                ? CompanyGlassTokens.red
+                                                : item['catalog_status_confirmed'] ==
+                                                      true
+                                                ? CompanyGlassTokens.green
+                                                : CompanyGlassTokens.muted,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  if (isDuplicateGlobal)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
                                       ),
-                                    );
-                                  },
-                                ),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFF3F6FA),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Text(
+                                        'In Catalog',
+                                        style: CompanyGlassTokens.textStyle(
+                                          size: 11,
+                                          weight: FontWeight.w700,
+                                          color: CompanyGlassTokens.muted,
+                                        ),
+                                      ),
+                                    )
+                                  else
+                                    AnimatedContainer(
+                                    duration: const Duration(milliseconds: 180),
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      color: isChecked
+                                          ? CompanyGlassTokens.blue
+                                          : const Color(0xFFF1F4F9),
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: isChecked
+                                            ? CompanyGlassTokens.blue
+                                            : const Color(0xFFD0D8E4),
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    child: isChecked
+                                        ? const Icon(
+                                            Icons.check_rounded,
+                                            size: 15,
+                                            color: Colors.white,
+                                          )
+                                        : null,
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
                 ),
 
                 // Bottom Import CTA Bar
                 if (!_isLoading && _products.isNotEmpty)
                   Container(
-                    padding: EdgeInsets.fromLTRB(
-                      16,
-                      12,
-                      16,
-                      bottomInset + 14,
-                    ),
+                    padding: EdgeInsets.fromLTRB(16, 12, 16, bottomInset + 14),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.94),
                       border: const Border(
@@ -792,7 +1003,9 @@ class _ImportSupplierProductsScreenState
                     child: SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: _isSaving ? null : _importSelected,
+                        onPressed: _isSaving || !_hasSelectionChanges
+                            ? null
+                            : _importSelected,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: CompanyGlassTokens.blue,
                           foregroundColor: Colors.white,
@@ -812,9 +1025,9 @@ class _ImportSupplierProductsScreenState
                                 ),
                               )
                             : Text(
-                                _selectedProductIds.isEmpty
-                                    ? 'Save Selection (0)'
-                                    : 'Add ${_selectedProductIds.length} Product${_selectedProductIds.length == 1 ? '' : 's'} to Catalog',
+                                !_hasSelectionChanges
+                                    ? 'No Selection Changes'
+                                    : 'Save Selection (${_selectedProductIds.length})',
                                 style: CompanyGlassTokens.textStyle(
                                   size: 15,
                                   weight: FontWeight.w700,

@@ -39,6 +39,9 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
       widget.companyName.isNotEmpty ? widget.companyName : 'Not set';
   String _companyPhone = 'Not set';
   String _companyGst = 'Not set';
+  int? _companyCategoryId;
+  String _companyCategoryName = 'Not set';
+  List<Map<String, dynamic>> _companyCategories = [];
   String? _companyLogoUrl;
   bool _isUploadingLogo = false;
   List<Map<String, dynamic>> _companyGallery = [];
@@ -101,10 +104,31 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
 
   Future<void> _refreshCompanyDetails(
       int compId, SharedPreferences prefs) async {
-    final details = await CompanyService.fetchCompanyById(compId);
-    if (details == null || !mounted) return;
+    final results = await Future.wait([
+      CompanyService.fetchCompanyById(compId),
+      CompanyService.fetchCompanyCategories(),
+    ]);
+    final details = results[0] as Map<String, dynamic>?;
+    final cats = results[1] as List<Map<String, dynamic>>;
+    if (!mounted) return;
+    if (details == null) {
+      setState(() => _companyCategories = cats);
+      return;
+    }
     final logoUrl = (details['companylogourl'] ?? '').toString().trim();
     final gstVal = (details['companygstnumber'] ?? '').toString().trim();
+    final rawCatId = details['company_category_id'] ?? details['categoryid'];
+    final catId = rawCatId is int ? rawCatId : int.tryParse(rawCatId?.toString() ?? '');
+    String catName = (details['company_category_name'] ?? details['categoryname'] ?? '').toString().trim();
+    if (catName.isEmpty && catId != null) {
+      for (final cat in cats) {
+        final cid = cat['company_category_id'] ?? cat['categoryid'] ?? cat['id'];
+        if ((cid is int ? cid : int.tryParse(cid?.toString() ?? '')) == catId) {
+          catName = (cat['company_category_name'] ?? cat['categoryname'] ?? cat['name'] ?? '').toString().trim();
+          break;
+        }
+      }
+    }
     if (logoUrl.isNotEmpty) {
       await prefs.setString('companyLogoUrl', logoUrl);
     } else {
@@ -126,9 +150,120 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
       setState(() {
         _companyLogoUrl = logoUrl.isNotEmpty ? logoUrl : null;
         if (gstVal.isNotEmpty) _companyGst = gstVal;
+        _companyCategories = cats;
+        _companyCategoryId = catId;
+        _companyCategoryName = catName.isNotEmpty ? catName : 'Not set';
         _companyGallery = gallery;
       });
     }
+  }
+
+  Future<void> _showCategoryPickerSheet() async {
+    final cats = _companyCategories.isNotEmpty
+        ? _companyCategories
+        : await CompanyService.fetchCompanyCategories();
+    if (!mounted || cats.isEmpty) return;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        final bottomPad = MediaQuery.of(ctx).padding.bottom;
+        return Container(
+          padding: EdgeInsets.fromLTRB(20, 14, 20, (bottomPad > 0 ? bottomPad : 16) + 12),
+          decoration: const BoxDecoration(
+            color: Color(0xFFF6F8FD),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD0D7E6),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Select Store Category',
+                style: CompanyGlassTokens.textStyle(size: 18, weight: FontWeight.w800),
+              ),
+              const SizedBox(height: 12),
+              for (final cat in cats) ...[
+                Builder(
+                  builder: (_) {
+                    final rawId = cat['company_category_id'] ?? cat['categoryid'] ?? cat['id'];
+                    final cid = rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '');
+                    final cname = (cat['company_category_name'] ?? cat['categoryname'] ?? cat['name'] ?? '').toString().trim();
+                    final selected = cid != null && cid == _companyCategoryId;
+                    return ListTile(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      tileColor: selected ? CompanyGlassTokens.softBlue : Colors.white,
+                      leading: Icon(
+                        cname.toLowerCase().contains('electronic')
+                            ? Icons.devices_other_rounded
+                            : Icons.cake_rounded,
+                        color: selected ? CompanyGlassTokens.blue : CompanyGlassTokens.muted,
+                      ),
+                      title: Text(
+                        cname,
+                        style: CompanyGlassTokens.textStyle(
+                          weight: selected ? FontWeight.w800 : FontWeight.w600,
+                          color: selected ? CompanyGlassTokens.blue : CompanyGlassTokens.ink,
+                        ),
+                      ),
+                      trailing: selected
+                          ? const Icon(Icons.check_circle_rounded, color: CompanyGlassTokens.blue)
+                          : null,
+                      onTap: cid == null
+                          ? null
+                          : () async {
+                              Navigator.pop(ctx);
+                              final prefs = await SharedPreferences.getInstance();
+                              final userId = prefs.getInt('loggedInUserId') ?? _companyId;
+                              if (userId <= 0) return;
+                              try {
+                                await ApiService.updateCompany(
+                                  userId: userId,
+                                  companyCategoryId: cid,
+                                );
+                                if (mounted) {
+                                  setState(() {
+                                    _companyCategoryId = cid;
+                                    _companyCategoryName = cname;
+                                  });
+                                  CustomSnackBar.show(
+                                    context: context,
+                                    message: 'Store category updated to $cname',
+                                    isError: false,
+                                  );
+                                }
+                              } catch (e) {
+                                if (mounted) {
+                                  CustomSnackBar.show(
+                                    context: context,
+                                    message: 'Failed to update category: $e',
+                                    isError: true,
+                                  );
+                                }
+                              }
+                            },
+                    );
+                  },
+                ),
+                const SizedBox(height: 8),
+              ],
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _pickAndUploadLogo(ImageSource source) async {
@@ -1285,6 +1420,25 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
                         _companyGst,
                         'companyGstNumber',
                       ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(left: 58),
+                      child: Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: CompanyGlassTokens.divider,
+                      ),
+                    ),
+                    _buildDetailRow(
+                      icon: Icons.category_outlined,
+                      iconColor: CompanyGlassTokens.blue,
+                      iconBg: CompanyGlassTokens.softBlue,
+                      title: _companyCategoryName != 'Not set'
+                          ? _companyCategoryName
+                          : 'Select store category',
+                      subtitle: 'Shown on End User store finder',
+                      trailingPill: _companyCategoryName != 'Not set' ? 'Change' : 'Select',
+                      onTap: _showCategoryPickerSheet,
                     ),
                     const SizedBox(height: 22),
 

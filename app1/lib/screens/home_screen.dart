@@ -9,6 +9,7 @@ import '../models/product.dart';
 import '../services/api_service.dart';
 import 'product/cart_screen.dart';
 import '../widgets/custom_snackbar.dart';
+import '../widgets/glass_skeleton.dart';
 import 'chat/chat_screen.dart';
 import 'chat/conversation_list_screen.dart';
 import 'company/company_glass_theme.dart';
@@ -1230,6 +1231,9 @@ class _HomeScreenState extends State<HomeScreen> {
     const double bottomClearance = 94.0; // Clear of View Cart pill
 
     final int count = _categoryFilters.length;
+    if (_isLoading && count <= 1) {
+      return ProductCategoryRailSkeleton(availableHeight: availableHeight);
+    }
     if (count == 0) return const SizedBox.shrink();
 
     final double contentHeight = count * tileHeight + railVerticalPad * 2;
@@ -1341,14 +1345,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: List.generate(count, (index) {
                       final filter = _categoryFilters[index];
                       final isSelected = index == selectedIndex;
-                      final lowerFilter = filter.trim().toLowerCase();
-                      final String? assetImage = lowerFilter.contains('fmcg')
-                          ? 'assets/fmcg_category.jpg'
-                          : lowerFilter.contains('packet')
-                              ? 'assets/packets_category.jpg'
-                              : lowerFilter.contains('bakery')
-                                  ? 'assets/bakery_category.jpg'
-                                  : null;
+                      final String? assetImage =
+                          Product.getCategoryAssetImage(filter);
                       return GestureDetector(
                         onTap: () {
                           if (_selectedCategoryFilter == filter) return;
@@ -1455,18 +1453,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildProductsSection(List<Product> filteredProducts) {
     if (_isLoading) {
-      return ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        children: const [
-          SizedBox(height: 120),
-          Center(
-            child: CircularProgressIndicator(
-              valueColor:
-                  AlwaysStoppedAnimation<Color>(CompanyGlassTokens.blue),
-            ),
-          ),
-        ],
-      );
+      return const ProductCatalogSkeletonList();
     }
 
     if (_errorMessage != null) {

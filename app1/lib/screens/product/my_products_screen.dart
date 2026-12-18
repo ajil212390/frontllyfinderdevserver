@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/product.dart';
 import '../../services/api_service.dart';
 import '../../widgets/custom_snackbar.dart';
+import '../../widgets/glass_skeleton.dart';
 import '../company/company_glass_theme.dart';
 import '../supplier/supplier_onboarding_screen.dart';
 import 'product_detail_screen.dart';
@@ -408,16 +409,30 @@ class _MyProductsScreenState extends State<MyProductsScreen> {
     );
 
     if (confirmed != true || !mounted) return;
-    setState(() {
-      _myProducts.removeWhere(
-        (p) => p == product || (product.id != null && p.id == product.id),
+    try {
+      if (product.customerProductId != null) {
+        await ApiService.removeCompanyImportedProduct(product.customerProductId!);
+      }
+      if (!mounted) return;
+      setState(() {
+        _myProducts.removeWhere(
+          (p) => p == product || (product.id != null && p.id == product.id),
+        );
+      });
+      CustomSnackBar.show(
+        context: context,
+        message: 'Removed "${product.name}".',
+        isError: false,
       );
-    });
-    CustomSnackBar.show(
-      context: context,
-      message: 'Removed "${product.name}".',
-      isError: false,
-    );
+    } catch (e) {
+      if (mounted) {
+        CustomSnackBar.show(
+          context: context,
+          message: 'Failed to remove "${product.name}": $e',
+          isError: true,
+        );
+      }
+    }
   }
 
   void _showSortSheet() {
@@ -874,6 +889,12 @@ class _MyProductsScreenState extends State<MyProductsScreen> {
     const double bottomClearance = 24.0;
 
     final int count = _categoryFilters.length;
+    if (_isLoading && count <= 1) {
+      return ProductCategoryRailSkeleton(
+        availableHeight: availableHeight,
+        bottomClearance: 24.0,
+      );
+    }
     if (count == 0) return const SizedBox.shrink();
 
     final double contentHeight = count * tileHeight + railVerticalPad * 2;
@@ -983,14 +1004,8 @@ class _MyProductsScreenState extends State<MyProductsScreen> {
                     children: List.generate(count, (index) {
                       final filter = _categoryFilters[index];
                       final isSelected = index == selectedIndex;
-                      final lowerFilter = filter.trim().toLowerCase();
-                      final String? assetImage = lowerFilter.contains('fmcg')
-                          ? 'assets/fmcg_category.jpg'
-                          : lowerFilter.contains('packet')
-                              ? 'assets/packets_category.jpg'
-                              : lowerFilter.contains('bakery')
-                                  ? 'assets/bakery_category.jpg'
-                                  : null;
+                      final String? assetImage =
+                          Product.getCategoryAssetImage(filter);
                       return GestureDetector(
                         onTap: () {
                           if (_selectedCategoryFilter == filter) return;
@@ -1097,18 +1112,7 @@ class _MyProductsScreenState extends State<MyProductsScreen> {
 
   Widget _buildProductsSection(List<Product> filteredProducts) {
     if (_isLoading) {
-      return ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        children: const [
-          SizedBox(height: 120),
-          Center(
-            child: CircularProgressIndicator(
-              valueColor:
-                  AlwaysStoppedAnimation<Color>(CompanyGlassTokens.blue),
-            ),
-          ),
-        ],
-      );
+      return const ProductCatalogSkeletonList(showDualActionPills: true);
     }
 
     if (_error != null) {

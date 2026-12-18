@@ -1990,7 +1990,7 @@ class _ExtendDueDateBottomSheetState extends State<_ExtendDueDateBottomSheet> {
         setState(() => _companyCoinsBalance = newBal);
       }
 
-      // Deduct from Company Premium Tokens cache
+      // Deduct from Company Premium Tokens cache and sync authoritative server balance
       if (widget.mode == CommitmentMode.company && actualCoinCost > 0 && widget.companyId != null) {
         await WalletService.deductTokens(
           role: UserRole.company,
@@ -1998,6 +1998,16 @@ class _ExtendDueDateBottomSheetState extends State<_ExtendDueDateBottomSheet> {
           amount: actualCoinCost,
           reason: 'Extension fee for Bill #${widget.item.billNo}',
           referenceId: widget.item.billNo,
+          tokenType: TokenType.premium,
+        );
+      }
+      if (widget.mode == CommitmentMode.company &&
+          savedCommitment.coinsBalance != null &&
+          widget.companyId != null) {
+        await WalletService.setBalance(
+          role: UserRole.company,
+          id: widget.companyId!,
+          balance: savedCommitment.coinsBalance!,
           tokenType: TokenType.premium,
         );
       }

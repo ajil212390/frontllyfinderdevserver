@@ -142,6 +142,37 @@ class AuthService {
     return null;
   }
 
+  static Future<Map<String, dynamic>> registerSupplier({
+    required String supplierName,
+    required String username,
+    required String password,
+    String? phone,
+    String? email,
+    String? address,
+    String? gstNumber,
+  }) async {
+    final response = await http.post(
+      Uri.parse('$_base/register-supplier/'),
+      headers: BaseService.jsonHeaders,
+      body: jsonEncode({
+        'suppliername': supplierName,
+        'supplierusername': username,
+        'supplieruserpassword': password,
+        if (phone != null && phone.isNotEmpty) 'supplieruserphone': phone,
+        if (email != null && email.isNotEmpty) 'supplieruseremail': email,
+        if (address != null && address.isNotEmpty) 'supplieruseraddress': address,
+        if (gstNumber != null && gstNumber.isNotEmpty)
+          'supplierusergstnumber': gstNumber,
+      }),
+    );
+    final data = BaseService.decodeJson(response);
+    if (response.statusCode == 201) {
+      await BaseService.storeAccessToken(data['access_token']?.toString());
+      return data;
+    }
+    throw Exception(data['error'] ?? 'Supplier registration failed');
+  }
+
   static Future<Map<String, dynamic>> loginSupplier({
     required String username,
     required String password,
@@ -170,6 +201,7 @@ class AuthService {
     String? companyName,
     String? companyPhone,
     String? companyGstNumber,
+    int? companyCategoryId,
     String? logoFilePath,
     bool removeLogo = false,
   }) async {
@@ -191,6 +223,9 @@ class AuthService {
       if (companyGstNumber != null) {
         request.fields['companygstnumber'] = companyGstNumber;
       }
+      if (companyCategoryId != null) {
+        request.fields['company_category_id'] = companyCategoryId.toString();
+      }
 
       final xFile = XFile(logoFilePath);
       final bytes = await xFile.readAsBytes();
@@ -210,6 +245,7 @@ class AuthService {
     if (companyName != null) body['companyname'] = companyName;
     if (companyPhone != null) body['companyphonenumber'] = companyPhone;
     if (companyGstNumber != null) body['companygstnumber'] = companyGstNumber;
+    if (companyCategoryId != null) body['company_category_id'] = companyCategoryId;
     if (removeLogo) body['remove_logo'] = true;
     final response = await http.post(
       uri,

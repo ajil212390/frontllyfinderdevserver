@@ -27,6 +27,36 @@ class ProductService {
     throw Exception('Failed to load categories: ${response.statusCode}');
   }
 
+  static Future<List<Map<String, dynamic>>> fetchMainCategories() async {
+    try {
+      final response = await http
+          .get(
+            Uri.parse('$_base/maincategories/'),
+            headers: await BaseService.authenticatedHeaders(),
+          )
+          .timeout(const Duration(seconds: 15));
+      if (response.statusCode == 200) return BaseService.decodeJsonList(response);
+    } catch (_) {}
+    return [];
+  }
+
+  static Future<List<Map<String, dynamic>>> fetchSubcategories({
+    int? mainCategoryId,
+  }) async {
+    try {
+      final uri = Uri.parse('$_base/subcategories/').replace(
+        queryParameters: (mainCategoryId != null && mainCategoryId > 0)
+            ? {'maincategory_id': mainCategoryId.toString()}
+            : null,
+      );
+      final response = await http
+          .get(uri, headers: await BaseService.authenticatedHeaders())
+          .timeout(const Duration(seconds: 15));
+      if (response.statusCode == 200) return BaseService.decodeJsonList(response);
+    } catch (_) {}
+    return [];
+  }
+
   static Future<List<Map<String, dynamic>>> fetchCategoriesMap() async {
     try {
       final response = await http.get(Uri.parse('$_base/categories/'), headers: await BaseService.authenticatedHeaders());

@@ -1948,6 +1948,14 @@ class _CompanyExtendDueDateSheetState extends State<CompanyExtendDueDateSheet> {
           tokenType: TokenType.premium,
         );
       }
+      if (saved.coinsBalance != null && widget.companyId != null) {
+        await WalletService.setBalance(
+          role: UserRole.company,
+          id: widget.companyId!,
+          balance: saved.coinsBalance!,
+          tokenType: TokenType.premium,
+        );
+      }
 
       if (actualCoinCost > 0 && widget.item.partyId != null) {
         await WalletService.creditTokens(
@@ -2112,16 +2120,20 @@ class _CompanyExtendDueDateSheetState extends State<CompanyExtendDueDateSheet> {
                       : 'Custom',
                   _selectedExtensionDays != 5 && _selectedExtensionDays != 10,
                   () async {
+                    final baseDay = DateTime(baseDate.year, baseDate.month, baseDate.day);
                     final picked = await showDatePicker(
                       context: context,
-                      initialDate: _selectedDate,
-                      firstDate: baseDate.add(const Duration(days: 1)),
-                      lastDate: baseDate.add(const Duration(days: 730)),
+                      initialDate: _selectedDate.isAfter(baseDay)
+                          ? _selectedDate
+                          : baseDay.add(const Duration(days: 1)),
+                      firstDate: baseDay.add(const Duration(days: 1)),
+                      lastDate: baseDay.add(const Duration(days: 730)),
                     );
                     if (picked != null) {
                       setState(() {
                         _selectedDate = picked;
-                        final diff = picked.difference(baseDate).inDays;
+                        final pickedDay = DateTime(picked.year, picked.month, picked.day);
+                        final diff = pickedDay.difference(baseDay).inDays;
                         _selectedExtensionDays = diff > 0 ? diff : 1;
                       });
                     }

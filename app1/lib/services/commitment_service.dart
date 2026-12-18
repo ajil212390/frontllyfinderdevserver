@@ -52,10 +52,15 @@ class CommitmentService {
     }
 
     final responseData = BaseService.decodeJson(response);
-    if (responseData is! Map<String, dynamic> || responseData['id'] == null) {
+    if (responseData is! Map<String, dynamic> ||
+        (responseData['id'] == null && responseData['commitment_id'] == null)) {
       throw Exception('The server returned an invalid commitment response.');
     }
-    final commitment = BillCommitment.fromJson(responseData);
+    final normalized = <String, dynamic>{
+      ...responseData,
+      'id': responseData['id'] ?? responseData['commitment_id'],
+    };
+    final commitment = BillCommitment.fromJson(normalized);
     await _saveLocalCommitment(billNo, commitment);
     return commitment;
   }
@@ -184,21 +189,48 @@ class CommitmentService {
       final partyPhone = (b['phone'] ?? b['supplier_phone'] ?? b['company_phone'] ?? b['mobile'])?.toString();
 
       final invoiceDate = parseFlexibleDate(b['date'] ?? b['bill_date'] ?? b['invoice_date']);
-      final originalDueDate = parseFlexibleDate(b['due_date'] ?? b['original_due_date'] ?? b['duedate']);
+      final serverDueDate = parseFlexibleDate(b['due_date'] ?? b['duedate']);
+      final originalDueDate = parseFlexibleDate(b['original_due_date'] ?? b['due_date'] ?? b['duedate']);
 
-      // Fast instant load from local cached commitments (avoid blocking remote HTTP calls in loop)
-      List<BillCommitment> history = [];
+      // Merge server commitments (authoritative) with local cached commitments without duplicating IDs
+      final combined = <String, BillCommitment>{};
       try {
-        history = await _loadLocalCommitments(billNo);
+        final localHistory = await _loadLocalCommitments(billNo);
+        for (final c in localHistory) {
+          final key = c.id > 0 ? 'id_${c.id}' : 'loc_${c.createdAt}_${c.newDueDate}';
+          combined[key] = c;
+        }
       } catch (_) {}
 
-      DateTime? currentDue;
+      final rawCommits = b['commitments'];
+      if (rawCommits is List) {
+        for (final entry in rawCommits) {
+          if (entry is Map<String, dynamic>) {
+            final c = BillCommitment.fromJson(entry);
+            final key = c.id > 0 ? 'id_${c.id}' : 'rem_${c.createdAt}_${c.newDueDate}';
+            combined[key] = c;
+          } else if (entry is Map) {
+            final c = BillCommitment.fromJson(Map<String, dynamic>.from(entry));
+            final key = c.id > 0 ? 'id_${c.id}' : 'rem_${c.createdAt}_${c.newDueDate}';
+            combined[key] = c;
+          }
+        }
+      }
+
+      final history = combined.values.toList()
+        ..sort((a, b) {
+          final cmp = b.createdAt.compareTo(a.createdAt);
+          return cmp != 0 ? cmp : b.id.compareTo(a.id);
+        });
+
+      DateTime? currentDue = serverDueDate;
       if (history.isNotEmpty) {
-        // Check for latest newDueDate
         for (final c in history) {
           final parsed = parseFlexibleDate(c.newDueDate);
           if (parsed != null) {
-            currentDue = parsed;
+            if (currentDue == null || parsed.isAfter(currentDue)) {
+              currentDue = parsed;
+            }
             break;
           }
         }
@@ -253,9 +285,19 @@ class CommitmentService {
       final prefs = await SharedPreferences.getInstance();
       final key = '$_prefKeyPrefix${billNo.trim()}';
       final existingJson = prefs.getString(key);
-      List<dynamic> list = [];
+      final list = <Map<String, dynamic>>[];
       if (existingJson != null && existingJson.isNotEmpty) {
-        list = jsonDecode(existingJson) as List<dynamic>;
+        final decoded = jsonDecode(existingJson) as List<dynamic>;
+        for (final e in decoded) {
+          if (e is Map) {
+            final map = Map<String, dynamic>.from(e);
+            final existingId = map['id'];
+            if (commitment.id > 0 && existingId == commitment.id) {
+              continue;
+            }
+            list.add(map);
+          }
+        }
       }
       list.add(commitment.toJson());
       await prefs.setString(key, jsonEncode(list));

@@ -1201,7 +1201,9 @@ class _QuickOrderConfirmationSheetState
 
     final cartList = _entries
         .map((e) => {
-              'product_id': e.product.id,
+              'product_id': e.product.globalProductId ?? e.product.id,
+              if (e.product.globalProductId != null)
+                'global_product_id': e.product.globalProductId,
               if (e.product.customerProductId != null)
                 'customer_product_id': e.product.customerProductId,
               if (e.product.supplierProductId != null)

@@ -75,6 +75,26 @@ class Product {
     return Icons.inventory_2_rounded;
   }
 
+  static String? getCategoryAssetImage(String? name) {
+    final lower = (name ?? '').trim().toLowerCase();
+    if (lower.isEmpty) return null;
+    if (lower.contains('fmcg')) return 'assets/fmcg_category.jpg';
+    if (lower.contains('packet')) return 'assets/packets_category.jpg';
+    if (lower.contains('cake')) return 'assets/cake_category.jpg';
+    if (lower.contains('bakery')) return 'assets/bakery_category.jpg';
+    if (lower.contains('headphone')) return 'assets/headphone_category.jpg';
+    if (lower.contains('laptop')) return 'assets/laptop_category.jpg';
+    if (lower.contains('mobile') || lower.contains('phone')) {
+      return 'assets/mobile_category.jpg';
+    }
+    if (lower.contains('watch')) return 'assets/smartwatch_category.jpg';
+    if (RegExp(r'(?:^|[^a-z])tv(?:[^a-z]|$)').hasMatch(lower) ||
+        lower.contains('television')) {
+      return 'assets/tv_category.jpg';
+    }
+    return null;
+  }
+
   factory Product.fromJson(Map<String, dynamic> json) {
     // Backend provides a URL to the image via productphotourl
     final dynamic photoUrlData = json['productphotourl'];

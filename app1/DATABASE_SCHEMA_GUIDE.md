@@ -30,6 +30,15 @@ erDiagram
     
     supplier ||--o{ supplier_product : "supplies"
     products ||--o{ supplier_product : "mapped to"
+
+    productcategory ||--o{ global_product : "classifies"
+    productunit ||--o{ global_product : "measures"
+    global_product ||--o{ supplier_catalog_product : "shared identity"
+    supplieruser ||--o{ supplier_catalog_product : "owns catalog entries"
+    company ||--o{ company_supplier_mapping : "connects to suppliers"
+    supplieruser ||--o{ company_supplier_mapping : "connected supplier"
+    company_supplier_mapping ||--o{ mapping_product : "selects products"
+    supplier_catalog_product ||--o{ mapping_product : "selected by companies"
     
     supplier ||--o{ supplier_order : "receives"
     supplier_executive ||--o{ supplier_order : "books order"
@@ -43,6 +52,42 @@ erDiagram
     supplier_executive ||--o{ conversation : "chats with store"
     conversation ||--o{ chat_message : "contains messages"
 ```
+
+## Normalized supplier product flow
+
+The normalized catalog uses four managed Django models and their existing
+MySQL tables:
+
+| Table | Role |
+|---|---|
+| `global_product` | Shared product identity, category, unit, and image. |
+| `supplier_catalog_product` | Supplier-owned name, availability, and confirmation status for a global product. |
+| `company_supplier_mapping` | The active or historical connection between one company and one supplier account. |
+| `mapping_product` | A company's active or historical selection of a supplier catalog entry. |
+
+`mapping_product` stores both `MappingId` and `SupplierId`, and both
+`SupplierProductId` and `SupplierId`. Composite foreign keys enforce that the
+selected catalog product belongs to the supplier on the company-supplier
+mapping. Virtual generated `ActiveSlot` columns plus unique constraints allow
+only one active connection per company/supplier and one active selection per
+connection/catalog-product pair, while retaining inactive history.
+
+The normalized catalog migration is
+`products.0019_manage_normalized_product_schema`. Migration
+`products.0021_ensure_company_gst_column` also ensures the nullable
+`company.companygstnumber` field exists on restored databases.
+Apply it with `python manage.py migrate` on MySQL 8.0.16 or newer. It requires
+the existing `company`, `supplieruser`, `productcategory`, and `productunit`
+tables. Existing normalized tables are checked and reconciled idempotently;
+an existing table missing required non-generated columns is reported as a
+schema mismatch rather than dropped or recreated. The standalone
+`sql_0018_redesign_four_table_architecture.sql` file contains DDL only and does
+not copy legacy rows or create staging tables.
+
+The legacy company catalog (`products`) and supplier catalog (`supplier_product`)
+are not dropped, truncated, or backfilled by this migration. Treat them as
+compatibility tables and possible later cleanup candidates only; any retirement
+or data migration requires a separate plan.
 
 ---
 
@@ -112,6 +157,7 @@ CREATE TABLE IF NOT EXISTS `productunit` (
 | `companyphonenumber` | `bigint` | NULL | - | - | - |
 | `companylocation` | `varchar(200)` | NULL | - | - | - |
 | `companyaddress` | `text` | NULL | - | - | - |
+| `companygstnumber` | `varchar(50)` | NULL | - | - | GSTIN used to match supplier Excel bills. |
 | `categoryid` | `int` | NULL | **MUL** | - | **FK**: -> `companycategory`(`categoryid`) [ON DELETE SET NULL] |
 
 ```sql
@@ -121,6 +167,7 @@ CREATE TABLE IF NOT EXISTS `company` (
   `companyphonenumber` bigint DEFAULT NULL,
   `companylocation` varchar(200) DEFAULT NULL,
   `companyaddress` text,
+  `companygstnumber` varchar(50) DEFAULT NULL,
   `categoryid` int DEFAULT NULL,
   PRIMARY KEY (`companyid`),
   KEY `company_categoryid_e6674d50_fk_companycategory_categoryid` (`categoryid`),

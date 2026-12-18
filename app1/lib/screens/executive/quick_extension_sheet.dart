@@ -104,7 +104,12 @@ class _QuickExtensionSheetState extends State<QuickExtensionSheet> {
     }
   }
 
-  int get _extensionDays => _newDueDate.difference(DateTime.now()).inDays.clamp(1, 365);
+  int get _extensionDays {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(_newDueDate.year, _newDueDate.month, _newDueDate.day);
+    return target.difference(today).inDays.clamp(1, 365);
+  }
 
   String _fmtDate(DateTime dt) {
     const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -189,11 +194,23 @@ class _QuickExtensionSheetState extends State<QuickExtensionSheet> {
         final bal = (result['company_premium_tokens_balance'] as num).toInt();
         await prefs.setInt('company_premium_tokens_balance', bal);
         await prefs.setInt('company_premium_tokens_${widget.companyId}', bal);
+        await WalletService.setBalance(
+          role: UserRole.company,
+          id: widget.companyId,
+          balance: bal,
+          tokenType: TokenType.premium,
+        );
       }
       if (result['supplier_premium_tokens_balance'] != null) {
         final bal = (result['supplier_premium_tokens_balance'] as num).toInt();
         await prefs.setInt('supplier_premium_tokens_balance', bal);
         await prefs.setInt('supplier_premium_tokens_${widget.supplierId}', bal);
+        await WalletService.setBalance(
+          role: UserRole.supplier,
+          id: widget.supplierId,
+          balance: bal,
+          tokenType: TokenType.premium,
+        );
       }
       setState(() { _isSuccess = true; _extendedTo = _newDueDate; });
       widget.onExtensionSuccess();

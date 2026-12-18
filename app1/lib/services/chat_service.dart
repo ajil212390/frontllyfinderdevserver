@@ -267,7 +267,7 @@ class ChatService {
       }
       final response = await http.post(
         Uri.parse('$_base/chat/send-order/'),
-        headers: BaseService.jsonHeaders,
+        headers: await BaseService.authenticatedHeaders(),
         body: jsonEncode(body),
       ).timeout(const Duration(seconds: 20));
       return response.statusCode == 200;
@@ -287,7 +287,7 @@ class ChatService {
       }
       final response = await http.post(
         Uri.parse('$_base/chat/company-buyer-profile/'),
-        headers: BaseService.jsonHeaders,
+        headers: await BaseService.authenticatedHeaders(),
         body: jsonEncode(payload),
       ).timeout(const Duration(seconds: 15));
       if (response.statusCode == 200) {
@@ -337,7 +337,7 @@ class ChatService {
     try {
       final response = await http.post(
         Uri.parse('$_base/chat/messages/$messageId/status/'),
-        headers: BaseService.jsonHeaders,
+        headers: await BaseService.authenticatedHeaders(),
         body: jsonEncode({'status': status}),
       ).timeout(const Duration(seconds: 15));
       return response.statusCode == 200;
@@ -350,7 +350,7 @@ class ChatService {
     try {
       final response = await http.post(
         Uri.parse('$_base/chat/conversations/delete/'),
-        headers: BaseService.jsonHeaders,
+        headers: await BaseService.authenticatedHeaders(),
         body: jsonEncode({'conversation_ids': conversationIds}),
       ).timeout(const Duration(seconds: 15));
       return response.statusCode == 200;
@@ -523,7 +523,7 @@ class ChatService {
     try {
       final response = await http.post(
         Uri.parse('$_base/enduser/wallet/$enduserId/recharge/'),
-        headers: BaseService.jsonHeaders,
+        headers: await BaseService.authenticatedHeaders(),
         body: jsonEncode({'amount': amount}),
       ).timeout(const Duration(seconds: 15));
       if (response.statusCode == 200) {

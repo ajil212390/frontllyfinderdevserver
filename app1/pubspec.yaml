@@ -81,6 +81,12 @@ flutter:
     - assets/fmcg_category.jpg
     - assets/packets_category.jpg
     - assets/bakery_category.jpg
+    - assets/cake_category.jpg
+    - assets/headphone_category.jpg
+    - assets/laptop_category.jpg
+    - assets/mobile_category.jpg
+    - assets/smartwatch_category.jpg
+    - assets/tv_category.jpg
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../services/api_service.dart';
 import '../../widgets/app_back_button.dart';
 import '../../widgets/frontlly_coin_badge.dart';
-import '../../services/wallet_service.dart';
 import 'package:flutter/services.dart';
 import '../../widgets/custom_snackbar.dart';
 
@@ -807,7 +806,8 @@ class _SupplierLedgerScreenState extends State<SupplierLedgerScreen> {
     final balance = (txn['balance'] as num?)?.toDouble() ?? (amt - paid);
     final isSettled = balance <= 0 || (amt > 0 && paid >= amt);
     
-    DateTime baseDate = DateTime.tryParse(currentDueStr) ?? DateTime.now();
+    DateTime rawBase = DateTime.tryParse(currentDueStr) ?? DateTime.now();
+    DateTime baseDate = DateTime(rawBase.year, rawBase.month, rawBase.day);
     DateTime selectedDate = baseDate.add(const Duration(days: 10));
     int selectedExtensionDays = 10;
 
@@ -817,21 +817,29 @@ class _SupplierLedgerScreenState extends State<SupplierLedgerScreen> {
     // Coin system - load existing extension count from bill history
     final existingExtensionCount = (txn['extension_count'] as int?) ??
         (txn['commitments'] is List ? (txn['commitments'] as List).length : 0);
-    int companyCoinsBalance = 500;
+    int companyCoinsBalance = 0;
 
-    final resolvedCompId = supplier['company_id'] is int
+    final int? resolvedCompId = supplier['company_id'] is int
         ? supplier['company_id'] as int
         : (int.tryParse(supplier['company_id']?.toString() ?? '') ??
            (supplier['companyid'] is int
                ? supplier['companyid'] as int
                : int.tryParse(supplier['companyid']?.toString() ?? '')));
 
-    // Load wallet balance asynchronously
+    void Function(void Function())? modalSetState;
+
+    // Load wallet balance asynchronously and rebuild modal once loaded
     CommitmentService.getCompanyCoinBalance(
       companyId: resolvedCompId,
       tokenType: TokenType.premium,
     ).then((bal) {
-      companyCoinsBalance = bal;
+      if (modalSetState != null) {
+        modalSetState!(() {
+          companyCoinsBalance = bal;
+        });
+      } else {
+        companyCoinsBalance = bal;
+      }
     });
 
     final quickReasons = [
@@ -847,6 +855,7 @@ class _SupplierLedgerScreenState extends State<SupplierLedgerScreen> {
       backgroundColor: Colors.transparent,
       builder: (modalCtx) => StatefulBuilder(
         builder: (ctx, setModalState) {
+          modalSetState = setModalState;
           final bottomInset = MediaQuery.of(ctx).viewInsets.bottom;
           final navBarPadding = MediaQuery.of(ctx).padding.bottom;
           final billAmt = balance > 0 ? balance : amt;
@@ -1128,15 +1137,18 @@ class _SupplierLedgerScreenState extends State<SupplierLedgerScreen> {
                             onTap: () async {
                               final picked = await showDatePicker(
                                 context: context,
-                                initialDate: selectedDate,
-                                firstDate: DateTime.now().subtract(const Duration(days: 365)),
+                                initialDate: selectedDate.isAfter(baseDate)
+                                    ? selectedDate
+                                    : baseDate.add(const Duration(days: 1)),
+                                firstDate: baseDate.add(const Duration(days: 1)),
                                 lastDate: DateTime.now().add(const Duration(days: 365 * 3)),
                               );
                               if (picked != null) {
                                 setModalState(() {
                                   selectedDate = picked;
-                                  selectedExtensionDays = picked.difference(baseDate).inDays;
-                                  if (selectedExtensionDays <= 0) selectedExtensionDays = 0;
+                                  final pickedDay = DateTime(picked.year, picked.month, picked.day);
+                                  final diff = pickedDay.difference(baseDate).inDays;
+                                  selectedExtensionDays = diff > 0 ? diff : 1;
                                 });
                               }
                             },
@@ -1488,9 +1500,20 @@ class _SupplierLedgerScreenState extends State<SupplierLedgerScreen> {
                                 final actualCoins = savedCommitment.coinsDeducted ?? coinCost;
                                 final newBal = savedCommitment.coinsBalance ?? (companyCoinsBalance - actualCoins);
 
+                                if (resolvedCompId != null && savedCommitment.coinsBalance != null) {
+                                  await WalletService.setBalance(
+                                    role: UserRole.company,
+                                    id: resolvedCompId,
+                                    balance: savedCommitment.coinsBalance!,
+                                    tokenType: TokenType.premium,
+                                  );
+                                }
+
                                 if (mounted) {
                                   setState(() {
                                     txn['due_date'] = apiDateStr;
+                                    txn['extension_count'] = existingExtensionCount + 1;
+                                    txn['extensions_count'] = existingExtensionCount + 1;
                                   });
                                 }
 
@@ -1501,7 +1524,7 @@ class _SupplierLedgerScreenState extends State<SupplierLedgerScreen> {
                                 if (context.mounted) {
                                   CustomSnackBar.show(
                                     context: context,
-                                    message: 'Due date extended by +10 days! $actualCoins Premium Tokens transferred to supplier. Balance: $newBal',
+                                    message: 'Due date extended by +$selectedExtensionDays days! $actualCoins Premium Tokens transferred to supplier. Balance: $newBal',
                                     isError: false,
                                   );
                                 }

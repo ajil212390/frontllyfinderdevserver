@@ -820,6 +820,10 @@ class FcmService {
       int companyId = int.tryParse(data['company_id']?.toString() ?? data['companyid']?.toString() ?? '0') ?? 0;
       int? enduserId = int.tryParse(data['enduser_id']?.toString() ?? data['endsuerid']?.toString() ?? data['enduserid']?.toString() ?? '');
       int? executiveId = int.tryParse(data['executive_id']?.toString() ?? data['executiveid']?.toString() ?? data['effective_user_id']?.toString() ?? '');
+      int? supplierId = int.tryParse(data['supplier_id']?.toString() ?? data['supplierid']?.toString() ?? '');
+      int? supplierUserId = int.tryParse(data['supplier_user_id']?.toString() ?? data['supplieruserid']?.toString() ?? '');
+      String conversationType = (data['conversation_type'] ?? '').toString().trim().toLowerCase();
+      String connectionStatus = (data['connection_status'] ?? '').toString().trim().toLowerCase();
       String titleName = (data['title_name'] ??
           data['sender_name'] ??
           data['company_name'] ??
@@ -836,7 +840,7 @@ class FcmService {
       }
 
       // If conversationId is known, enrich missing details from backend
-      if (conversationId > 0 && (companyId == 0 || (enduserId == null && executiveId == null) || titleName.isEmpty)) {
+      if (conversationId > 0 && (companyId == 0 || (enduserId == null && executiveId == null && supplierId == null) || titleName.isEmpty || conversationType.isEmpty)) {
         try {
           final details = await ChatService.getConversationDetails(conversationId: conversationId);
           if (details != null) {
@@ -849,9 +853,33 @@ class FcmService {
             final int? fetchedEx = int.tryParse(details['executive_id']?.toString() ?? details['executiveid']?.toString() ?? details['effective_user_id']?.toString() ?? '');
             if (fetchedEx != null && fetchedEx > 0) executiveId = fetchedEx;
 
+            final int? fetchedSup = int.tryParse(details['supplier_id']?.toString() ?? details['supplierid']?.toString() ?? '');
+            if (fetchedSup != null && fetchedSup > 0) supplierId = fetchedSup;
+
+            final int? fetchedSu = int.tryParse(details['supplier_user_id']?.toString() ?? details['supplieruserid']?.toString() ?? '');
+            if (fetchedSu != null && fetchedSu > 0) supplierUserId = fetchedSu;
+
+            final String fetchedType = (details['conversation_type'] ?? '').toString().trim().toLowerCase();
+            if (fetchedType.isNotEmpty) conversationType = fetchedType;
+
+            final String fetchedConn = (details['connection_status'] ?? '').toString().trim().toLowerCase();
+            if (fetchedConn.isNotEmpty) connectionStatus = fetchedConn;
+
             if (titleName.isEmpty) {
               if (lastAccountType == 'company') {
-                titleName = (details['executive_name'] ?? details['enduser_name'] ?? details['sender_name'] ?? '').toString().trim();
+                final candidates = [
+                  details['executive_name'],
+                  details['supplier_name'],
+                  details['enduser_name'],
+                  details['sender_name'],
+                ];
+                for (final c in candidates) {
+                  final s = (c ?? '').toString().trim();
+                  if (s.isNotEmpty) {
+                    titleName = s;
+                    break;
+                  }
+                }
               } else {
                 titleName = (details['company_name'] ?? details['store_name'] ?? '').toString().trim();
               }
@@ -951,6 +979,11 @@ class FcmService {
 
       final String senderType = lastAccountType.isNotEmpty ? lastAccountType : 'enduser';
 
+      final bool isDirectSupplier = conversationType == 'supplier' ||
+          (supplierId != null && supplierId > 0) ||
+          (supplierUserId != null && supplierUserId > 0) ||
+          lastAccountType == 'supplier';
+
       // Always pop to root and push ChatScreen directly for all chat notifications
       navState.popUntil((route) => route.isFirst);
       navState.push(
@@ -960,8 +993,12 @@ class FcmService {
             companyId: companyId,
             enduserId: enduserId,
             executiveId: executiveId,
+            supplierId: supplierId,
+            supplierUserId: supplierUserId,
             titleName: titleName,
             senderType: senderType,
+            isDirectSupplierConv: isDirectSupplier,
+            initialConnectionStatus: connectionStatus.isNotEmpty ? connectionStatus : null,
           ),
         ),
       );
@@ -1442,12 +1479,12 @@ class FcmService {
           convs = await ChatService.getExecutiveConversations(execId).catchError((_) => []);
         }
       } else if (lastAccountType == 'supplier') {
-        // Supplier watcher: polls monitored conversations (bills, orders from companies)
+        // Supplier watcher: polls supplier conversations (connection requests, orders, bills, messages)
         final suppUserId = _getPrefInt(prefs, 'supplierUserId');
         final suppId = _getPrefInt(prefs, 'supplierId');
         final effectiveSuppId = suppUserId > 0 ? suppUserId : suppId;
         if (effectiveSuppId > 0) {
-          convs = await ChatService.getSupplierMonitoredConversations(effectiveSuppId)
+          convs = await ChatService.getSupplierDirectConversations(effectiveSuppId)
               .catchError((_) => []);
         }
       } else if (lastAccountType == 'manager') {
@@ -1609,10 +1646,13 @@ class FcmService {
           if (lastAccountType == 'enduser') {
             senderName = (c['company_name'] ?? c['companyname'] ?? 'Store').toString();
           } else if (lastAccountType == 'company') {
-            // Could be enduser or executive messaging the company
-            final execName = c['executive_name']?.toString() ?? c['executivename']?.toString() ?? '';
-            final userName = c['enduser_name']?.toString() ?? c['customer_name']?.toString() ?? c['username']?.toString() ?? '';
-            senderName = execName.isNotEmpty ? execName : (userName.isNotEmpty ? userName : 'Customer');
+            // Could be enduser, executive, or supplier messaging the company
+            final execName = (c['executive_name'] ?? c['executivename'] ?? '').toString().trim();
+            final suppName = (c['supplier_name'] ?? c['suppliername'] ?? '').toString().trim();
+            final userName = (c['enduser_name'] ?? c['customer_name'] ?? c['username'] ?? '').toString().trim();
+            senderName = execName.isNotEmpty
+                ? execName
+                : (suppName.isNotEmpty ? suppName : (userName.isNotEmpty ? userName : 'Customer'));
           } else if (lastAccountType == 'executive') {
             senderName = (c['company_name'] ?? c['companyname'] ?? 'Company').toString();
           } else {
@@ -1661,6 +1701,10 @@ class FcmService {
           }
 
           final int notifId = cId > 0 ? (20000 + cId) : (DateTime.now().millisecondsSinceEpoch % 100000);
+          final supId = int.tryParse(c['supplier_id']?.toString() ?? c['supplierid']?.toString() ?? '') ?? 0;
+          final suId = int.tryParse(c['supplier_user_id']?.toString() ?? c['supplieruserid']?.toString() ?? '') ?? 0;
+          final convType = (c['conversation_type'] ?? '').toString();
+          final connStatus = (c['connection_status'] ?? '').toString();
 
           await showNotification(
             id: notifId,
@@ -1669,9 +1713,13 @@ class FcmService {
             data: {
               'type': type,
               'conversation_id': cId,
+              'conversation_type': convType,
+              'connection_status': connStatus,
               'company_id': companyId,
               'enduser_id': enduserId,
               'executive_id': execId,
+              if (supId > 0) 'supplier_id': supId,
+              if (suId > 0) 'supplier_user_id': suId,
               'sender_type': lastAccountType,
               'title_name': senderName,
             },

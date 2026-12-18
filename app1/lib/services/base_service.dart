@@ -40,7 +40,7 @@ class BaseService {
       final normalized = fromEnv.replaceAll(RegExp(r'/+$'), '');
       return normalized.endsWith('/api') ? normalized : '$normalized/api';
     }
-    return 'https://z0v56js5-8000.inc1.devtunnels.ms/api';
+    return 'http://179.197.242.241/api';
   }
 
   /// Decodes a response body as UTF-8 JSON.

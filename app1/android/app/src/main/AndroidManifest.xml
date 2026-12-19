@@ -19,6 +19,7 @@
         android:label="Frontlly Finder"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
         android:usesCleartextTraffic="true">
         <!-- FCM Default Notification Channel for background/terminated push delivery -->
         <meta-data

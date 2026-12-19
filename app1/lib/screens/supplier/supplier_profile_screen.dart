@@ -19,6 +19,10 @@ class SupplierProfileScreen extends StatefulWidget {
   final String? initialAddress;
   final String? initialGst;
   final bool canDisconnect;
+  final bool? initialIsConnected;
+  final String? initialConnectionStatus;
+  final int? initialTotalProducts;
+  final int? initialImportedCount;
 
   const SupplierProfileScreen({
     super.key,
@@ -30,6 +34,10 @@ class SupplierProfileScreen extends StatefulWidget {
     this.initialAddress,
     this.initialGst,
     this.canDisconnect = true,
+    this.initialIsConnected,
+    this.initialConnectionStatus,
+    this.initialTotalProducts,
+    this.initialImportedCount,
   });
 
   @override
@@ -51,6 +59,14 @@ class _SupplierProfileScreenState extends State<SupplierProfileScreen> {
       'email': widget.initialEmail ?? '',
       'address': widget.initialAddress ?? '',
       'gst_number': widget.initialGst ?? '',
+      if (widget.initialIsConnected != null)
+        'is_connected': widget.initialIsConnected,
+      if (widget.initialConnectionStatus != null)
+        'connection_status': widget.initialConnectionStatus,
+      if (widget.initialTotalProducts != null)
+        'total_products': widget.initialTotalProducts,
+      if (widget.initialImportedCount != null)
+        'imported_count': widget.initialImportedCount,
     };
     _loadDetails();
   }
@@ -59,12 +75,26 @@ class _SupplierProfileScreenState extends State<SupplierProfileScreen> {
     try {
       final resp = await ApiService.fetchSupplierCatalogForImport(
         widget.supplierIdentifier,
+        preview: true,
       );
       if (!mounted) return;
       final info = resp['supplier'];
+      final products = resp['products'];
       if (info is Map) {
+        final merged = Map<String, dynamic>.from(info);
+        if (!merged.containsKey('is_connected') &&
+            resp.containsKey('is_connected')) {
+          merged['is_connected'] = resp['is_connected'];
+        }
+        if (!merged.containsKey('connection_status') &&
+            resp.containsKey('connection_status')) {
+          merged['connection_status'] = resp['connection_status'];
+        }
+        if (!merged.containsKey('total_products') && products is List) {
+          merged['total_products'] = products.length;
+        }
         setState(() {
-          _supplier = Map<String, dynamic>.from(info);
+          _supplier = merged;
           _isLoading = false;
         });
       } else {
@@ -512,28 +542,23 @@ class _SupplierProfileScreenState extends State<SupplierProfileScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // Action Buttons Row (Call, Directions, Add product)
-                              if (phone.isNotEmpty ||
-                                  _hasValidDirectionsCoords ||
-                                  isConnected) ...[
-                                Row(
-                                  children: [
-                                    if (phone.isNotEmpty) ...[
-                                      Expanded(
-                                        flex: 2,
-                                        child: _buildActionPill(
-                                          icon: Icons.call_outlined,
-                                          label: 'Call',
-                                          onTap: () {
-                                            HapticFeedback.lightImpact();
-                                            _callPhone(phone);
-                                          },
-                                        ),
+                              // Action Buttons Row (Call, Directions, Add/View products)
+                              Row(
+                                children: [
+                                  if (phone.isNotEmpty) ...[
+                                    Expanded(
+                                      flex: 2,
+                                      child: _buildActionPill(
+                                        icon: Icons.call_outlined,
+                                        label: 'Call',
+                                        onTap: () {
+                                          HapticFeedback.lightImpact();
+                                          _callPhone(phone);
+                                        },
                                       ),
-                                      if (_hasValidDirectionsCoords ||
-                                          isConnected)
-                                        const SizedBox(width: 8),
-                                    ],
+                                    ),
+                                    const SizedBox(width: 8),
+                                  ],
                                     if (_hasValidDirectionsCoords) ...[
                                       Expanded(
                                         flex: 3,
@@ -546,8 +571,7 @@ class _SupplierProfileScreenState extends State<SupplierProfileScreen> {
                                           },
                                         ),
                                       ),
-                                      if (isConnected)
-                                        const SizedBox(width: 8),
+                                      const SizedBox(width: 8),
                                     ],
                                     if (isConnected)
                                       Expanded(
@@ -576,11 +600,40 @@ class _SupplierProfileScreenState extends State<SupplierProfileScreen> {
                                             }
                                           },
                                         ),
+                                      )
+                                    else
+                                      Expanded(
+                                        flex: 3,
+                                        child: _buildActionPill(
+                                          icon: Icons.visibility_outlined,
+                                          label: 'View products',
+                                          isPrimary: true,
+                                          onTap: () async {
+                                            HapticFeedback.lightImpact();
+                                            await Navigator.push<bool>(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (_) =>
+                                                    ImportSupplierProductsScreen(
+                                                  supplierIdentifier: widget
+                                                      .supplierIdentifier,
+                                                  supplierName: displayTitle,
+                                                  supplierLogoUrl: logoUrl,
+                                                  readOnlyPreview: true,
+                                                  initialConnectionStatus:
+                                                      (_supplier['connection_status'] ??
+                                                              'none')
+                                                          .toString(),
+                                                ),
+                                              ),
+                                            );
+                                            _loadDetails();
+                                          },
+                                        ),
                                       ),
                                   ],
                                 ),
                                 const SizedBox(height: 24),
-                              ],
 
                               Text(
                                 'SUPPLIER DETAILS',

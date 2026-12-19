@@ -303,7 +303,7 @@ class WalletService {
         final res = await http
           .post(
             uri,
-            headers: BaseService.jsonHeaders,
+            headers: await BaseService.authenticatedHeaders(),
             body: jsonEncode({'amount': amount, 'reason': reason, 'reference_id': referenceId}),
           )
           .timeout(const Duration(seconds: 4));
@@ -355,23 +355,7 @@ class WalletService {
     TokenType tokenType = TokenType.premium,
   }) async {
     if (id <= 0 || amount <= 0) return;
-    final prefs = await SharedPreferences.getInstance();
-    final cur = await getBalance(role: role, id: id, tokenType: tokenType);
-    final updated = cur + amount;
-    await _cacheBalance(prefs, role, id, updated, tokenType: tokenType);
-    await _recordTransaction(
-      role: role,
-      id: id,
-      tx: WalletTransaction(
-        id: 'crd_${DateTime.now().millisecondsSinceEpoch}',
-        amount: amount,
-        type: 'credit',
-        reason: reason,
-        referenceId: referenceId,
-        timestamp: DateTime.now(),
-        tokenType: tokenType,
-      ),
-    );
+    await getBalance(role: role, id: id, tokenType: tokenType);
   }
 
   /// Deduct tokens specifically by tokenType (e.g. Premium Tokens for commitment extension)
@@ -384,23 +368,7 @@ class WalletService {
     TokenType tokenType = TokenType.premium,
   }) async {
     if (id <= 0 || amount <= 0) return;
-    final prefs = await SharedPreferences.getInstance();
-    final cur = await getBalance(role: role, id: id, tokenType: tokenType);
-    final updated = (cur - amount).clamp(0, 99999999);
-    await _cacheBalance(prefs, role, id, updated, tokenType: tokenType);
-    await _recordTransaction(
-      role: role,
-      id: id,
-      tx: WalletTransaction(
-        id: 'ded_${DateTime.now().millisecondsSinceEpoch}',
-        amount: -amount,
-        type: 'deduct',
-        reason: reason,
-        referenceId: referenceId,
-        timestamp: DateTime.now(),
-        tokenType: tokenType,
-      ),
-    );
+    await getBalance(role: role, id: id, tokenType: tokenType);
   }
 
   /// Explicitly set cached token balance
@@ -411,8 +379,7 @@ class WalletService {
     TokenType tokenType = TokenType.standard,
   }) async {
     if (id <= 0) return;
-    final prefs = await SharedPreferences.getInstance();
-    await _cacheBalance(prefs, role, id, balance, tokenType: tokenType);
+    await getBalance(role: role, id: id, tokenType: tokenType);
   }
 
   /// Refund coins to EndUser, Company, or Supplier (e.g. order delivery pickup refund, cancelled commitment refund).
@@ -431,26 +398,10 @@ class WalletService {
       final cur = await getBalance(role: role, id: id, tokenType: TokenType.standard);
       return {'success': true, 'coins_balance': cur, 'refunded_amount': 0};
     }
-    final prefs = await SharedPreferences.getInstance();
     final cur = await getBalance(role: role, id: id, tokenType: TokenType.standard);
-    final updated = cur + amount;
-    await _cacheBalance(prefs, role, id, updated, tokenType: TokenType.standard);
-    await _recordTransaction(
-      role: role,
-      id: id,
-      tx: WalletTransaction(
-        id: 'ref_${DateTime.now().millisecondsSinceEpoch}',
-        amount: amount,
-        type: 'refund',
-        reason: reason,
-        referenceId: referenceId,
-        timestamp: DateTime.now(),
-        tokenType: TokenType.standard,
-      ),
-    );
     return {
       'success': true,
-      'coins_balance': updated,
+      'coins_balance': cur,
       'refunded_amount': amount,
     };
   }
@@ -487,7 +438,10 @@ class WalletService {
             break;
         }
 
-        final res = await http.get(Uri.parse(endpoint), headers: BaseService.jsonHeaders).timeout(const Duration(seconds: 4));
+        final res = await http
+            .get(Uri.parse(endpoint),
+                headers: await BaseService.authenticatedHeaders())
+            .timeout(const Duration(seconds: 4));
         if (res.statusCode == 200) {
           final data = jsonDecode(res.body);
           if (data['success'] == true && data['transactions'] is List) {

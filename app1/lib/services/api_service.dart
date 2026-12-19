@@ -293,10 +293,12 @@ class ApiService {
     int supplierIdentifier, {
     int page = 1,
     int pageSize = 100,
+    bool preview = false,
   }) => SupplierService.fetchSupplierCatalogForImport(
     supplierIdentifier,
     page: page,
     pageSize: pageSize,
+    preview: preview,
   );
   static Future<Map<String, dynamic>> importSupplierProducts({
     required int supplierIdentifier,

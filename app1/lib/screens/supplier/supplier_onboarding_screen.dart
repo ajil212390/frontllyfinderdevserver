@@ -317,6 +317,27 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
     if (changed == true) _fetchAvailableSuppliers();
   }
 
+  Future<void> _openPreviewScreen(Map<String, dynamic> supplier) async {
+    final suId =
+        ((supplier['supplier_user_id'] ?? supplier['id']) as num?)?.toInt();
+    if (suId == null) return;
+    HapticFeedback.selectionClick();
+    await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ImportSupplierProductsScreen(
+          supplierIdentifier: suId,
+          supplierName: (supplier['name'] ?? 'Supplier').toString(),
+          supplierLogoUrl: (supplier['supplierlogourl'] ?? '').toString(),
+          readOnlyPreview: true,
+          initialConnectionStatus:
+              (supplier['connection_status'] ?? 'none').toString(),
+        ),
+      ),
+    );
+    _fetchAvailableSuppliers();
+  }
+
   void _openSupplierProfile(Map<String, dynamic> s) {
     final suId = ((s['supplier_user_id'] ?? s['id']) as num?)?.toInt();
     if (suId == null) return;
@@ -337,6 +358,9 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
           initialAddress: addr,
           initialGst: (s['gst_number'] ?? '').toString(),
           canDisconnect: connStatus == 'accepted',
+          initialIsConnected: connStatus == 'accepted',
+          initialConnectionStatus: connStatus,
+          initialTotalProducts: (s['products_count'] as num?)?.toInt(),
         ),
       ),
     ).then((res) {
@@ -557,43 +581,78 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
       );
     }
 
-    return GestureDetector(
-      onTap: isRequesting ? null : () => _sendRequest(s),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        decoration: BoxDecoration(
-          color: CompanyGlassTokens.blue,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: isRequesting
-            ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        GestureDetector(
+          onTap: () => _openPreviewScreen(s),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: CompanyGlassTokens.softBlue,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.visibility_outlined,
+                  size: 15,
+                  color: CompanyGlassTokens.blue,
                 ),
-              )
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Send Request',
-                    style: CompanyGlassTokens.textStyle(
-                      size: 13,
-                      weight: FontWeight.w700,
+                const SizedBox(width: 5),
+                Text(
+                  'View',
+                  style: CompanyGlassTokens.textStyle(
+                    size: 13,
+                    weight: FontWeight.w700,
+                    color: CompanyGlassTokens.blue,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        GestureDetector(
+          onTap: isRequesting ? null : () => _sendRequest(s),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: CompanyGlassTokens.blue,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: isRequesting
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
                       color: Colors.white,
                     ),
+                  )
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Send Request',
+                        style: CompanyGlassTokens.textStyle(
+                          size: 13,
+                          weight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      const Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 15,
+                        color: Colors.white,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 5),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 15,
-                    color: Colors.white,
-                  ),
-                ],
-              ),
-      ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -632,9 +691,10 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
 
     if (logo.isNotEmpty) {
       return Padding(
+        key: ValueKey('supplier-card-${suId ?? name}'),
         padding: const EdgeInsets.only(bottom: 14),
         child: GlassCard(
-          borderRadius: 24,
+          borderRadius: 22,
           padding: EdgeInsets.zero,
           onTap: () => _openSupplierProfile(s),
           child: ClipRRect(
@@ -759,13 +819,15 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: _buildSingleActionButton(
-                          s,
-                          connStatus,
-                          isRequesting,
-                        ),
+                      Row(
+                        children: [
+                          const Spacer(),
+                          _buildSingleActionButton(
+                            s,
+                            connStatus,
+                            isRequesting,
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -778,10 +840,11 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
     }
 
     return Padding(
+      key: ValueKey('supplier-card-${suId ?? name}'),
       padding: const EdgeInsets.only(bottom: 14),
       child: GlassCard(
-        borderRadius: 24,
-        padding: const EdgeInsets.all(16),
+        borderRadius: 22,
+        padding: const EdgeInsets.all(18),
         onTap: () => _openSupplierProfile(s),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -790,8 +853,8 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 52,
-                  height: 52,
+                  width: 56,
+                  height: 56,
                   clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
@@ -799,11 +862,18 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
                       end: Alignment.bottomRight,
                       colors: [Color(0xFFF1F5FD), Color(0xFFE3EBFB)],
                     ),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.9),
-                      width: 1,
+                      color: Colors.white,
+                      width: 1.2,
                     ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x120F172A),
+                        blurRadius: 8,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
                   ),
                   alignment: Alignment.center,
                   child: initial,
@@ -819,9 +889,9 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
                             child: Text(
                               name,
                               style: CompanyGlassTokens.textStyle(
-                                size: 17.5,
+                                size: 18,
                                 weight: FontWeight.w800,
-                                letterSpacing: -0.35,
+                                letterSpacing: -0.4,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -834,22 +904,33 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
                           ],
                         ],
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        productsDisplay,
-                        style: CompanyGlassTokens.textStyle(
-                          size: 13,
-                          color: CompanyGlassTokens.muted,
+                      const SizedBox(height: 3),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        decoration: BoxDecoration(
+                          color: CompanyGlassTokens.softBlue,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          productsDisplay,
+                          style: CompanyGlassTokens.textStyle(
+                            size: 11.5,
+                            weight: FontWeight.w700,
+                            color: CompanyGlassTokens.blue,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
                           const Icon(
                             Icons.location_on_outlined,
-                            size: 14,
+                            size: 15,
                             color: CompanyGlassTokens.muted,
                           ),
                           const SizedBox(width: 4),
@@ -859,8 +940,9 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
                                   ? '$addressDisplay · $distanceStr'
                                   : addressDisplay,
                               style: CompanyGlassTokens.textStyle(
-                                size: 12.5,
+                                size: 12,
                                 color: CompanyGlassTokens.muted,
+                                weight: FontWeight.w600,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -876,15 +958,15 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
                   GestureDetector(
                     onTap: () => _callPhone(phone),
                     child: Container(
-                      width: 38,
-                      height: 38,
+                      width: 40,
+                      height: 40,
                       decoration: const BoxDecoration(
                         color: CompanyGlassTokens.softBlue,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.call_outlined,
-                        size: 18,
+                        size: 19,
                         color: CompanyGlassTokens.blue,
                       ),
                     ),
@@ -893,9 +975,11 @@ class _SupplierOnboardingScreenState extends State<SupplierOnboardingScreen> {
               ],
             ),
             const SizedBox(height: 16),
-            Align(
-              alignment: Alignment.centerRight,
-              child: _buildSingleActionButton(s, connStatus, isRequesting),
+            Row(
+              children: [
+                const Spacer(),
+                _buildSingleActionButton(s, connStatus, isRequesting),
+              ],
             ),
           ],
         ),

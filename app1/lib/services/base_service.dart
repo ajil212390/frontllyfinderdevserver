@@ -38,7 +38,11 @@ class BaseService {
     const fromEnv = String.fromEnvironment('API_BASE_URL', defaultValue: '');
     if (fromEnv.isNotEmpty) {
       final normalized = fromEnv.replaceAll(RegExp(r'/+$'), '');
-      return normalized.endsWith('/api') ? normalized : '$normalized/api';
+      final base = normalized.endsWith('/api') ? normalized : '$normalized/api';
+      if (!base.startsWith('https://') && !base.startsWith('http://')) {
+        throw StateError('API_BASE_URL must use HTTP or HTTPS');
+      }
+      return base;
     }
     return 'http://179.197.242.241/api';
   }

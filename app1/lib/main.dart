@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/auth/login_screen.dart';
-import 'screens/admin/admin_dashboard_screen.dart';
 import 'screens/company/company_dashboard_screen.dart';
 import 'screens/company/company_finder_screen.dart';
 import 'screens/supplier/supplier_dashboard_screen.dart';
@@ -83,17 +82,13 @@ void main() async {
         final String userEmail = prefs.getString('loggedInUserEmail') ?? '';
         final int userId = prefs.getInt('loggedInUserId') ?? 0;
         final String companyName = prefs.getString('companyName') ?? '';
-        
-        if (userName.toLowerCase() == 'admin') {
-          initialScreen = const AdminDashboardScreen();
-        } else {
-          initialScreen = CompanyDashboardScreen(
-            userName: userName,
-            userEmail: userEmail,
-            userId: userId,
-            companyName: companyName,
-          );
-        }
+
+        initialScreen = CompanyDashboardScreen(
+          userName: userName,
+          userEmail: userEmail,
+          userId: userId,
+          companyName: companyName,
+        );
       }
       break;
 
@@ -126,17 +121,13 @@ void main() async {
         final String userEmail = prefs.getString('loggedInUserEmail') ?? '';
         final int userId = prefs.getInt('loggedInUserId') ?? 0;
         final String companyName = prefs.getString('companyName') ?? '';
-        
-        if (userName.toLowerCase() == 'admin') {
-          initialScreen = const AdminDashboardScreen();
-        } else {
-          initialScreen = CompanyDashboardScreen(
-            userName: userName,
-            userEmail: userEmail,
-            userId: userId,
-            companyName: companyName,
-          );
-        }
+
+        initialScreen = CompanyDashboardScreen(
+          userName: userName,
+          userEmail: userEmail,
+          userId: userId,
+          companyName: companyName,
+        );
       }
       break;
   }

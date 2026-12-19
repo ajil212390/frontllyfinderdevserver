@@ -11,7 +11,6 @@ import '../company/company_dashboard_screen.dart';
 import '../company/company_glass_theme.dart';
 import '../supplier/supplier_dashboard_screen.dart';
 import '../supplier/supplier_manager_dashboard_screen.dart';
-import '../admin/admin_dashboard_screen.dart';
 import '../executive/executive_dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -34,8 +33,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isConfirmPasswordVisible = false;
   bool _rememberMe = false;
   bool _isLoading = false;
-  int _signInTapCount = 0;
-  Timer? _tapTimer;
 
   @override
   void initState() {
@@ -60,7 +57,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    _tapTimer?.cancel();
     _nameController.dispose();
     _usernameController.dispose();
     _emailController.dispose();
@@ -364,53 +360,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             child: ElevatedButton(
                               onPressed: () async {
-                                _signInTapCount++;
-                                _tapTimer?.cancel();
-
-                                if (_signInTapCount >= 3) {
-                                  _signInTapCount = 0;
-                                  CustomSnackBar.show(
-                                    context: context,
-                                    message: 'Admin Access Granted',
-                                    isError: false,
-                                  );
-
-                                  final prefs =
-                                      await SharedPreferences.getInstance();
-                                  await _clearAllLoginSessionData(prefs);
-                                  await prefs.setBool('isLoggedIn', true);
-                                  await prefs.setString(
-                                    'lastAccountType',
-                                    'company',
-                                  );
-                                  await prefs.setString(
-                                    'loggedInUserName',
-                                    'admin',
-                                  );
-                                  await prefs.setString(
-                                    'loggedInUserEmail',
-                                    'admin@example.com',
-                                  );
-
-                                  if (mounted) {
-                                    Navigator.of(this.context).pushAndRemoveUntil(
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const AdminDashboardScreen(),
-                                      ),
-                                      (Route<dynamic> route) => false,
-                                    );
-                                  }
-                                  return;
-                                }
-
-                                _tapTimer = Timer(
-                                  const Duration(milliseconds: 400),
-                                  () {
-                                    _signInTapCount = 0;
-                                    _executeNormalValidation();
-                                  },
-                                );
+                                await _executeNormalValidation();
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.transparent,

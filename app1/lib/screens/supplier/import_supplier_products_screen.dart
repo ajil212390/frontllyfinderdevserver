@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../models/product.dart';
 import '../../services/api_service.dart';
 import '../../widgets/custom_snackbar.dart';
+import '../../widgets/product_filter_sheet.dart';
 import '../company/company_glass_theme.dart';
 import 'supplier_profile_screen.dart';
 
@@ -14,12 +15,16 @@ class ImportSupplierProductsScreen extends StatefulWidget {
   final int supplierIdentifier; // supplier_user_id or supplier_id
   final String supplierName;
   final String? supplierLogoUrl;
+  final bool readOnlyPreview;
+  final String initialConnectionStatus;
 
   const ImportSupplierProductsScreen({
     super.key,
     required this.supplierIdentifier,
     required this.supplierName,
     this.supplierLogoUrl,
+    this.readOnlyPreview = false,
+    this.initialConnectionStatus = 'accepted',
   });
 
   @override
@@ -32,6 +37,7 @@ class _ImportSupplierProductsScreenState
   final TextEditingController _searchController = TextEditingController();
   bool _isLoading = true;
   bool _isSaving = false;
+  bool _isRequestingConnection = false;
   String? _error;
 
   Map<String, dynamic> _supplier = {};
@@ -39,16 +45,24 @@ class _ImportSupplierProductsScreenState
   final Set<int> _selectedProductIds = {};
   final Set<int> _initialSelectedProductIds = {};
   String _searchQuery = '';
-  String _sortBy = 'name_asc'; // 'name_asc', 'name_desc', 'category'
-  String _selectedCategory = 'All';
+  String _sortBy = 'name_asc'; // 'name_asc', 'name_desc', 'main_category', 'subcategory'
+  String _selectedMainCategory = 'All';
+  String _selectedSubCategory = 'All';
   String _catalogFilter = 'all'; // 'all', 'available', 'in_catalog'
+  late String _connectionStatus;
+  bool _isConnected = true;
   int _catalogPage = 1;
   bool _hasMoreProducts = false;
   bool _isLoadingMore = false;
 
+  bool get _isReadOnlyMode => widget.readOnlyPreview || !_isConnected;
+
   @override
   void initState() {
     super.initState();
+    _connectionStatus = widget.initialConnectionStatus;
+    _isConnected =
+        !widget.readOnlyPreview && widget.initialConnectionStatus == 'accepted';
     _loadCatalog();
   }
 
@@ -73,6 +87,7 @@ class _ImportSupplierProductsScreenState
         widget.supplierIdentifier,
         page: nextPage,
         pageSize: 100,
+        preview: widget.readOnlyPreview,
       );
       if (!mounted) return;
       final suppInfo = resp['supplier'] is Map
@@ -98,8 +113,18 @@ class _ImportSupplierProductsScreenState
           .whereType<int>()
           .toSet();
 
+      final suppConnected =
+          resp['is_connected'] == true || suppInfo['is_connected'] == true;
+      final respConnStatus =
+          (resp['connection_status'] ??
+                  suppInfo['connection_status'] ??
+                  (suppConnected ? 'accepted' : _connectionStatus))
+              .toString();
+
       setState(() {
         _supplier = suppInfo;
+        _isConnected = suppConnected || !widget.readOnlyPreview;
+        _connectionStatus = respConnStatus;
         if (loadMore) {
           _products.addAll(rawProducts);
         } else {
@@ -131,15 +156,44 @@ class _ImportSupplierProductsScreenState
       _selectedProductIds.difference(_initialSelectedProductIds).isNotEmpty ||
       _initialSelectedProductIds.difference(_selectedProductIds).isNotEmpty;
 
-  List<String> get _categories {
+  String _mainCatOf(Map<String, dynamic> p) =>
+      (p['maincategoryname'] ?? '').toString().trim();
+
+  String _subCatOf(Map<String, dynamic> p) {
+    final sub = (p['subcategoryname'] ?? '').toString().trim();
+    if (sub.isNotEmpty) return sub;
+    return (p['categoryname'] ?? '').toString().trim();
+  }
+
+  List<String> get _mainCategories {
     final set = <String>{};
     for (final p in _products) {
-      final cat = (p['categoryname'] ?? '').toString().trim();
-      if (cat.isNotEmpty) set.add(cat);
+      final main = _mainCatOf(p);
+      if (main.isNotEmpty) set.add(main);
     }
     final list = set.toList()..sort();
     return ['All', ...list];
   }
+
+  List<String> _subCategoriesFor(String mainCategory) {
+    final set = <String>{};
+    final mainLower = mainCategory.trim().toLowerCase();
+    for (final p in _products) {
+      if (mainCategory != 'All' &&
+          _mainCatOf(p).toLowerCase() != mainLower) {
+        continue;
+      }
+      final sub = _subCatOf(p);
+      if (sub.isNotEmpty) set.add(sub);
+    }
+    final list = set.toList()..sort();
+    return ['All', ...list];
+  }
+
+  int get _activeFilterCount =>
+      (_selectedMainCategory != 'All' ? 1 : 0) +
+      (_selectedSubCategory != 'All' ? 1 : 0) +
+      (_sortBy != 'name_asc' ? 1 : 0);
 
   bool _isDuplicateGlobal(Map<String, dynamic> item) =>
       item['duplicate_global_product'] == true;
@@ -151,20 +205,30 @@ class _ImportSupplierProductsScreenState
 
   List<Map<String, dynamic>> get _filteredProducts {
     final q = _searchQuery.trim().toLowerCase();
+    final selectedMainLower = _selectedMainCategory.trim().toLowerCase();
+    final selectedSubLower = _selectedSubCategory.trim().toLowerCase();
     final list = _products.where((p) {
       final inCatalog = _isAlreadyInCatalog(p);
       if (_catalogFilter == 'available' && inCatalog) return false;
       if (_catalogFilter == 'in_catalog' && !inCatalog) return false;
-      final cat = (p['categoryname'] ?? '').toString().trim();
-      if (_selectedCategory != 'All' &&
-          cat.toLowerCase() != _selectedCategory.toLowerCase()) {
+      final mainCat = _mainCatOf(p);
+      final subCat = _subCatOf(p);
+      final fallbackCat = (p['categoryname'] ?? '').toString().trim();
+      if (_selectedMainCategory != 'All' &&
+          mainCat.toLowerCase() != selectedMainLower) {
+        return false;
+      }
+      if (_selectedSubCategory != 'All' &&
+          subCat.toLowerCase() != selectedSubLower) {
         return false;
       }
       if (q.isEmpty) return true;
       final name = (p['productname'] ?? '').toString().toLowerCase();
       final unit = (p['unitname'] ?? '').toString().toLowerCase();
       return name.contains(q) ||
-          cat.toLowerCase().contains(q) ||
+          mainCat.toLowerCase().contains(q) ||
+          subCat.toLowerCase().contains(q) ||
+          fallbackCat.toLowerCase().contains(q) ||
           unit.contains(q);
     }).toList();
 
@@ -176,13 +240,32 @@ class _ImportSupplierProductsScreenState
           ),
         );
         break;
+      case 'main_category':
+        list.sort((a, b) {
+          final mainCmp = _mainCatOf(a).toLowerCase().compareTo(
+            _mainCatOf(b).toLowerCase(),
+          );
+          if (mainCmp != 0) return mainCmp;
+          final subCmp = _subCatOf(a).toLowerCase().compareTo(
+            _subCatOf(b).toLowerCase(),
+          );
+          if (subCmp != 0) return subCmp;
+          return (a['productname'] ?? '').toString().toLowerCase().compareTo(
+            (b['productname'] ?? '').toString().toLowerCase(),
+          );
+        });
+        break;
+      case 'subcategory':
       case 'category':
-        list.sort(
-          (a, b) => (a['categoryname'] ?? '')
-              .toString()
-              .toLowerCase()
-              .compareTo((b['categoryname'] ?? '').toString().toLowerCase()),
-        );
+        list.sort((a, b) {
+          final subCmp = _subCatOf(a).toLowerCase().compareTo(
+            _subCatOf(b).toLowerCase(),
+          );
+          if (subCmp != 0) return subCmp;
+          return (a['productname'] ?? '').toString().toLowerCase().compareTo(
+            (b['productname'] ?? '').toString().toLowerCase(),
+          );
+        });
         break;
       default:
         list.sort(
@@ -273,83 +356,53 @@ class _ImportSupplierProductsScreenState
     }
   }
 
-  void _showSortSheet() {
-    HapticFeedback.selectionClick();
-    showModalBottomSheet<void>(
+  void _showFilterSheet() {
+    showProductFilterBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
-        final bottomInset = MediaQuery.of(ctx).padding.bottom;
-        final options = [
-          ('name_asc', 'Name (A–Z)', Icons.sort_by_alpha_rounded),
-          ('name_desc', 'Name (Z–A)', Icons.sort_by_alpha_rounded),
-          ('category', 'Category', Icons.category_outlined),
-        ];
-        return Container(
-          padding: EdgeInsets.fromLTRB(20, 14, 20, bottomInset + 20),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD5DCE8),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Sort Products',
-                style: CompanyGlassTokens.textStyle(
-                  size: 18,
-                  weight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              for (final opt in options)
-                ListTile(
-                  leading: Icon(
-                    opt.$3,
-                    color: _sortBy == opt.$1
-                        ? CompanyGlassTokens.blue
-                        : CompanyGlassTokens.muted,
-                  ),
-                  title: Text(
-                    opt.$2,
-                    style: CompanyGlassTokens.textStyle(
-                      size: 15,
-                      weight: _sortBy == opt.$1
-                          ? FontWeight.w800
-                          : FontWeight.w600,
-                      color: _sortBy == opt.$1
-                          ? CompanyGlassTokens.blue
-                          : CompanyGlassTokens.ink,
-                    ),
-                  ),
-                  trailing: _sortBy == opt.$1
-                      ? const Icon(
-                          Icons.check_rounded,
-                          color: CompanyGlassTokens.blue,
-                        )
-                      : null,
-                  onTap: () {
-                    setState(() => _sortBy = opt.$1);
-                    Navigator.pop(ctx);
-                  },
-                ),
-            ],
-          ),
-        );
+      initialMainCategory: _selectedMainCategory,
+      initialSubCategory: _selectedSubCategory,
+      initialSortBy: _sortBy,
+      mainCategories: _mainCategories,
+      subCategoriesFor: _subCategoriesFor,
+      onApply: (selection) {
+        setState(() {
+          _selectedMainCategory = selection.mainCategory;
+          _selectedSubCategory = selection.subCategory;
+          _sortBy = selection.sortBy;
+        });
       },
     );
+  }
+
+  Future<void> _sendConnectionRequestFromPreview() async {
+    if (_isRequestingConnection || _connectionStatus == 'pending') return;
+    HapticFeedback.mediumImpact();
+    setState(() => _isRequestingConnection = true);
+    try {
+      final resp = await ApiService.sendSupplierConnectionRequest(
+        widget.supplierIdentifier,
+      );
+      if (!mounted) return;
+      final newStatus = (resp['connection_status'] ?? 'pending').toString();
+      setState(() {
+        _connectionStatus = newStatus;
+        _isRequestingConnection = false;
+      });
+      CustomSnackBar.show(
+        context: context,
+        message: 'Connection request sent to ${(_supplier['name'] ?? widget.supplierName).toString()}.',
+        isError: false,
+      );
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isRequestingConnection = false);
+        CustomSnackBar.show(
+          context: context,
+          message: e.toString().replaceAll('Exception: ', ''),
+          isError: true,
+        );
+      }
+    }
   }
 
   Future<void> _openSupplierProfile() async {
@@ -367,6 +420,11 @@ class _ImportSupplierProductsScreenState
           initialEmail: (_supplier['email'] ?? '').toString(),
           initialAddress: (_supplier['address'] ?? '').toString(),
           initialGst: (_supplier['gst_number'] ?? '').toString(),
+          canDisconnect: _isConnected,
+          initialIsConnected: _isConnected,
+          initialConnectionStatus: _connectionStatus,
+          initialTotalProducts:
+              (_supplier['total_products'] as num?)?.toInt() ?? _products.length,
         ),
       ),
     );
@@ -481,7 +539,9 @@ class _ImportSupplierProductsScreenState
                                           ),
                                         ),
                                         Text(
-                                          '${_selectedProductIds.length} of ${_products.length} selected · Tap for profile',
+                                          _isReadOnlyMode
+                                              ? '${_products.length} product${_products.length == 1 ? '' : 's'} · Preview only · Tap for profile'
+                                              : '${_selectedProductIds.length} of ${_products.length} selected · Tap for profile',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: CompanyGlassTokens.textStyle(
@@ -554,7 +614,7 @@ class _ImportSupplierProductsScreenState
                                   weight: FontWeight.w600,
                                 ),
                                 decoration: InputDecoration(
-                                  hintText: 'Search products to import...',
+                                  hintText: 'Search product or category...',
                                   hintStyle: CompanyGlassTokens.textStyle(
                                     size: 14,
                                     color: const Color(0xFF8C94A6),
@@ -579,31 +639,39 @@ class _ImportSupplierProductsScreenState
                             Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: GestureDetector(
-                                onTap: _showSortSheet,
+                                onTap: _showFilterSheet,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 12,
                                     vertical: 7,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: CompanyGlassTokens.softBlue,
+                                    color: _activeFilterCount > 0
+                                        ? CompanyGlassTokens.blue
+                                        : CompanyGlassTokens.softBlue,
                                     borderRadius: BorderRadius.circular(18),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(
-                                        Icons.swap_vert_rounded,
+                                      Icon(
+                                        Icons.tune_rounded,
                                         size: 16,
-                                        color: CompanyGlassTokens.blue,
+                                        color: _activeFilterCount > 0
+                                            ? Colors.white
+                                            : CompanyGlassTokens.blue,
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
-                                        'Sort',
+                                        _activeFilterCount > 0
+                                            ? 'Filter ($_activeFilterCount)'
+                                            : 'Filter',
                                         style: CompanyGlassTokens.textStyle(
                                           size: 12.5,
                                           weight: FontWeight.w700,
-                                          color: CompanyGlassTokens.blue,
+                                          color: _activeFilterCount > 0
+                                              ? Colors.white
+                                              : CompanyGlassTokens.blue,
                                         ),
                                       ),
                                     ],
@@ -614,6 +682,123 @@ class _ImportSupplierProductsScreenState
                           ],
                         ),
                       ),
+
+                      if (_isReadOnlyMode && !_isLoading) ...[
+                        const SizedBox(height: 10),
+                        GlassCard(
+                          borderRadius: 20,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 11,
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 36,
+                                height: 36,
+                                decoration: BoxDecoration(
+                                  color: CompanyGlassTokens.softBlue,
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
+                                child: Icon(
+                                  _connectionStatus == 'pending'
+                                      ? Icons.schedule_rounded
+                                      : Icons.visibility_outlined,
+                                  size: 18,
+                                  color: _connectionStatus == 'pending'
+                                      ? const Color(0xFFC25710)
+                                      : CompanyGlassTokens.blue,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      _connectionStatus == 'pending'
+                                          ? 'Connection Request Pending'
+                                          : 'Viewing Supplier Products',
+                                      style: CompanyGlassTokens.textStyle(
+                                        size: 13,
+                                        weight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    Text(
+                                      _connectionStatus == 'pending'
+                                          ? 'Waiting for supplier to accept before importing'
+                                          : 'Send a request to connect and import items',
+                                      style: CompanyGlassTokens.textStyle(
+                                        size: 11.5,
+                                        color: CompanyGlassTokens.muted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              GestureDetector(
+                                onTap: (_connectionStatus == 'pending' ||
+                                        _isRequestingConnection)
+                                    ? null
+                                    : _sendConnectionRequestFromPreview,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: _connectionStatus == 'pending'
+                                        ? const Color(0xFFFFF3E6)
+                                        : CompanyGlassTokens.blue,
+                                    borderRadius: BorderRadius.circular(18),
+                                  ),
+                                  child: _isRequestingConnection
+                                      ? const SizedBox(
+                                          width: 15,
+                                          height: 15,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              _connectionStatus == 'pending'
+                                                  ? 'Pending'
+                                                  : 'Send Request',
+                                              style:
+                                                  CompanyGlassTokens.textStyle(
+                                                size: 12,
+                                                weight: FontWeight.w700,
+                                                color:
+                                                    _connectionStatus ==
+                                                            'pending'
+                                                        ? const Color(
+                                                            0xFFC25710,
+                                                          )
+                                                        : Colors.white,
+                                              ),
+                                            ),
+                                            if (_connectionStatus !=
+                                                'pending') ...[
+                                              const SizedBox(width: 4),
+                                              const Icon(
+                                                Icons.arrow_forward_rounded,
+                                                size: 14,
+                                                color: Colors.white,
+                                              ),
+                                            ],
+                                          ],
+                                        ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
 
                       if (!_isLoading && _products.isNotEmpty) ...[
                         const SizedBox(height: 10),
@@ -665,53 +850,6 @@ class _ImportSupplierProductsScreenState
                             ],
                           ),
                         ),
-                        if (_categories.length > 1) ...[
-                          const SizedBox(height: 10),
-                          SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            physics: const BouncingScrollPhysics(),
-                            child: Row(
-                              children: [
-                                for (final cat in _categories) ...[
-                                  GestureDetector(
-                                    onTap: () {
-                                      HapticFeedback.selectionClick();
-                                      setState(() => _selectedCategory = cat);
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 7,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: _selectedCategory == cat
-                                            ? CompanyGlassTokens.blue
-                                            : Colors.white,
-                                        borderRadius: BorderRadius.circular(18),
-                                        border: Border.all(
-                                          color: _selectedCategory == cat
-                                              ? CompanyGlassTokens.blue
-                                              : const Color(0xFFE5EAF4),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        cat,
-                                        style: CompanyGlassTokens.textStyle(
-                                          size: 12,
-                                          weight: FontWeight.w700,
-                                          color: _selectedCategory == cat
-                                              ? Colors.white
-                                              : CompanyGlassTokens.ink,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ],
                         const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -725,32 +863,33 @@ class _ImportSupplierProductsScreenState
                                 letterSpacing: 0.9,
                               ),
                             ),
-                            GestureDetector(
-                              onTap: selectableIds.isEmpty
-                                  ? null
-                                  : () {
-                                      HapticFeedback.selectionClick();
-                                      setState(() {
-                                        if (allSelected) {
-                                          _selectedProductIds.removeAll(
-                                            selectableIds,
-                                          );
-                                        } else {
-                                          _selectedProductIds.addAll(
-                                            selectableIds,
-                                          );
-                                        }
-                                      });
-                                    },
-                              child: Text(
-                                allSelected ? 'Uncheck all' : 'Check all',
-                                style: CompanyGlassTokens.textStyle(
-                                  size: 12.5,
-                                  weight: FontWeight.w700,
-                                  color: CompanyGlassTokens.blue,
+                            if (!_isReadOnlyMode)
+                              GestureDetector(
+                                onTap: selectableIds.isEmpty
+                                    ? null
+                                    : () {
+                                        HapticFeedback.selectionClick();
+                                        setState(() {
+                                          if (allSelected) {
+                                            _selectedProductIds.removeAll(
+                                              selectableIds,
+                                            );
+                                          } else {
+                                            _selectedProductIds.addAll(
+                                              selectableIds,
+                                            );
+                                          }
+                                        });
+                                      },
+                                child: Text(
+                                  allSelected ? 'Uncheck all' : 'Check all',
+                                  style: CompanyGlassTokens.textStyle(
+                                    size: 12.5,
+                                    weight: FontWeight.w700,
+                                    color: CompanyGlassTokens.blue,
+                                  ),
                                 ),
                               ),
-                            ),
                           ],
                         ),
                       ],
@@ -839,10 +978,14 @@ class _ImportSupplierProductsScreenState
                                     .toString()
                                     .trim();
                             final name = (item['productname'] ?? '').toString();
-                            final cat = (item['categoryname'] ?? '').toString();
+                            final mainCat = _mainCatOf(item);
+                            final subCat = _subCatOf(item);
                             final unit = (item['unitname'] ?? '').toString();
                             final meta = [
-                              if (cat.isNotEmpty) cat,
+                              if (mainCat.isNotEmpty) mainCat,
+                              if (subCat.isNotEmpty &&
+                                  subCat.toLowerCase() != mainCat.toLowerCase())
+                                subCat,
                               if (unit.isNotEmpty) unit,
                             ].join(' · ');
 
@@ -852,7 +995,7 @@ class _ImportSupplierProductsScreenState
                                 horizontal: 14,
                                 vertical: 12,
                               ),
-                              onTap: pid == null
+                              onTap: _isReadOnlyMode || pid == null
                                   ? null
                                   : isDuplicateGlobal
                                   ? () => CustomSnackBar.show(
@@ -904,82 +1047,100 @@ class _ImportSupplierProductsScreenState
                                           ),
                                         ],
                                         const SizedBox(height: 4),
-                                        Text(
-                                          isDuplicateGlobal
-                                              ? (existingSupplierName.isNotEmpty
-                                                    ? 'Already exists in your product catalogue · via $existingSupplierName'
-                                                    : 'Already exists in your product catalogue')
-                                              : alreadyImportedHere
-                                              ? 'Already exists in your product catalogue'
-                                              : !isSelectable
-                                              ? 'Discontinued'
-                                              : item['catalog_status_confirmed'] ==
-                                                    true
-                                              ? 'Supplier confirmed'
-                                              : 'Awaiting supplier confirmation',
-                                          style: CompanyGlassTokens.textStyle(
-                                            size: 11,
-                                            weight: FontWeight.w600,
-                                            color: isDuplicateGlobal
-                                                ? CompanyGlassTokens.red
+                                          Text(
+                                            _isReadOnlyMode
+                                                ? (alreadyImportedHere ||
+                                                          isDuplicateGlobal
+                                                      ? 'Already in your product catalogue'
+                                                      : 'Available in supplier catalog')
+                                                : isDuplicateGlobal
+                                                ? (existingSupplierName.isNotEmpty
+                                                      ? 'Already exists in your product catalogue · via $existingSupplierName'
+                                                      : 'Already exists in your product catalogue')
                                                 : alreadyImportedHere
-                                                ? CompanyGlassTokens.green
+                                                ? 'Already exists in your product catalogue'
                                                 : !isSelectable
-                                                ? CompanyGlassTokens.red
+                                                ? 'Discontinued'
                                                 : item['catalog_status_confirmed'] ==
                                                       true
-                                                ? CompanyGlassTokens.green
-                                                : CompanyGlassTokens.muted,
+                                                ? 'Supplier confirmed'
+                                                : 'Awaiting supplier confirmation',
+                                            style: CompanyGlassTokens.textStyle(
+                                              size: 11,
+                                              weight: FontWeight.w600,
+                                              color: _isReadOnlyMode
+                                                  ? (alreadyImportedHere ||
+                                                            isDuplicateGlobal
+                                                        ? CompanyGlassTokens
+                                                              .green
+                                                        : CompanyGlassTokens
+                                                              .blue)
+                                                  : isDuplicateGlobal
+                                                  ? CompanyGlassTokens.red
+                                                  : alreadyImportedHere
+                                                  ? CompanyGlassTokens.green
+                                                  : !isSelectable
+                                                  ? CompanyGlassTokens.red
+                                                  : item['catalog_status_confirmed'] ==
+                                                        true
+                                                  ? CompanyGlassTokens.green
+                                                  : CompanyGlassTokens.muted,
+                                            ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 10),
-                                  if (isDuplicateGlobal)
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                        vertical: 5,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: const Color(0xFFF3F6FA),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Text(
-                                        'In Catalog',
-                                        style: CompanyGlassTokens.textStyle(
-                                          size: 11,
-                                          weight: FontWeight.w700,
-                                          color: CompanyGlassTokens.muted,
-                                        ),
-                                      ),
-                                    )
-                                  else
-                                    AnimatedContainer(
-                                    duration: const Duration(milliseconds: 180),
-                                    width: 24,
-                                    height: 24,
-                                    decoration: BoxDecoration(
-                                      color: isChecked
-                                          ? CompanyGlassTokens.blue
-                                          : const Color(0xFFF1F4F9),
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: isChecked
-                                            ? CompanyGlassTokens.blue
-                                            : const Color(0xFFD0D8E4),
-                                        width: 1.5,
+                                        ],
                                       ),
                                     ),
-                                    child: isChecked
-                                        ? const Icon(
-                                            Icons.check_rounded,
-                                            size: 15,
-                                            color: Colors.white,
-                                          )
-                                        : null,
-                                  ),
+                                    const SizedBox(width: 10),
+                                    if (!_isReadOnlyMode) ...[
+                                      if (isDuplicateGlobal)
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 5,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFF3F6FA),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            'In Catalog',
+                                            style: CompanyGlassTokens.textStyle(
+                                              size: 11,
+                                              weight: FontWeight.w700,
+                                              color: CompanyGlassTokens.muted,
+                                            ),
+                                          ),
+                                        )
+                                      else
+                                        AnimatedContainer(
+                                          duration: const Duration(
+                                            milliseconds: 180,
+                                          ),
+                                          width: 24,
+                                          height: 24,
+                                          decoration: BoxDecoration(
+                                            color: isChecked
+                                                ? CompanyGlassTokens.blue
+                                                : const Color(0xFFF1F4F9),
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color: isChecked
+                                                  ? CompanyGlassTokens.blue
+                                                  : const Color(0xFFD0D8E4),
+                                              width: 1.5,
+                                            ),
+                                          ),
+                                          child: isChecked
+                                              ? const Icon(
+                                                  Icons.check_rounded,
+                                                  size: 15,
+                                                  color: Colors.white,
+                                                )
+                                              : null,
+                                        ),
+                                    ],
                                 ],
                               ),
                             );
@@ -988,7 +1149,7 @@ class _ImportSupplierProductsScreenState
                 ),
 
                 // Bottom Import CTA Bar
-                if (!_isLoading && _products.isNotEmpty)
+                if (!_isLoading && _products.isNotEmpty && !_isReadOnlyMode)
                   Container(
                     padding: EdgeInsets.fromLTRB(16, 12, 16, bottomInset + 14),
                     decoration: BoxDecoration(

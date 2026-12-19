@@ -6,9 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/product.dart';
 import '../../services/api_service.dart';
 import '../commitments/commitments_screen.dart';
+import '../company/company_bill_due_screen.dart';
 import '../company/company_glass_theme.dart';
+import '../company/company_store_profile_screen.dart';
 import '../profile_screen.dart';
-import 'company_detail_screen.dart';
 import 'manage_supplier_managers_screen.dart';
 import 'supplier_field_orders_screen.dart';
 import 'supplier_messages_screen.dart';
@@ -42,6 +43,8 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
   List<GlassProductPreviewItem> _productPreviewItems = [];
   String _searchText = '';
   String _sortOption = 'Name (A-Z)';
+  int _billsRefreshVersion = 0;
+  final Map<int, String> _companyAvatarCache = {};
 
   int _selectedNavIndex = 0;
   bool _isNavBarVisible = true;
@@ -176,6 +179,10 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
         _productPreviewItems = previews;
         _errorMessage = null;
       });
+      final rawCompaniesList = dash['companies'] is List
+          ? dash['companies'] as List<dynamic>
+          : const <dynamic>[];
+      _hydrateMissingCompanyAvatars(rawCompaniesList);
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -399,7 +406,10 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
                                   ),
                                 ),
                               ).then((changed) {
-                                if (changed == true) _loadSupplierData();
+                                if (changed == true && mounted) {
+                                  setState(() => _billsRefreshVersion++);
+                                  _loadSupplierData();
+                                }
                               });
                             },
                           ),
@@ -688,8 +698,197 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
     );
   }
 
+  Future<void> _hydrateMissingCompanyAvatars(List<dynamic> companies) async {
+    final missingIds = <int>[];
+    for (final raw in companies) {
+      if (raw is! Map) continue;
+      final cid = raw['company_id'] is int
+          ? raw['company_id'] as int
+          : int.tryParse(raw['company_id']?.toString() ?? '') ?? 0;
+      if (cid <= 0) continue;
+      final directLogo =
+          (raw['company_logo_url'] ?? raw['companylogourl'] ?? '')
+              .toString()
+              .trim();
+      if (directLogo.isNotEmpty) {
+        _companyAvatarCache[cid] = _resolveMediaUrl(directLogo);
+        continue;
+      }
+      if (!_companyAvatarCache.containsKey(cid)) {
+        missingIds.add(cid);
+      }
+    }
+    if (missingIds.isEmpty) return;
+
+    final updates = <int, String>{};
+    await Future.wait(
+      missingIds.map((cid) async {
+        try {
+          final details = await CompanyService.fetchCompanyById(cid);
+          if (details == null) return;
+          String resolved = _resolveMediaUrl(
+            (details['companylogourl'] ?? details['company_logo_url'] ?? '')
+                .toString(),
+          );
+          if (resolved.isEmpty && details['company_images'] is List) {
+            final imgs = details['company_images'] as List;
+            if (imgs.isNotEmpty) {
+              resolved = _resolveMediaUrl(imgs.first.toString());
+            }
+          }
+          if (resolved.isEmpty && details['companyphotourls'] is List) {
+            final imgs = details['companyphotourls'] as List;
+            if (imgs.isNotEmpty) {
+              resolved = _resolveMediaUrl(imgs.first.toString());
+            }
+          }
+          if (resolved.isNotEmpty) {
+            updates[cid] = resolved;
+          }
+        } catch (_) {}
+      }),
+    );
+
+    if (updates.isNotEmpty && mounted) {
+      setState(() {
+        _companyAvatarCache.addAll(updates);
+      });
+    }
+  }
+
+  Widget _buildConnectedCompanyAvatar(String name, String logoUrl) {
+    if (logoUrl.isEmpty) {
+      return GlassAvatarCircle(
+        name: name,
+        color: CompanyGlassTokens.blue,
+        size: 46,
+        fontSize: 16,
+      );
+    }
+    return ClipOval(
+      child: Image.network(
+        logoUrl,
+        width: 46,
+        height: 46,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => GlassAvatarCircle(
+          name: name,
+          color: CompanyGlassTokens.blue,
+          size: 46,
+          fontSize: 16,
+        ),
+      ),
+    );
+  }
+
+  void _openCompanyProfile({
+    required int companyId,
+    required String companyName,
+    String? companyPhone,
+    String? companyAddress,
+    String? companyLogoUrl,
+  }) {
+    if (companyId <= 0) return;
+    HapticFeedback.selectionClick();
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CompanyStoreProfileScreen(
+          companyId: companyId,
+          companyName: companyName,
+          companyPhone: companyPhone,
+          companyAddress: companyAddress,
+          companyLogoUrl: companyLogoUrl,
+          onMessageTap: () {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            _selectTab(1);
+          },
+        ),
+      ),
+    ).then((_) => _loadSupplierData());
+  }
+
+  void _openCompanyProfileFromParty(
+    int partyId,
+    String partyName,
+    String? partyPhone,
+  ) {
+    final companies =
+        (_dashboardData?['companies'] as List<dynamic>?) ?? const [];
+    Map<String, dynamic>? matched;
+    for (final raw in companies) {
+      if (raw is! Map) continue;
+      final cid = raw['company_id'] is int
+          ? raw['company_id'] as int
+          : int.tryParse(raw['company_id']?.toString() ?? '') ?? 0;
+      if (cid == partyId) {
+        matched = Map<String, dynamic>.from(raw);
+        break;
+      }
+    }
+    final directLogo =
+        (matched?['company_logo_url'] ?? matched?['companylogourl'] ?? '')
+            .toString()
+            .trim();
+    final logoUrl = directLogo.isNotEmpty
+        ? _resolveMediaUrl(directLogo)
+        : (_companyAvatarCache[partyId] ?? '');
+    _openCompanyProfile(
+      companyId: partyId,
+      companyName: (matched?['company_name'] ?? partyName).toString(),
+      companyPhone:
+          (matched?['company_phone'] ?? partyPhone ?? '').toString(),
+      companyAddress: (matched?['company_address'] ?? '').toString(),
+      companyLogoUrl: logoUrl,
+    );
+  }
+
+  void _openReceivableBills({
+    String? companyName,
+    required String displaySupplierName,
+  }) {
+    final trimmedCompany = companyName?.trim() ?? '';
+    HapticFeedback.selectionClick();
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CompanyBillDueScreen(
+          userId: _supplierUserId,
+          partyTitle: displaySupplierName,
+          mode: CommitmentMode.supplier,
+          allowExtend: false,
+          showBackButton: true,
+          screenTitle:
+              trimmedCompany.isNotEmpty ? trimmedCompany : 'Total receivable',
+          summaryKpiLabel: 'TOTAL RECEIVABLE',
+          initialPartyFilterKey:
+              trimmedCompany.isNotEmpty ? trimmedCompany.toLowerCase() : null,
+          initialPartyFilterLabel:
+              trimmedCompany.isNotEmpty ? trimmedCompany : null,
+          onOpenPartyProfile: _openCompanyProfileFromParty,
+          onBillsChanged: _loadSupplierData,
+        ),
+      ),
+    ).then((_) {
+      if (mounted) {
+        setState(() => _billsRefreshVersion++);
+      }
+      _loadSupplierData();
+    });
+  }
+
   Widget _buildConnectedCompanyCard(Map<String, dynamic> c) {
+    final companyId = c['company_id'] is int
+        ? c['company_id'] as int
+        : int.tryParse(c['company_id']?.toString() ?? '') ?? 0;
     final name = (c['company_name'] ?? 'Company').toString();
+    final phone = (c['company_phone'] ?? '').toString();
+    final address = (c['company_address'] ?? '').toString();
+    final rawLogo =
+        (c['company_logo_url'] ?? c['companylogourl'] ?? '').toString().trim();
+    final logoUrl = rawLogo.isNotEmpty
+        ? _resolveMediaUrl(rawLogo)
+        : (_companyAvatarCache[companyId] ?? '');
     final summary = c['summary'] is Map
         ? Map<String, dynamic>.from(c['summary'] as Map)
         : <String, dynamic>{};
@@ -700,31 +899,29 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
     final balance = (billsAmount - debitNotesAmount) - paidAmount;
     final isPositive = balance > 0.0001;
     final isNegative = balance < -0.0001;
+    final displaySupplierName =
+        _supplierName.isNotEmpty ? _supplierName : 'Supplier';
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: GlassCard(
         borderRadius: 24,
         padding: const EdgeInsets.all(16),
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => CompanyDetailScreen(
-                companyId: c['company_id'],
-                companyName: name,
-                supplierUserId: _supplierUserId ?? 0,
-              ),
-            ),
-          ).then((_) => _loadSupplierData());
-        },
+        onTap: () => _openReceivableBills(
+          companyName: name,
+          displaySupplierName: displaySupplierName,
+        ),
         child: Row(
           children: [
-            GlassAvatarCircle(
-              name: name,
-              color: CompanyGlassTokens.blue,
-              size: 46,
-              fontSize: 16,
+            GestureDetector(
+              onTap: () => _openCompanyProfile(
+                companyId: companyId,
+                companyName: name,
+                companyPhone: phone,
+                companyAddress: address,
+                companyLogoUrl: logoUrl,
+              ),
+              child: _buildConnectedCompanyAvatar(name, logoUrl),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -1014,25 +1211,9 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
                         circleColor: CompanyGlassTokens.green,
                         chipBgColor: CompanyGlassTokens.greenSoft,
                       ),
-                      onTap: () {
-                        if (rawCompanies.isNotEmpty) {
-                          final first = Map<String, dynamic>.from(
-                            rawCompanies.first as Map,
-                          );
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => CompanyDetailScreen(
-                                companyId: first['company_id'],
-                                companyName:
-                                    (first['company_name'] ?? 'Company')
-                                        .toString(),
-                                supplierUserId: _supplierUserId ?? 0,
-                              ),
-                            ),
-                          ).then((_) => _loadSupplierData());
-                        }
-                      },
+                      onTap: () => _openReceivableBills(
+                        displaySupplierName: displaySupplierName,
+                      ),
                     ),
                     const SizedBox(height: 12),
 
@@ -1113,9 +1294,56 @@ class _SupplierDashboardScreenState extends State<SupplierDashboardScreen> {
           onUpdated: _loadSupplierData,
         );
       case 2:
-        return SupplierUploadBillsScreen(
-          supplierName: displaySupplierName,
+        return CompanyBillDueScreen(
+          key: ValueKey<int>(_billsRefreshVersion),
+          userId: suId,
+          partyTitle: displaySupplierName,
+          mode: CommitmentMode.supplier,
+          allowExtend: false,
           showBackButton: false,
+          screenTitle: 'Buyer Bills',
+          summaryKpiLabel: 'TOTAL RECEIVABLE',
+          onOpenPartyProfile: _openCompanyProfileFromParty,
+          onBillsChanged: _loadSupplierData,
+          headerTrailingAction: GlassCard(
+            borderRadius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            onTap: () {
+              Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SupplierUploadBillsScreen(
+                    supplierName: displaySupplierName,
+                    showBackButton: true,
+                  ),
+                ),
+              ).then((_) {
+                if (mounted) {
+                  setState(() => _billsRefreshVersion++);
+                }
+                _loadSupplierData();
+              });
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.upload_file_rounded,
+                  size: 16,
+                  color: CompanyGlassTokens.blue,
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  'Upload Excel',
+                  style: CompanyGlassTokens.textStyle(
+                    size: 12.5,
+                    weight: FontWeight.w700,
+                    color: CompanyGlassTokens.blue,
+                  ),
+                ),
+              ],
+            ),
+          ),
         );
       case 3:
       default:

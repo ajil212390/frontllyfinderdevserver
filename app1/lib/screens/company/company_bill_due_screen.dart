@@ -63,7 +63,8 @@ Future<bool> showCompanyExtendDueDateSheet(
   return result == true;
 }
 
-/// Redesigned Liquid Glass "Bills due" screen shown as a root tab in Company Dashboard.
+/// Redesigned Liquid Glass "Bills due" / "Total Receivable" screen shared by
+/// Company Dashboard and Supplier Dashboard.
 class CompanyBillDueScreen extends StatefulWidget {
   final int? userId;
   final int? companyId;
@@ -71,6 +72,15 @@ class CompanyBillDueScreen extends StatefulWidget {
   final List<Map<String, dynamic>>? initialBills;
   final bool showBackButton;
   final VoidCallback? onBillsChanged;
+  final CommitmentMode mode;
+  final bool allowExtend;
+  final String? screenTitle;
+  final String? summaryKpiLabel;
+  final String? initialPartyFilterKey;
+  final String? initialPartyFilterLabel;
+  final Widget? headerTrailingAction;
+  final void Function(int partyId, String partyName, String? partyPhone)?
+      onOpenPartyProfile;
 
   const CompanyBillDueScreen({
     super.key,
@@ -80,6 +90,14 @@ class CompanyBillDueScreen extends StatefulWidget {
     this.initialBills,
     this.showBackButton = false,
     this.onBillsChanged,
+    this.mode = CommitmentMode.company,
+    this.allowExtend = true,
+    this.screenTitle,
+    this.summaryKpiLabel,
+    this.initialPartyFilterKey,
+    this.initialPartyFilterLabel,
+    this.headerTrailingAction,
+    this.onOpenPartyProfile,
   });
 
   @override
@@ -124,6 +142,14 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
     final now = DateTime.now();
     _rangeStart = DateTime(now.year, now.month, now.day);
     _rangeEnd = _getNextMonthEnd(now);
+    final initKey = widget.initialPartyFilterKey?.trim().toLowerCase() ?? '';
+    if (initKey.isNotEmpty) {
+      _selectedSupplierKey = initKey;
+      _selectedSupplierLabel =
+          (widget.initialPartyFilterLabel ?? widget.initialPartyFilterKey ?? '')
+              .trim();
+      _activeFilter = _BillDueFilter.all;
+    }
     _loadBills();
   }
 
@@ -134,6 +160,15 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
   }
 
   DateTime _dayOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  Color _amountColor(double amount, {bool isSettled = false}) {
+    if (widget.mode == CommitmentMode.supplier) {
+      return amount < 0 ? CompanyGlassTokens.red : CompanyGlassTokens.green;
+    }
+    return (isSettled || amount <= 0)
+        ? CompanyGlassTokens.green
+        : CompanyGlassTokens.red;
+  }
 
   bool _isDueTomorrow(CommitmentItem item) {
     if (item.isSettled) return false;
@@ -147,7 +182,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
         (widget.initialBills == null || widget.initialBills!.isEmpty)) {
       setState(() {
         _isLoading = false;
-        _errorMessage = 'No company session available to load due bills.';
+        _errorMessage = widget.mode == CommitmentMode.supplier
+            ? 'No supplier session available to load receivable bills.'
+            : 'No company session available to load due bills.';
       });
       return;
     }
@@ -160,7 +197,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
     try {
       final items = await CommitmentService.fetchAggregatedCommitments(
         userId: widget.userId ?? 0,
-        mode: CommitmentMode.company,
+        mode: widget.mode,
         initialBills: widget.initialBills,
       );
       if (mounted) {
@@ -532,10 +569,12 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
   }
 
   void _showSupplierPickerModal() {
+    final bool isSupplierMode = widget.mode == CommitmentMode.supplier;
     final Map<String, Map<String, dynamic>> grouped = {};
     for (final bill in _allBills) {
       final rawName = bill.partyName.trim();
-      final name = rawName.isEmpty ? 'Supplier' : rawName;
+      final name =
+          rawName.isEmpty ? (isSupplierMode ? 'Company' : 'Supplier') : rawName;
       final key = name.toLowerCase();
       final existing = grouped[key];
       if (existing == null) {
@@ -609,7 +648,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Select supplier',
+                            isSupplierMode ? 'Select company' : 'Select supplier',
                             style: CompanyGlassTokens.textStyle(
                               size: 20,
                               weight: FontWeight.w800,
@@ -618,7 +657,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Filter due bills by supplier',
+                            isSupplierMode
+                                ? 'Filter receivable bills by company'
+                                : 'Filter due bills by supplier',
                             style: CompanyGlassTokens.textStyle(
                               size: 13,
                               color: CompanyGlassTokens.muted,
@@ -675,7 +716,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                     ),
                     style: CompanyGlassTokens.textStyle(size: 14),
                     decoration: InputDecoration(
-                      hintText: 'Search supplier...',
+                      hintText: isSupplierMode
+                          ? 'Search company...'
+                          : 'Search supplier...',
                       hintStyle: CompanyGlassTokens.textStyle(
                         size: 14,
                         color: CompanyGlassTokens.subtle,
@@ -710,7 +753,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 28),
                           child: Center(
                             child: Text(
-                              'No suppliers found',
+                              isSupplierMode
+                                  ? 'No companies found'
+                                  : 'No suppliers found',
                               style: CompanyGlassTokens.textStyle(
                                 size: 14,
                                 color: CompanyGlassTokens.muted,
@@ -786,9 +831,10 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                                     style: CompanyGlassTokens.textStyle(
                                       size: 14.5,
                                       weight: FontWeight.w700,
-                                      color: dueAmount <= 0
-                                          ? CompanyGlassTokens.green
-                                          : CompanyGlassTokens.red,
+                                      color: _amountColor(
+                                        dueAmount,
+                                        isSettled: dueAmount <= 0,
+                                      ),
                                     ),
                                   ),
                                   if (isSelected) ...[
@@ -866,7 +912,13 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
             _sortOptionRow(modalCtx, _BillDueSort.dueLatest, 'Due date (latest first)'),
             _sortOptionRow(modalCtx, _BillDueSort.amountHigh, 'Amount (highest first)'),
             _sortOptionRow(modalCtx, _BillDueSort.amountLow, 'Amount (lowest first)'),
-            _sortOptionRow(modalCtx, _BillDueSort.supplierAz, 'Supplier name (A–Z)'),
+            _sortOptionRow(
+              modalCtx,
+              _BillDueSort.supplierAz,
+              widget.mode == CommitmentMode.supplier
+                  ? 'Company name (A–Z)'
+                  : 'Supplier name (A–Z)',
+            ),
           ],
         ),
       ),
@@ -924,8 +976,10 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
       backgroundColor: Colors.transparent,
       builder: (modalCtx) => CommitmentRoadmapBottomSheet(
         item: item,
-        mode: CommitmentMode.company,
-        onOpenExtend: !item.isSettled && !isAdjustmentNoteCommitment(item)
+        mode: widget.mode,
+        onOpenExtend: widget.allowExtend &&
+                !item.isSettled &&
+                !isAdjustmentNoteCommitment(item)
             ? () {
                 Navigator.pop(modalCtx);
                 _handleExtendTap(item);
@@ -980,7 +1034,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                             ],
                             Expanded(
                               child: Text(
-                                'Bills due',
+                                widget.screenTitle ?? 'Bills due',
                                 style: CompanyGlassTokens.textStyle(
                                   size: 29,
                                   weight: FontWeight.w800,
@@ -988,6 +1042,10 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                                 ),
                               ),
                             ),
+                            if (widget.headerTrailingAction != null) ...[
+                              const SizedBox(width: 10),
+                              widget.headerTrailingAction!,
+                            ],
                           ],
                         ),
                         const SizedBox(height: 16),
@@ -1024,7 +1082,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'TOTAL DUE',
+                              widget.summaryKpiLabel ?? 'TOTAL DUE',
                               style: CompanyGlassTokens.textStyle(
                                 size: 11.5,
                                 weight: FontWeight.w800,
@@ -1085,9 +1143,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                                       style: CompanyGlassTokens.textStyle(
                                         size: 32,
                                         weight: FontWeight.w800,
-                                        color: totalDisplayedAmount <= 0
-                                            ? CompanyGlassTokens.green
-                                            : CompanyGlassTokens.red,
+                                        color: _amountColor(totalDisplayedAmount),
                                         letterSpacing: -0.8,
                                       ),
                                     ),
@@ -1202,7 +1258,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
             ),
             const SizedBox(width: 5),
             Text(
-              'Customer wise',
+              widget.mode == CommitmentMode.supplier
+                  ? 'Company wise'
+                  : 'Customer wise',
               style: CompanyGlassTokens.textStyle(
                 size: 12.5,
                 weight: FontWeight.w700,
@@ -1428,7 +1486,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
   }
 
   Widget _buildBillRow(CommitmentItem item) {
-    final bool canExtend = !item.isSettled && !isAdjustmentNoteCommitment(item);
+    final bool canExtend = widget.allowExtend &&
+        !item.isSettled &&
+        !isAdjustmentNoteCommitment(item);
     final String dueStatus = _dueStatusLabel(item);
     final bool isOverdue = item.isOverdue && !item.isSettled;
 
@@ -1483,9 +1543,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
               style: CompanyGlassTokens.textStyle(
                 size: 15,
                 weight: FontWeight.w700,
-                color: item.isSettled
-                    ? CompanyGlassTokens.green
-                    : CompanyGlassTokens.red,
+                color: _amountColor(item.balance, isSettled: item.isSettled),
               ),
             ),
             if (canExtend) ...[
@@ -1529,7 +1587,10 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
 
   void _openBillActionsSheet(CommitmentItem item) {
     final phone = item.partyPhone;
-    final canExtend = !item.isSettled && !isAdjustmentNoteCommitment(item);
+    final bool isSupplierMode = widget.mode == CommitmentMode.supplier;
+    final bool canExtend = widget.allowExtend &&
+        !item.isSettled &&
+        !isAdjustmentNoteCommitment(item);
 
     showModalBottomSheet<void>(
       context: context,
@@ -1590,9 +1651,7 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                   style: CompanyGlassTokens.textStyle(
                     size: 17,
                     weight: FontWeight.w800,
-                    color: item.isSettled
-                        ? CompanyGlassTokens.green
-                        : CompanyGlassTokens.red,
+                    color: _amountColor(item.balance, isSettled: item.isSettled),
                   ),
                 ),
               ],
@@ -1632,6 +1691,43 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
                       onTap: () {
                         Navigator.pop(modalCtx);
                         _handleExtendTap(item);
+                      },
+                    ),
+                  ],
+                  if (widget.onOpenPartyProfile != null && item.partyId != null) ...[
+                    const Divider(height: 1, color: CompanyGlassTokens.divider),
+                    ListTile(
+                      leading: const Icon(
+                        Icons.storefront_outlined,
+                        color: CompanyGlassTokens.blue,
+                      ),
+                      title: Text(
+                        isSupplierMode
+                            ? 'View Company Profile'
+                            : 'View Supplier Profile',
+                        style: CompanyGlassTokens.textStyle(
+                          size: 14.5,
+                          weight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(
+                        item.partyName,
+                        style: CompanyGlassTokens.textStyle(
+                          size: 12.5,
+                          color: CompanyGlassTokens.muted,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: CompanyGlassTokens.muted,
+                      ),
+                      onTap: () {
+                        Navigator.pop(modalCtx);
+                        widget.onOpenPartyProfile!(
+                          item.partyId!,
+                          item.partyName,
+                          phone,
+                        );
                       },
                     ),
                   ],
@@ -1713,7 +1809,9 @@ class _CompanyBillDueScreenState extends State<CompanyBillDueScreen> {
               Text(
                 _activeFilter == _BillDueFilter.upcoming
                     ? 'Try switching tabs or expanding your date range.'
-                    : 'All matching payable commitments are up to date.',
+                    : (widget.mode == CommitmentMode.supplier
+                        ? 'All matching receivable bills are settled.'
+                        : 'All matching payable commitments are up to date.'),
                 textAlign: TextAlign.center,
                 style: CompanyGlassTokens.textStyle(
                   size: 13.5,

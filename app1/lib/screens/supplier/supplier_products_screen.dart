@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../models/product.dart';
 import '../../services/api_service.dart';
 import '../../widgets/custom_snackbar.dart';
+import '../../widgets/product_filter_sheet.dart';
 import '../company/company_glass_theme.dart';
 
 /// Liquid Glass screen where a logged-in Supplier views and manages their catalog,
@@ -36,7 +37,9 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
   bool _isLoading = true;
   String? _error;
   String _searchQuery = '';
-  String _selectedCategory = 'All';
+  String _selectedMainCategory = 'All';
+  String _selectedSubCategory = 'All';
+  String _sortBy = 'name_asc'; // 'name_asc', 'name_desc', 'main_category', 'subcategory'
 
   @override
   void initState() {
@@ -73,33 +76,59 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
     }
   }
 
-  List<String> get _categories {
+  String _mainCatOf(Map<String, dynamic> p) =>
+      (p['maincategoryname'] ?? '').toString().trim();
+
+  String _subCatOf(Map<String, dynamic> p) {
+    final sub = (p['subcategoryname'] ?? '').toString().trim();
+    if (sub.isNotEmpty) return sub;
+    return (p['categoryname'] ?? '').toString().trim();
+  }
+
+  List<String> get _mainCategories {
     final set = <String>{};
     for (final p in _products) {
-      final mainCat = (p['maincategoryname'] ?? '').toString().trim();
-      final subCat = (p['subcategoryname'] ?? p['categoryname'] ?? '')
-          .toString()
-          .trim();
-      if (mainCat.isNotEmpty) {
-        set.add(mainCat);
-      } else if (subCat.isNotEmpty) {
-        set.add(subCat);
-      }
+      final main = _mainCatOf(p);
+      if (main.isNotEmpty) set.add(main);
     }
     final list = set.toList()..sort();
     return ['All', ...list];
   }
 
+  List<String> _subCategoriesFor(String mainCategory) {
+    final set = <String>{};
+    final mainLower = mainCategory.trim().toLowerCase();
+    for (final p in _products) {
+      if (mainCategory != 'All' &&
+          _mainCatOf(p).toLowerCase() != mainLower) {
+        continue;
+      }
+      final sub = _subCatOf(p);
+      if (sub.isNotEmpty) set.add(sub);
+    }
+    final list = set.toList()..sort();
+    return ['All', ...list];
+  }
+
+  int get _activeFilterCount =>
+      (_selectedMainCategory != 'All' ? 1 : 0) +
+      (_selectedSubCategory != 'All' ? 1 : 0) +
+      (_sortBy != 'name_asc' ? 1 : 0);
+
   List<Map<String, dynamic>> get _filteredProducts {
     final q = _searchQuery.trim().toLowerCase();
+    final mainFilterLower = _selectedMainCategory.trim().toLowerCase();
+    final subFilterLower = _selectedSubCategory.trim().toLowerCase();
     final filtered = _products.where((p) {
-      final mainCat = (p['maincategoryname'] ?? '').toString().trim();
-      final subCat = (p['subcategoryname'] ?? p['categoryname'] ?? '')
-          .toString()
-          .trim();
-      if (_selectedCategory != 'All' &&
-          mainCat.toLowerCase() != _selectedCategory.toLowerCase() &&
-          subCat.toLowerCase() != _selectedCategory.toLowerCase()) {
+      final mainCat = _mainCatOf(p);
+      final subCat = _subCatOf(p);
+      final fallbackCat = (p['categoryname'] ?? '').toString().trim();
+      if (_selectedMainCategory != 'All' &&
+          mainCat.toLowerCase() != mainFilterLower) {
+        return false;
+      }
+      if (_selectedSubCategory != 'All' &&
+          subCat.toLowerCase() != subFilterLower) {
         return false;
       }
       if (q.isEmpty) return true;
@@ -108,8 +137,40 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
       return name.contains(q) ||
           mainCat.toLowerCase().contains(q) ||
           subCat.toLowerCase().contains(q) ||
+          fallbackCat.toLowerCase().contains(q) ||
           unit.contains(q);
     }).toList();
+
+    String nameOf(Map<String, dynamic> m) =>
+        (m['productname'] ?? '').toString().trim().toLowerCase();
+
+    switch (_sortBy) {
+      case 'name_desc':
+        filtered.sort((a, b) => nameOf(b).compareTo(nameOf(a)));
+        break;
+      case 'main_category':
+        filtered.sort((a, b) {
+          final mainCmp =
+              _mainCatOf(a).toLowerCase().compareTo(_mainCatOf(b).toLowerCase());
+          if (mainCmp != 0) return mainCmp;
+          final subCmp =
+              _subCatOf(a).toLowerCase().compareTo(_subCatOf(b).toLowerCase());
+          if (subCmp != 0) return subCmp;
+          return nameOf(a).compareTo(nameOf(b));
+        });
+        break;
+      case 'subcategory':
+        filtered.sort((a, b) {
+          final subCmp =
+              _subCatOf(a).toLowerCase().compareTo(_subCatOf(b).toLowerCase());
+          if (subCmp != 0) return subCmp;
+          return nameOf(a).compareTo(nameOf(b));
+        });
+        break;
+      default:
+        filtered.sort((a, b) => nameOf(a).compareTo(nameOf(b)));
+        break;
+    }
 
     return filtered;
   }
@@ -242,108 +303,21 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
     }
   }
 
-  static Future<void> _openCategoryFilterPicker({
-    required BuildContext context,
-    required List<String> categories,
-    required String currentCategory,
-    required ValueChanged<String> onSelected,
-  }) async {
-    HapticFeedback.selectionClick();
-    await showModalBottomSheet<void>(
+  void _showFilterSheet() {
+    showProductFilterBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (ctx) {
-        final bottomInset = MediaQuery.of(ctx).padding.bottom;
-        final options = <String>{'All', ...categories}.toList();
-        return Container(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(ctx).size.height * 0.72,
-          ),
-          padding: EdgeInsets.fromLTRB(20, 14, 20, bottomInset + 16),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD5DCE8),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Filter by Category',
-                style: CompanyGlassTokens.textStyle(
-                  size: 18,
-                  weight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final category in options)
-                      ListTile(
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                        ),
-                        leading: Icon(
-                          category == 'All'
-                              ? Icons.grid_view_rounded
-                              : Icons.category_outlined,
-                          color: currentCategory == category
-                              ? CompanyGlassTokens.blue
-                              : CompanyGlassTokens.muted,
-                        ),
-                        title: Text(
-                          category == 'All' ? 'All Categories' : category,
-                          style: CompanyGlassTokens.textStyle(
-                            size: 15,
-                            weight: currentCategory == category
-                                ? FontWeight.w800
-                                : FontWeight.w600,
-                            color: currentCategory == category
-                                ? CompanyGlassTokens.blue
-                                : CompanyGlassTokens.ink,
-                          ),
-                        ),
-                        trailing: currentCategory == category
-                            ? const Icon(
-                                Icons.check_circle_rounded,
-                                color: CompanyGlassTokens.blue,
-                              )
-                            : null,
-                        onTap: () {
-                          onSelected(category);
-                          Navigator.pop(ctx);
-                        },
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
+      initialMainCategory: _selectedMainCategory,
+      initialSubCategory: _selectedSubCategory,
+      initialSortBy: _sortBy,
+      mainCategories: _mainCategories,
+      subCategoriesFor: _subCategoriesFor,
+      onApply: (selection) {
+        setState(() {
+          _selectedMainCategory = selection.mainCategory;
+          _selectedSubCategory = selection.subCategory;
+          _sortBy = selection.sortBy;
+        });
       },
-    );
-  }
-
-  void _showCategoryFilterSheet() {
-    _openCategoryFilterPicker(
-      context: context,
-      categories: _categories.where((cat) => cat != 'All').toList(),
-      currentCategory: _selectedCategory,
-      onSelected: (category) => setState(() => _selectedCategory = category),
     );
   }
 
@@ -361,26 +335,30 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
     final fallback = Center(
       child: Icon(
         Product.getCategoryIcon(cat.isNotEmpty ? cat : name),
-        size: 24,
+        size: 32,
         color: CompanyGlassTokens.blue.withValues(alpha: 0.72),
       ),
     );
 
     return Container(
-      width: 58,
-      height: 58,
-      clipBehavior: Clip.antiAlias,
+      width: 86,
+      height: 86,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        color: firstUrl.isNotEmpty ? Colors.white : const Color(0xFFEEF4FE),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: firstUrl.isNotEmpty
-          ? Padding(
-              padding: const EdgeInsets.all(4),
-              child: Image.network(
-                firstUrl,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => fallback,
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Image.network(
+                  firstUrl,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => fallback,
+                ),
               ),
             )
           : fallback,
@@ -411,7 +389,7 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
                         16,
-                        topInset + 14,
+                        topInset + 10,
                         16,
                         widget.showBackButton ? 36 : 115,
                       ),
@@ -433,15 +411,15 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                                     Text(
                                       'My Products',
                                       style: CompanyGlassTokens.textStyle(
-                                        size: 27,
+                                        size: 21,
                                         weight: FontWeight.w800,
-                                        letterSpacing: -0.6,
+                                        letterSpacing: -0.4,
                                       ),
                                     ),
                                     Text(
                                       '${_products.length} item${_products.length == 1 ? '' : 's'} in your catalog',
                                       style: CompanyGlassTokens.textStyle(
-                                        size: 12.5,
+                                        size: 12,
                                         color: CompanyGlassTokens.muted,
                                       ),
                                     ),
@@ -521,7 +499,7 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                                       weight: FontWeight.w600,
                                     ),
                                     decoration: InputDecoration(
-                                      hintText: 'Search your products...',
+                                      hintText: 'Search product or category...',
                                       hintStyle: CompanyGlassTokens.textStyle(
                                         size: 14,
                                         color: const Color(0xFF8C94A6),
@@ -546,31 +524,39 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                                 Padding(
                                   padding: const EdgeInsets.only(right: 8),
                                   child: GestureDetector(
-                                    onTap: _showCategoryFilterSheet,
+                                    onTap: _showFilterSheet,
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 12,
                                         vertical: 7,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: CompanyGlassTokens.softBlue,
+                                        color: _activeFilterCount > 0
+                                            ? CompanyGlassTokens.blue
+                                            : CompanyGlassTokens.softBlue,
                                         borderRadius: BorderRadius.circular(18),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(
-                                            Icons.filter_alt_outlined,
+                                          Icon(
+                                            Icons.tune_rounded,
                                             size: 16,
-                                            color: CompanyGlassTokens.blue,
+                                            color: _activeFilterCount > 0
+                                                ? Colors.white
+                                                : CompanyGlassTokens.blue,
                                           ),
                                           const SizedBox(width: 4),
                                           Text(
-                                            'Filter',
+                                            _activeFilterCount > 0
+                                                ? 'Filter ($_activeFilterCount)'
+                                                : 'Filter',
                                             style: CompanyGlassTokens.textStyle(
                                               size: 12.5,
                                               weight: FontWeight.w700,
-                                              color: CompanyGlassTokens.blue,
+                                              color: _activeFilterCount > 0
+                                                  ? Colors.white
+                                                  : CompanyGlassTokens.blue,
                                             ),
                                           ),
                                         ],
@@ -581,59 +567,7 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 12),
-
-                          if (_categories.length > 1) ...[
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              physics: const BouncingScrollPhysics(),
-                              child: Row(
-                                children: [
-                                  for (final cat in _categories) ...[
-                                    GestureDetector(
-                                      onTap: () {
-                                        HapticFeedback.selectionClick();
-                                        setState(() => _selectedCategory = cat);
-                                      },
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 14,
-                                          vertical: 8,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: _selectedCategory == cat
-                                              ? CompanyGlassTokens.blue
-                                              : Colors.white,
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                          border: Border.all(
-                                            color: _selectedCategory == cat
-                                                ? CompanyGlassTokens.blue
-                                                : const Color(0xFFE5EAF4),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          cat,
-                                          style: CompanyGlassTokens.textStyle(
-                                            size: 12.5,
-                                            weight: FontWeight.w700,
-                                            color: _selectedCategory == cat
-                                                ? Colors.white
-                                                : CompanyGlassTokens.ink,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                  ],
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                          ],
-
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 14),
 
                           if (_isLoading)
                             const Padding(
@@ -749,29 +683,25 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               itemCount: visible.length,
-                              separatorBuilder: (_, __) =>
-                                  const SizedBox(height: 10),
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: 12),
                               itemBuilder: (context, index) {
                                 final item = visible[index];
                                 final name = (item['productname'] ?? '')
                                     .toString();
-                                final mainCat =
-                                    (item['maincategoryname'] ?? '')
-                                        .toString()
-                                        .trim();
-                                final subCat =
-                                    (item['subcategoryname'] ??
-                                            item['categoryname'] ??
-                                            '')
-                                        .toString()
-                                        .trim();
+                                final mainCat = _mainCatOf(item);
+                                final subCat = _subCatOf(item);
                                 final catLabel =
                                     (mainCat.isNotEmpty &&
                                         subCat.isNotEmpty &&
                                         mainCat.toLowerCase() !=
                                             subCat.toLowerCase())
-                                    ? '$mainCat › $subCat'
-                                    : (subCat.isNotEmpty ? subCat : mainCat);
+                                    ? '$mainCat · $subCat'
+                                    : (subCat.isNotEmpty
+                                          ? subCat
+                                          : (mainCat.isNotEmpty
+                                                ? mainCat
+                                                : 'General'));
                                 final unit = (item['unitname'] ?? '')
                                     .toString()
                                     .trim();
@@ -785,16 +715,19 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
 
                                 return GlassCard(
                                   borderRadius: 22,
-                                  padding: const EdgeInsets.all(14),
+                                  padding: const EdgeInsets.all(12),
                                   onTap: () => _openEditProduct(item),
                                   child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     children: [
                                       _buildProductThumbnail(item),
-                                      const SizedBox(width: 12),
+                                      const SizedBox(width: 14),
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Text(
                                               name,
@@ -802,8 +735,12 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                                               overflow: TextOverflow.ellipsis,
                                               style:
                                                   CompanyGlassTokens.textStyle(
-                                                    size: 15,
-                                                    weight: FontWeight.w700,
+                                                    color:
+                                                        CompanyGlassTokens.ink,
+                                                    size: 16,
+                                                    weight: FontWeight.w800,
+                                                    letterSpacing: -0.3,
+                                                    height: 1.2,
                                                   ),
                                             ),
                                             if (meta.isNotEmpty) ...[
@@ -814,34 +751,58 @@ class _SupplierProductsScreenState extends State<SupplierProductsScreen> {
                                                 overflow: TextOverflow.ellipsis,
                                                 style:
                                                     CompanyGlassTokens.textStyle(
-                                                      size: 12.5,
                                                       color: CompanyGlassTokens
                                                           .muted,
+                                                      size: 12.5,
+                                                      weight: FontWeight.w500,
                                                     ),
                                               ),
                                             ],
+                                            const SizedBox(height: 12),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                GestureDetector(
+                                                  behavior:
+                                                      HitTestBehavior.opaque,
+                                                  onTap: () =>
+                                                      _openEditProduct(item),
+                                                  child: const Padding(
+                                                    padding: EdgeInsets.all(6),
+                                                    child: Icon(
+                                                      Icons.edit_outlined,
+                                                      color: CompanyGlassTokens
+                                                          .blue,
+                                                      size: 19,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 8),
+                                                GestureDetector(
+                                                  behavior:
+                                                      HitTestBehavior.opaque,
+                                                  onTap: () =>
+                                                      _confirmRemoveProduct(
+                                                        item,
+                                                      ),
+                                                  child: const Padding(
+                                                    padding: EdgeInsets.all(6),
+                                                    child: Icon(
+                                                      Icons
+                                                          .delete_outline_rounded,
+                                                      color: CompanyGlassTokens
+                                                          .red,
+                                                      size: 19,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ],
                                         ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      IconButton(
-                                        onPressed: () => _openEditProduct(item),
-                                        icon: const Icon(
-                                          Icons.edit_outlined,
-                                          size: 20,
-                                          color: CompanyGlassTokens.blue,
-                                        ),
-                                        tooltip: 'Edit',
-                                      ),
-                                      IconButton(
-                                        onPressed: () =>
-                                            _confirmRemoveProduct(item),
-                                        icon: const Icon(
-                                          Icons.delete_outline_rounded,
-                                          size: 20,
-                                          color: CompanyGlassTokens.red,
-                                        ),
-                                        tooltip: 'Remove',
                                       ),
                                     ],
                                   ),
@@ -884,6 +845,7 @@ class _SupplierAddFromGlobalPoolScreenState
   String _selectedMainCategoryName = 'All';
   int? _selectedSubCategoryId;
   String _selectedSubCategoryName = 'All';
+  String _sortBy = 'name_asc'; // 'name_asc', 'name_desc', 'main_category', 'subcategory'
   String _catalogFilter = 'all'; // 'all', 'available', 'in_catalog'
   final Map<int, Map<String, dynamic>> _selectedGlobalProducts = {};
 
@@ -930,23 +892,116 @@ class _SupplierAddFromGlobalPoolScreenState
     } catch (_) {}
   }
 
-  List<Map<String, dynamic>> get _subcategoriesForSelectedMain {
-    if (_selectedMainCategoryId == null) return [];
-    final match = _mainCategories.firstWhere(
-      (m) => _optionalInt(m['maincategoryid'] ?? m['id']) == _selectedMainCategoryId,
-      orElse: () => {},
-    );
-    final rawSubs = match['subcategories'];
-    if (rawSubs is List) {
-      return List<Map<String, dynamic>>.from(
-        rawSubs.whereType<Map>().map((e) => Map<String, dynamic>.from(e)),
-      );
+  List<String> get _filterMainCategoryNames {
+    final set = <String>{};
+    for (final main in _mainCategories) {
+      final n = (main['maincategoryname'] ?? main['name'] ?? '').toString().trim();
+      if (n.isNotEmpty) set.add(n);
     }
-    return [];
+    for (final item in _results) {
+      final n = (item['maincategoryname'] ?? '').toString().trim();
+      if (n.isNotEmpty) set.add(n);
+    }
+    final list = set.toList()..sort();
+    return ['All', ...list];
+  }
+
+  List<String> _filterSubCategoryNamesFor(String mainName) {
+    final set = <String>{};
+    final mainLower = mainName.trim().toLowerCase();
+    for (final main in _mainCategories) {
+      final mName = (main['maincategoryname'] ?? main['name'] ?? '').toString().trim();
+      if (mainName != 'All' && mName.toLowerCase() != mainLower) continue;
+      final rawSubs = main['subcategories'];
+      if (rawSubs is List) {
+        for (final s in rawSubs.whereType<Map>()) {
+          final sn = (s['subcategoryname'] ?? s['name'] ?? '').toString().trim();
+          if (sn.isNotEmpty) set.add(sn);
+        }
+      }
+    }
+    for (final item in _results) {
+      final mName = (item['maincategoryname'] ?? '').toString().trim();
+      if (mainName != 'All' && mName.toLowerCase() != mainLower) continue;
+      final sn = (item['subcategoryname'] ?? item['categoryname'] ?? '').toString().trim();
+      if (sn.isNotEmpty) set.add(sn);
+    }
+    final list = set.toList()..sort();
+    return ['All', ...list];
+  }
+
+  int? _findMainCategoryIdByName(String mainName) {
+    if (mainName == 'All') return null;
+    final lower = mainName.trim().toLowerCase();
+    for (final main in _mainCategories) {
+      final mName = (main['maincategoryname'] ?? main['name'] ?? '').toString().trim();
+      if (mName.toLowerCase() == lower) {
+        return _optionalInt(main['maincategoryid'] ?? main['id']);
+      }
+    }
+    return null;
+  }
+
+  int? _findSubCategoryIdByName(String mainName, String subName) {
+    if (subName == 'All') return null;
+    final mainLower = mainName.trim().toLowerCase();
+    final subLower = subName.trim().toLowerCase();
+    for (final main in _mainCategories) {
+      final mName = (main['maincategoryname'] ?? main['name'] ?? '').toString().trim();
+      if (mainName != 'All' && mName.toLowerCase() != mainLower) continue;
+      final rawSubs = main['subcategories'];
+      if (rawSubs is List) {
+        for (final s in rawSubs.whereType<Map>()) {
+          final sn = (s['subcategoryname'] ?? s['name'] ?? '').toString().trim();
+          if (sn.toLowerCase() == subLower) {
+            return _optionalInt(s['subcategoryid'] ?? s['id']);
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  int get _activeFilterCount =>
+      (_selectedMainCategoryName != 'All' ? 1 : 0) +
+      (_selectedSubCategoryName != 'All' ? 1 : 0) +
+      (_sortBy != 'name_asc' ? 1 : 0);
+
+  void _showFilterSheet() {
+    showProductFilterBottomSheet(
+      context: context,
+      initialMainCategory: _selectedMainCategoryName,
+      initialSubCategory: _selectedSubCategoryName,
+      initialSortBy: _sortBy,
+      mainCategories: _filterMainCategoryNames,
+      subCategoriesFor: _filterSubCategoryNamesFor,
+      onApply: (selection) {
+        final nextMainId = _findMainCategoryIdByName(selection.mainCategory);
+        final nextSubId = _findSubCategoryIdByName(
+          selection.mainCategory,
+          selection.subCategory,
+        );
+        final categoryChanged =
+            _selectedMainCategoryId != nextMainId ||
+            _selectedSubCategoryId != nextSubId ||
+            _selectedMainCategoryName != selection.mainCategory ||
+            _selectedSubCategoryName != selection.subCategory;
+        setState(() {
+          _selectedMainCategoryId = nextMainId;
+          _selectedMainCategoryName = selection.mainCategory;
+          _selectedSubCategoryId = nextSubId;
+          _selectedSubCategoryName = selection.subCategory;
+          _sortBy = selection.sortBy;
+        });
+        if (categoryChanged) {
+          _fetchGlobal(_query.trim());
+        }
+      },
+    );
   }
 
   List<Map<String, dynamic>> get _sortedResults {
-    return _results.where((item) {
+    final list = _results.where((item) {
       final inCatalog = item['already_in_my_catalog'] == true;
       if (_catalogFilter == 'available' && inCatalog) return false;
       if (_catalogFilter == 'in_catalog' && !inCatalog) return false;
@@ -973,6 +1028,45 @@ class _SupplierAddFromGlobalPoolScreenState
       }
       return true;
     }).toList();
+
+    String nameOf(Map<String, dynamic> m) =>
+        (m['global_product_name'] ?? m['productname'] ?? '')
+            .toString()
+            .trim()
+            .toLowerCase();
+    String mainOf(Map<String, dynamic> m) =>
+        (m['maincategoryname'] ?? '').toString().trim().toLowerCase();
+    String subOf(Map<String, dynamic> m) =>
+        (m['subcategoryname'] ?? m['categoryname'] ?? '')
+            .toString()
+            .trim()
+            .toLowerCase();
+
+    switch (_sortBy) {
+      case 'name_desc':
+        list.sort((a, b) => nameOf(b).compareTo(nameOf(a)));
+        break;
+      case 'main_category':
+        list.sort((a, b) {
+          final cmp = mainOf(a).compareTo(mainOf(b));
+          if (cmp != 0) return cmp;
+          final subCmp = subOf(a).compareTo(subOf(b));
+          if (subCmp != 0) return subCmp;
+          return nameOf(a).compareTo(nameOf(b));
+        });
+        break;
+      case 'subcategory':
+        list.sort((a, b) {
+          final subCmp = subOf(a).compareTo(subOf(b));
+          if (subCmp != 0) return subCmp;
+          return nameOf(a).compareTo(nameOf(b));
+        });
+        break;
+      default:
+        list.sort((a, b) => nameOf(a).compareTo(nameOf(b)));
+        break;
+    }
+    return list;
   }
 
   List<Map<String, dynamic>> get _selectableResults => _sortedResults
@@ -982,26 +1076,6 @@ class _SupplierAddFromGlobalPoolScreenState
             _globalProductId(item) != null,
       )
       .toList();
-
-  void _selectMainCategory({int? id, required String name}) {
-    HapticFeedback.selectionClick();
-    setState(() {
-      _selectedMainCategoryId = id;
-      _selectedMainCategoryName = name;
-      _selectedSubCategoryId = null;
-      _selectedSubCategoryName = 'All';
-    });
-    _fetchGlobal(_query.trim());
-  }
-
-  void _selectSubCategory({int? id, required String name}) {
-    HapticFeedback.selectionClick();
-    setState(() {
-      _selectedSubCategoryId = id;
-      _selectedSubCategoryName = name;
-    });
-    _fetchGlobal(_query.trim());
-  }
 
   void _onSearchChanged(String val) {
     setState(() => _query = val);
@@ -1190,6 +1264,7 @@ class _SupplierAddFromGlobalPoolScreenState
       return id != null && _selectedGlobalProducts.containsKey(id);
     });
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: CompanyGlassTokens.canvasBg,
       body: SafeArea(
         top: false,
@@ -1250,7 +1325,7 @@ class _SupplierAddFromGlobalPoolScreenState
                           weight: FontWeight.w600,
                         ),
                         decoration: InputDecoration(
-                          hintText: 'Search similar product name...',
+                          hintText: 'Search product or category...',
                           hintStyle: CompanyGlassTokens.textStyle(
                             size: 14,
                             color: const Color(0xFF8C94A6),
@@ -1272,227 +1347,53 @@ class _SupplierAddFromGlobalPoolScreenState
                           _onSearchChanged('');
                         },
                       ),
-                    if (_selectedMainCategoryName != 'All' ||
-                        _selectedSubCategoryName != 'All' ||
-                        _catalogFilter != 'all')
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: GestureDetector(
-                          onTap: () {
-                            _catalogFilter = 'all';
-                            _selectMainCategory(id: null, name: 'All');
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 11,
-                              vertical: 7,
-                            ),
-                            decoration: BoxDecoration(
-                              color: CompanyGlassTokens.softBlue,
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: Text(
-                              'Reset',
-                              style: CompanyGlassTokens.textStyle(
-                                size: 12.5,
-                                weight: FontWeight.w700,
-                                color: CompanyGlassTokens.blue,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 10),
-              if (_mainCategories.isNotEmpty) ...[
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => _selectMainCategory(id: null, name: 'All'),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 13,
-                            vertical: 7,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _selectedMainCategoryName == 'All'
-                                ? CompanyGlassTokens.blue
-                                : Colors.white,
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(
-                              color: _selectedMainCategoryName == 'All'
-                                  ? CompanyGlassTokens.blue
-                                  : const Color(0xFFE5EAF4),
-                            ),
-                          ),
-                          child: Text(
-                            'All',
-                            style: CompanyGlassTokens.textStyle(
-                              size: 12,
-                              weight: FontWeight.w700,
-                              color: _selectedMainCategoryName == 'All'
-                                  ? Colors.white
-                                  : CompanyGlassTokens.ink,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 7),
-                      for (final main in _mainCategories) ...[
-                        Builder(
-                          builder: (_) {
-                            final mainId = _optionalInt(
-                              main['maincategoryid'] ?? main['id'],
-                            );
-                            final mainName =
-                                (main['maincategoryname'] ??
-                                        main['name'] ??
-                                        '')
-                                    .toString()
-                                    .trim();
-                            final isSelected =
-                                _selectedMainCategoryId != null &&
-                                _selectedMainCategoryId == mainId;
-                            return GestureDetector(
-                              onTap: () => _selectMainCategory(
-                                id: mainId,
-                                name: mainName,
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 13,
-                                  vertical: 7,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? CompanyGlassTokens.blue
-                                      : Colors.white,
-                                  borderRadius: BorderRadius.circular(18),
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? CompanyGlassTokens.blue
-                                        : const Color(0xFFE5EAF4),
-                                  ),
-                                ),
-                                child: Text(
-                                  mainName,
-                                  style: CompanyGlassTokens.textStyle(
-                                    size: 12,
-                                    weight: FontWeight.w700,
-                                    color: isSelected
-                                        ? Colors.white
-                                        : CompanyGlassTokens.ink,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                        const SizedBox(width: 7),
-                      ],
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              if (_selectedMainCategoryId != null &&
-                  _subcategoriesForSelectedMain.isNotEmpty) ...[
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => _selectSubCategory(id: null, name: 'All'),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: GestureDetector(
+                        onTap: _showFilterSheet,
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
-                            vertical: 6,
+                            vertical: 7,
                           ),
                           decoration: BoxDecoration(
-                            color: _selectedSubCategoryName == 'All'
-                                ? CompanyGlassTokens.softBlue
-                                : Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: _selectedSubCategoryName == 'All'
-                                  ? CompanyGlassTokens.blue
-                                  : const Color(0xFFE5EAF4),
-                            ),
+                            color: _activeFilterCount > 0
+                                ? CompanyGlassTokens.blue
+                                : CompanyGlassTokens.softBlue,
+                            borderRadius: BorderRadius.circular(18),
                           ),
-                          child: Text(
-                            'All $_selectedMainCategoryName',
-                            style: CompanyGlassTokens.textStyle(
-                              size: 11.5,
-                              weight: FontWeight.w700,
-                              color: _selectedSubCategoryName == 'All'
-                                  ? CompanyGlassTokens.blue
-                                  : CompanyGlassTokens.muted,
-                            ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.tune_rounded,
+                                size: 16,
+                                color: _activeFilterCount > 0
+                                    ? Colors.white
+                                    : CompanyGlassTokens.blue,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                _activeFilterCount > 0
+                                    ? 'Filter ($_activeFilterCount)'
+                                    : 'Filter',
+                                style: CompanyGlassTokens.textStyle(
+                                  size: 12.5,
+                                  weight: FontWeight.w700,
+                                  color: _activeFilterCount > 0
+                                      ? Colors.white
+                                      : CompanyGlassTokens.blue,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                      const SizedBox(width: 7),
-                      for (final sub in _subcategoriesForSelectedMain) ...[
-                        Builder(
-                          builder: (_) {
-                            final subId = _optionalInt(
-                              sub['subcategoryid'] ?? sub['id'],
-                            );
-                            final subName =
-                                (sub['subcategoryname'] ?? sub['name'] ?? '')
-                                    .toString()
-                                    .trim();
-                            final isSelected =
-                                _selectedSubCategoryId != null &&
-                                _selectedSubCategoryId == subId;
-                            return GestureDetector(
-                              onTap: () => _selectSubCategory(
-                                id: subId,
-                                name: subName,
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? CompanyGlassTokens.softBlue
-                                      : Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? CompanyGlassTokens.blue
-                                        : const Color(0xFFE5EAF4),
-                                  ),
-                                ),
-                                child: Text(
-                                  subName,
-                                  style: CompanyGlassTokens.textStyle(
-                                    size: 11.5,
-                                    weight: FontWeight.w700,
-                                    color: isSelected
-                                        ? CompanyGlassTokens.blue
-                                        : CompanyGlassTokens.ink,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                        const SizedBox(width: 7),
-                      ],
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 10),
-              ],
+              ),
+              const SizedBox(height: 12),
 
               // Create New Product Action Card
               GlassCard(
@@ -1666,7 +1567,9 @@ class _SupplierAddFromGlobalPoolScreenState
                         ),
                       )
                     : ListView.separated(
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(
+                          bottom: MediaQuery.viewInsetsOf(context).bottom + 8,
+                        ),
                         physics: const BouncingScrollPhysics(),
                         itemCount: _sortedResults.length,
                         separatorBuilder: (_, __) => const SizedBox(height: 8),
@@ -2369,6 +2272,7 @@ class _SupplierAddProductPageState extends State<_SupplierAddProductPage> {
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
+          resizeToAvoidBottomInset: false,
           backgroundColor: CompanyGlassTokens.canvasBg,
           body: CompanyGlassScaffoldBackground(
             child: Column(
@@ -2411,7 +2315,12 @@ class _SupplierAddProductPageState extends State<_SupplierAddProductPage> {
                 Expanded(
                   child: ListView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      6,
+                      16,
+                      24 + MediaQuery.viewInsetsOf(context).bottom,
+                    ),
                     children: [
                       if (!_isCreatingNew && existingSrc != null) ...[
                         GlassCard(
@@ -3110,14 +3019,17 @@ class _SearchableDropdownFieldState extends State<_SearchableDropdownField> {
                     padding: EdgeInsets.zero,
                   ),
                 IconButton(
-                  icon: Icon(
-                    _isOpen
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded,
-                    size: 22,
-                    color: _isOpen
-                        ? CompanyGlassTokens.blue
-                        : CompanyGlassTokens.muted,
+                  icon: AnimatedRotation(
+                    turns: _isOpen ? 0.5 : 0.0,
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    child: Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 22,
+                      color: _isOpen
+                          ? CompanyGlassTokens.blue
+                          : CompanyGlassTokens.muted,
+                    ),
                   ),
                   onPressed: () {
                     if (_isOpen) {
@@ -3139,9 +3051,20 @@ class _SearchableDropdownFieldState extends State<_SearchableDropdownField> {
               ],
             ),
           ),
-          if (_isOpen) ...[
-            const SizedBox(height: 8),
-            Container(
+          AnimatedSize(
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              child: !_isOpen
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      key: const ValueKey('searchable-dropdown-list'),
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Container(
               constraints: const BoxConstraints(maxHeight: 220),
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -3273,7 +3196,9 @@ class _SearchableDropdownFieldState extends State<_SearchableDropdownField> {
                       ),
                     ),
             ),
-          ],
+                  ),
+            ),
+          ),
         ],
       ),
     );

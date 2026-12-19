@@ -559,6 +559,7 @@ class SupplierService {
     int page = 1,
     int pageSize = 100,
     String? sort,
+    bool preview = false,
   }) async {
     final uri =
         Uri.parse(
@@ -568,6 +569,7 @@ class SupplierService {
             'page': page.toString(),
             'page_size': pageSize.toString(),
             if (sort != null && sort.trim().isNotEmpty) 'sort': sort.trim(),
+            if (preview) 'preview': '1',
           },
         );
     final response = await http
